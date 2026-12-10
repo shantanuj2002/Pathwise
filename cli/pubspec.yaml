@@ -1,0 +1,19 @@
+name: journey_cli
+description: Local-first CLI that analyzes Flutter source and manages Journey Intelligence manifests and events.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+executables:
+  journey:
+dependencies:
+  analyzer: ^14.5.0
+  args: ^2.7.0
+  path: ^1.9.1
+  yaml: ^3.1.4
+dev_dependencies:
+  json_schema: ^5.2.2
+  lints: ^6.1.0
+  test: ^1.34.0

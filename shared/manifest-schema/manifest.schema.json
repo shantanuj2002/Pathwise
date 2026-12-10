@@ -1,0 +1,542 @@
+{
+  "title": "Journey Intelligence Manifest",
+  "description": "Static description of a Flutter application's screens, routes, navigation and trackable events, produced by `journey analyze`. Contains no runtime data. JSON Schema draft 2020-12 (see docs/manifest-spec.md).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "manifest_version",
+    "content_hash",
+    "generated_at",
+    "generator",
+    "application",
+    "screens",
+    "routes",
+    "navigation",
+    "interactions",
+    "dynamic_components",
+    "events",
+    "unresolved"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "description": "Format version of this document. Major bumps are breaking; minor bumps only add optional fields.",
+      "type": "string",
+      "pattern": "^1\\.\\d+$"
+    },
+    "manifest_version": {
+      "description": "Content revision. Assigned by `journey approve` as previous approved version + 1. A pending manifest carries the proposed number. Runtime events record this value.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "content_hash": {
+      "description": "sha256 over the canonical JSON of all fields except generated_at, approved_at, manifest_version and content_hash itself. Used to detect no-op changes.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "generated_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "approved_at": {
+      "description": "Present only in manifest.json (approved), never in manifest.pending.json.",
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "generator": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "application": {
+      "type": "object",
+      "required": [
+        "id",
+        "framework"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "framework": {
+          "const": "flutter"
+        }
+      }
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/screen"
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    },
+    "navigation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/navigation_edge"
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interaction"
+      }
+    },
+    "dynamic_components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dynamic_component"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event_definition"
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unresolved"
+      }
+    },
+    "extensions": {
+      "description": "Free-form space for tools built on top of the manifest. Ignored by Journey Intelligence.",
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "id": {
+      "description": "Stable identifier: lowercase snake_case segments, optionally dot-separated (e.g. 'home', 'home.on_tap.login_button').",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+    },
+    "nullable_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "confidence": {
+      "description": "high: resolved statically without guessing. medium: resolved by name matching or a single plausible candidate. low: inferred from partial information.",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "source_ref": {
+      "type": "object",
+      "required": [
+        "file",
+        "line"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Path relative to the project root, using forward slashes.",
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "property_type": {
+      "enum": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "object",
+        "array",
+        "unknown"
+      ]
+    },
+    "screen": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "description": "Dart class name.",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "route_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "is_entry": {
+          "description": "True for the screen the app starts on, when determinable.",
+          "type": "boolean"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "screen_id",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "named",
+            "material_page_route",
+            "go_route"
+          ]
+        },
+        "path": {
+          "description": "Route name or URL path as used at runtime, e.g. '/orders'. Null for anonymous routes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "screen_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    },
+    "navigation_edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_screen",
+        "to_screen",
+        "action",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_screen": {
+          "$ref": "#/$defs/id"
+        },
+        "to_screen": {
+          "description": "Null when the target could not be resolved; a matching entry exists in `unresolved`.",
+          "$ref": "#/$defs/nullable_id"
+        },
+        "action": {
+          "enum": [
+            "push",
+            "push_named",
+            "push_replacement",
+            "pop",
+            "go"
+          ]
+        },
+        "route_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "interaction_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "condition": {
+          "description": "Source text of the enclosing condition when navigation is conditional and statically visible.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "required": [
+        "id",
+        "screen_id",
+        "trigger",
+        "widget",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "screen_id": {
+          "$ref": "#/$defs/id"
+        },
+        "trigger": {
+          "description": "Callback property, e.g. 'on_tap', 'on_pressed'.",
+          "type": "string"
+        },
+        "widget": {
+          "description": "Widget class that owns the callback, e.g. 'InkWell', 'ElevatedButton'.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Static text label when resolvable from a literal child Text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dynamic_component_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    },
+    "dynamic_component": {
+      "type": "object",
+      "required": [
+        "id",
+        "screen_id",
+        "kind",
+        "widget",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "screen_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "description": "e.g. 'list_view_builder'.",
+          "type": "string"
+        },
+        "widget": {
+          "type": "string"
+        },
+        "item_widget": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    },
+    "event_definition": {
+      "description": "An event the SDK can emit. type 'navigation' maps to runtime type 'screen_view'; 'interaction' and 'custom' map to runtime type 'action'.",
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "origin",
+        "properties",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "navigation",
+            "interaction",
+            "custom"
+          ]
+        },
+        "origin": {
+          "description": "'discovered': found in source (e.g. a JourneySDK.trackAction call). 'derived': generated from a manifest entity such as a screen.",
+          "enum": [
+            "discovered",
+            "derived"
+          ]
+        },
+        "screen": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "description": {
+          "description": "Developer-written explanation of the event.",
+          "type": "string"
+        },
+        "properties": {
+          "description": "Property name to type. 'unknown' when the analyzer cannot infer the type.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/property_type"
+          }
+        },
+        "required": {
+          "description": "Names of properties the SDK must receive. Properties not listed are optional. Each name must also appear in `properties`.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        },
+        "constraints": {
+          "description": "Limits on property values the SDK enforces, keyed by property name. Runtime bindings are not part of the manifest.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/property_constraints"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    },
+    "unresolved": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "reason",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "navigation_target",
+            "route_target",
+            "dynamic_route",
+            "event_name",
+            "other"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        }
+      }
+    },
+    "property_constraints": {
+      "description": "Optional limits on one property. min/max apply to number and integer; max_length to string.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowed_values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "max_length": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

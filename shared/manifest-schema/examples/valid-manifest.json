@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "manifest_version": 1,
+  "content_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "generated_at": "2025-01-15T10:00:00Z",
+  "approved_at": "2025-01-15T10:05:00Z",
+  "generator": {
+    "name": "journey_cli",
+    "version": "0.1.0"
+  },
+  "application": {
+    "id": "sample_app",
+    "name": "Sample App",
+    "framework": "flutter"
+  },
+  "screens": [
+    {
+      "id": "home",
+      "name": "HomeScreen",
+      "source": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 8,
+        "column": 7
+      },
+      "route_ids": [
+        "route.root"
+      ],
+      "is_entry": true,
+      "confidence": "high"
+    },
+    {
+      "id": "option_chain",
+      "name": "OptionChainScreen",
+      "source": {
+        "file": "lib/screens/option_chain_screen.dart",
+        "line": 7
+      },
+      "confidence": "high"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route.root",
+      "kind": "named",
+      "path": "/",
+      "screen_id": "home",
+      "source": {
+        "file": "lib/main.dart",
+        "line": 17
+      },
+      "confidence": "high"
+    }
+  ],
+  "navigation": [
+    {
+      "id": "home.to.option_chain.1",
+      "from_screen": "home",
+      "to_screen": "option_chain",
+      "action": "push",
+      "interaction_id": "home.on_tap.1",
+      "condition": null,
+      "source": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 21,
+        "column": 15
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "home.to.unknown.1",
+      "from_screen": "home",
+      "to_screen": null,
+      "action": "push_named",
+      "source": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 56
+      },
+      "confidence": "low"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "home.on_tap.1",
+      "screen_id": "home",
+      "trigger": "on_tap",
+      "widget": "InkWell",
+      "label": "Option chain",
+      "source": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 19
+      },
+      "confidence": "high"
+    }
+  ],
+  "dynamic_components": [
+    {
+      "id": "option_chain.list_view_builder.1",
+      "screen_id": "option_chain",
+      "kind": "list_view_builder",
+      "widget": "ListView",
+      "item_widget": "GestureDetector",
+      "source": {
+        "file": "lib/screens/option_chain_screen.dart",
+        "line": 27
+      },
+      "confidence": "high"
+    }
+  ],
+  "events": [
+    {
+      "name": "option_chain",
+      "type": "navigation",
+      "origin": "derived",
+      "screen": "option_chain",
+      "properties": {},
+      "confidence": "high"
+    },
+    {
+      "name": "select_option_strike",
+      "type": "interaction",
+      "origin": "discovered",
+      "screen": "option_chain",
+      "properties": {
+        "underlying": "string",
+        "strike_price": "number",
+        "option_type": "string",
+        "expiry": "string"
+      },
+      "source": {
+        "file": "lib/screens/option_chain_screen.dart",
+        "line": 33
+      },
+      "confidence": "high",
+      "description": "The user picks an option strike from the chain.",
+      "required": [
+        "underlying",
+        "strike_price",
+        "option_type"
+      ],
+      "constraints": {
+        "option_type": {
+          "allowed_values": [
+            "CE",
+            "PE"
+          ]
+        },
+        "strike_price": {
+          "min": 0
+        }
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "unresolved.navigation_target.home_56",
+      "kind": "navigation_target",
+      "reason": "no route with path \"/unknown\" found in static route tables",
+      "related_ids": [
+        "home.to.unknown.1"
+      ],
+      "candidates": [],
+      "source": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 56
+      }
+    }
+  ]
+}

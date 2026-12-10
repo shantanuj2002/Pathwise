@@ -1,0 +1,88 @@
+{
+  "title": "Journey Intelligence Runtime Event",
+  "description": "One runtime event as written by the SDK. One JSON object per line in JSONL files. Independent of where events are stored. JSON Schema draft 2020-12 (see docs/event-spec.md).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "type",
+    "name",
+    "session_id",
+    "sequence",
+    "timestamp",
+    "application_id",
+    "manifest_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$"
+    },
+    "event_id": {
+      "description": "Globally unique (UUID v4). Remote ingestion deduplicates on this value.",
+      "$ref": "#/$defs/uuid"
+    },
+    "type": {
+      "enum": ["session_start", "session_end", "screen_view", "action", "lifecycle"]
+    },
+    "name": {
+      "description": "screen_view: screen id from the manifest, or the raw route name when unmapped. action: event name. lifecycle: 'foreground' or 'background'. session_start / session_end: same as type.",
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "description": "Anonymous random UUID. Not derived from any user or device identifier.",
+      "$ref": "#/$defs/uuid"
+    },
+    "sequence": {
+      "description": "Starts at 1 for each session and increases by 1 per event. Authoritative ordering within a session; timestamps may tie or go backwards on clock changes.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "timestamp": {
+      "description": "UTC, ISO 8601, ending in 'Z'.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "application_id": { "type": "string", "minLength": 1 },
+    "manifest_version": {
+      "description": "manifest_version of the approved manifest loaded at emit time. Null if no manifest could be loaded.",
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "screen_id": {
+      "description": "Manifest screen id current when the event occurred. Null if unknown or not in the manifest.",
+      "type": ["string", "null"]
+    },
+    "route_name": {
+      "description": "Raw Navigator route name (RouteSettings.name) when available.",
+      "type": ["string", "null"]
+    },
+    "navigation": {
+      "description": "Present on screen_view events.",
+      "type": "object",
+      "required": ["action"],
+      "additionalProperties": false,
+      "properties": {
+        "action": { "enum": ["push", "pop", "replace", "remove"] },
+        "previous_screen_id": { "type": ["string", "null"] },
+        "previous_route_name": { "type": ["string", "null"] }
+      }
+    },
+    "properties": {
+      "description": "Flat map of primitive values supplied through explicit tracking hooks.",
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean", "null"]
+      }
+    },
+    "sdk_version": { "type": "string" }
+  },
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    }
+  }
+}
