@@ -21,6 +21,8 @@ class ClassFact {
     required this.stateWidget,
     required this.hasScaffold,
     required this.methods,
+    required this.fields,
+    required this.fieldReads,
   });
 
   final String name;
@@ -33,6 +35,27 @@ class ClassFact {
 
   /// Method name to the range of its declaration.
   final Map<String, OffsetRange> methods;
+
+  /// Instance field and getter names to their declared type as written
+  /// (`double`, `List<Option>?`). Fields declared with `var` or without a type
+  /// are omitted.
+  final Map<String, String> fields;
+
+  /// For each field of this class, the sub-fields read from it inside the
+  /// class body (`option` to `option.symbol`, `option.strikePrice`). In a
+  /// `State` class these are reads through `widget.` and belong to the widget.
+  final Map<String, List<ItemField>> fieldReads;
+}
+
+/// A widget that receives the current list item as a constructor argument:
+/// `OptionTile(option: option)`.
+class ItemConsumer {
+  const ItemConsumer({required this.widget, required this.parameter});
+
+  final String widget;
+
+  /// Named argument; null for a positional argument.
+  final String? parameter;
 }
 
 class RawRoute {
@@ -75,6 +98,7 @@ class RawNavigation {
     required this.baseConfidence,
     required this.location,
     required this.range,
+    this.hasResult = false,
   });
 
   final String id;
@@ -88,6 +112,9 @@ class RawNavigation {
   final Confidence baseConfidence;
   final SourceLocation location;
   final OffsetRange range;
+
+  /// A pop that returns a value to the caller (a choice in a sheet or dialog).
+  final bool hasResult;
 
   /// Set by the linker: interactions whose callback contains this operation.
   final interactionIds = <String>[];
@@ -109,6 +136,10 @@ class RawInteraction {
     required this.callbackLocation,
     required this.confidence,
     required this.range,
+    this.onlyNavigates = false,
+    this.forwardsCallback = false,
+    this.icon,
+    this.labelHint,
   });
 
   final String id;
@@ -131,6 +162,23 @@ class RawInteraction {
   /// Range of the whole widget expression.
   final OffsetRange range;
 
+  /// The callback body consists only of navigation calls, for example
+  /// `() => Navigator.pop(context)`.
+  final bool onlyNavigates;
+
+  /// The callback is the widget's own field passed through unchanged
+  /// (`onTap: onTap`, `onTap: widget.onTap`). The real handler is wherever
+  /// the widget is used, which is reported there.
+  final bool forwardsCallback;
+
+  /// Name of the `Icons.*` constant the widget shows (`add`, `favorite`).
+  /// Tells unlabeled buttons apart.
+  final String? icon;
+
+  /// Static words of a label that is not a plain literal (a ternary's first
+  /// branch, an interpolation's leading text). For naming only.
+  final String? labelHint;
+
   /// Set by the linker.
   final navigationIds = <String>[];
   final trackingCallIds = <String>[];
@@ -152,6 +200,9 @@ class RawDynamicComponent {
     required this.itemParameter,
     required this.itemExpression,
     required this.itemWidget,
+    required this.itemVariable,
+    required this.itemFields,
+    required this.itemConsumers,
     required this.confidence,
   });
 
@@ -168,6 +219,15 @@ class RawDynamicComponent {
   final String? itemParameter;
   final String? itemExpression;
   final String? itemWidget;
+
+  /// Local variable (or closure parameter) holding the current item.
+  final String? itemVariable;
+
+  /// Fields read from the item variable inside the item builder.
+  final List<ItemField> itemFields;
+
+  /// Widgets in the builder that receive the item as an argument.
+  final List<ItemConsumer> itemConsumers;
   final Confidence confidence;
 
   /// Set by the linker.

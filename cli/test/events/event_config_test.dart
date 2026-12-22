@@ -20,6 +20,7 @@ Map<String, dynamic> _suggestionJson() => {
       'candidate_properties': [],
       'confidence': 'high',
       'finding_ids': ['x'],
+      'name_note': null,
     };
 
 Map<String, dynamic> _eventJson([void Function(Map<String, dynamic>)? edit]) {

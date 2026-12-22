@@ -147,6 +147,7 @@ class ConfiguredEvent {
     this.decision = EventDecision.suggested,
     this.decidedAt,
     this.notes,
+    this.description,
     this.sourcePresent = true,
     Map<String, PropertySchema>? properties,
     Map<String, String>? bindings,
@@ -165,6 +166,12 @@ class ConfiguredEvent {
   String? decidedAt;
   String? notes;
 
+  /// Plain-language sentence saying when the event is recorded ("When
+  /// someone places an order"). Documentation for people: shown in
+  /// `TRACKING_PLAN.md`, and the manifest's event `description` later.
+  /// Changing it does not affect approval.
+  String? description;
+
   /// False when the latest analysis no longer finds this event's source.
   bool sourcePresent;
   final Map<String, PropertySchema> properties;
@@ -176,7 +183,12 @@ class ConfiguredEvent {
         'decision': decision.json,
         'decided_at': decidedAt,
         'notes': notes,
-        'definition': {'name': name, 'type': kind.name, 'screen_id': screenId},
+        'definition': {
+          'name': name,
+          'type': kind.name,
+          'screen_id': screenId,
+          if (description != null) 'description': description,
+        },
         'properties': {
           for (final e in properties.entries) e.key: e.value.toJson()
         },
@@ -224,6 +236,16 @@ class ConfiguredEvent {
     if (nameProblem != null) fail('definition.name: $nameProblem');
     final kind = EventKind.tryParse(definition['type']);
     if (kind == null) fail('definition.type must be "interaction" or "custom"');
+    for (final k in definition.keys) {
+      if (!const {'name', 'type', 'screen_id', 'description'}.contains(k)) {
+        fail('definition: unknown field "$k"');
+      }
+    }
+    final description = definition['description'];
+    if (description != null) {
+      final problem = validateDescription(description);
+      if (problem != null) fail('definition.description: $problem');
+    }
     final screenId = definition['screen_id'];
     if (screenId != null &&
         (screenId is! String || !eventNamePattern.hasMatch(screenId))) {
@@ -299,11 +321,30 @@ class ConfiguredEvent {
       decision: decision,
       decidedAt: decidedAt as String?,
       notes: notes as String?,
+      description: description as String?,
       sourcePresent: present,
       properties: properties,
       bindings: bindings,
     );
   }
+}
+
+/// Longest event description, in characters.
+const maxDescriptionLength = 200;
+
+/// Why [text] is not a valid event description, or null when it is: one
+/// line of plain text, at most [maxDescriptionLength] characters.
+String? validateDescription(Object? text) {
+  if (text is! String || text.trim().isEmpty) {
+    return 'description must be a non-empty string';
+  }
+  if (text.length > maxDescriptionLength) {
+    return 'description is longer than $maxDescriptionLength characters';
+  }
+  if (RegExp(r'[\x00-\x1f\x7f]').hasMatch(text)) {
+    return 'description must be a single line of plain text';
+  }
+  return null;
 }
 
 /// Why [name] is not a valid event or property name, or null when it is.

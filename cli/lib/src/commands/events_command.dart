@@ -5,6 +5,9 @@ import '../analyzer/model/analysis_result.dart';
 import '../events/event_catalog.dart';
 import '../events/event_config_store.dart';
 import '../events/event_workflow.dart';
+import '../events/unresolved_items.dart';
+import '../reporting/event_docs.dart';
+import '../util/json_files.dart';
 import '../project/journey_paths.dart';
 import '../reporting/events_report.dart';
 import 'events_subcommands.dart';
@@ -13,15 +16,41 @@ import 'project_command.dart';
 /// Everything an events command works with: fresh analysis merged with the
 /// developer's stored decisions.
 class EventsWorkspace {
-  EventsWorkspace(this.paths, this.analysis, this.catalog)
+  EventsWorkspace(this.paths, this.applicationId, this.analysis, this.catalog)
       : workflow = EventWorkflow(catalog);
 
   final JourneyPaths paths;
+  final String applicationId;
   final AnalysisResult analysis;
   final EventCatalog catalog;
   final EventWorkflow workflow;
 
   void save() => EventConfigStore(paths).save(catalog.config);
+
+  /// Items the tool could not decide, for `UNRESOLVED.md` and the summary.
+  late final List<UnresolvedItem> unresolved = buildUnresolvedItems(catalog);
+
+  /// Rewrites `EVENTS.md`, `UNRESOLVED.md`, `AGENT_GUIDE.md` and
+  /// `TRACKING_PLAN.md` inside
+  /// `.journey/`. They are generated and never read back.
+  void writeDocs() {
+    writeTextAtomic(
+      paths.eventsDocFile,
+      buildEventsMarkdown(
+        applicationId: applicationId,
+        catalog: catalog,
+        workflow: workflow,
+        unresolved: unresolved,
+      ),
+    );
+    writeTextAtomic(
+        paths.unresolvedDocFile, buildUnresolvedMarkdown(unresolved));
+    writeTextAtomic(paths.agentGuideFile, buildAgentGuide());
+    writeTextAtomic(
+      paths.trackingPlanFile,
+      buildTrackingPlanMarkdown(applicationId: applicationId, catalog: catalog),
+    );
+  }
 
   /// A reminder when syntax errors may have hidden suggestions.
   void writeAnalysisCaveat(StringSink out) {
@@ -34,6 +63,20 @@ class EventsWorkspace {
   }
 }
 
+/// Analyzes [initialized], then merges the result with `event-config.json`.
+/// Nothing is written to disk.
+EventsWorkspace openEventsWorkspace(InitializedProject initialized) {
+  final paths = initialized.project.paths;
+  final analysis = AnalysisEngine(
+    paths: paths,
+    sourceDir: initialized.config.sourceDir,
+    exclude: initialized.config.exclude,
+  ).analyze();
+  final stored = EventConfigStore(paths).load();
+  return EventsWorkspace(paths, initialized.config.applicationId, analysis,
+      EventCatalog.merge(stored, analysis));
+}
+
 /// Shared setup for `journey events` and its subcommands.
 abstract class EventsCommandBase extends ProjectCommand {
   EventsCommandBase({required super.out, required this.clock});
@@ -42,21 +85,12 @@ abstract class EventsCommandBase extends ProjectCommand {
 
   /// Analyzes the project, then merges the result with `event-config.json`.
   /// Nothing is written to disk.
-  EventsWorkspace openWorkspace() {
-    final initialized = loadInitialized();
-    final paths = initialized.project.paths;
-    final analysis = AnalysisEngine(
-      paths: paths,
-      sourceDir: initialized.config.sourceDir,
-      exclude: initialized.config.exclude,
-    ).analyze();
-    final stored = EventConfigStore(paths).load();
-    return EventsWorkspace(
-        paths, analysis, EventCatalog.merge(stored, analysis));
-  }
+  EventsWorkspace openWorkspace({InitializedProject? initialized}) =>
+      openEventsWorkspace(initialized ?? loadInitialized());
 
   void saved(EventsWorkspace ws) {
     ws.save();
+    ws.writeDocs();
     out.writeln('Saved ${ws.paths.relative(ws.paths.eventConfig)}');
   }
 }
@@ -77,6 +111,7 @@ class EventsCommand extends EventsCommandBase {
     addSubcommand(EventsRenameCommand(out: out, clock: clock));
     addSubcommand(EventsSetPropertyCommand(out: out, clock: clock));
     addSubcommand(EventsRemovePropertyCommand(out: out, clock: clock));
+    addSubcommand(EventsDescribeCommand(out: out, clock: clock));
   }
 
   @override

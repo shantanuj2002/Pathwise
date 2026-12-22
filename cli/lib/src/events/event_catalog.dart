@@ -67,14 +67,24 @@ class EventCatalog {
   /// - Entries whose source is gone are kept and flagged, never deleted.
   factory EventCatalog.merge(EventConfig stored, AnalysisResult analysis) {
     final suggestions = EventSuggestionBuilder().build(analysis);
+    final suggestionKeys = {for (final s in suggestions) s.key};
     final seen = <String>{};
 
     for (final suggestion in suggestions) {
       seen.add(suggestion.key);
-      final existing = stored.byKey(suggestion.key);
+      final existing = stored.byKey(suggestion.key) ??
+          _integratedEntry(stored, suggestion, suggestionKeys, seen);
       if (existing == null) {
+        // A tracking call whose name is already configured is that event,
+        // called from another place (for example after a sheet returns a
+        // choice). It is not a new event.
+        if (suggestion.origin == EventOrigin.trackingCall &&
+            stored.byName(suggestion.name) != null) {
+          continue;
+        }
         stored.events.add(_seed(suggestion, stored));
       } else {
+        seen.add(existing.key);
         existing
           ..detected = suggestion
           ..screenId = suggestion.screenId
@@ -86,6 +96,31 @@ class EventCatalog {
       if (!seen.contains(entry.key)) entry.sourcePresent = false;
     }
     return EventCatalog._(stored, analysis, suggestions);
+  }
+
+  /// The entry a new tracking call belongs to, when the developer added the
+  /// call for an event that was configured from a UI callback.
+  ///
+  /// Adding `trackAction('add_to_cart')` to a callback removes that callback's
+  /// `ui:` suggestion and creates a `track:add_to_cart` one. Without this
+  /// lookup the approved entry would be orphaned and a duplicate seeded. The
+  /// entry is adopted only when its own suggestion is gone and nothing else
+  /// claimed it in this merge.
+  static ConfiguredEvent? _integratedEntry(
+    EventConfig stored,
+    EventSuggestion suggestion,
+    Set<String> suggestionKeys,
+    Set<String> seen,
+  ) {
+    if (suggestion.origin != EventOrigin.trackingCall) return null;
+    final entry = stored.byName(suggestion.name);
+    if (entry == null ||
+        entry.key == suggestion.key ||
+        suggestionKeys.contains(entry.key) ||
+        seen.contains(entry.key)) {
+      return null;
+    }
+    return entry;
   }
 
   static ConfiguredEvent _seed(EventSuggestion s, EventConfig stored) {
@@ -101,6 +136,8 @@ class EventCatalog {
     for (final c in s.candidates) {
       // Candidates the developer cannot use as-is are shown but not seeded.
       if (validateEventName(c.name) != null) continue;
+      // Fields only used in logic, or merely available, are shown not seeded.
+      if (c.usage == 'other' || c.usage == 'available') continue;
       properties[c.name] = PropertySchema(
         type: propertyTypes.contains(c.type) ? c.type : null,
       );

@@ -27,12 +27,15 @@ void _linkNavigationToInteractions(FileFacts facts) {
     }
     if (innermost != null) _connect(nav, innermost);
 
-    // Method references: every interaction pointing at the method shares it.
+    // Method references: every interaction pointing at the method shares it,
+    // unless it belongs to a control nested inside that method (a
+    // SnackBarAction or a sheet's button runs later, on its own tap).
     for (final i in facts.interactions) {
       final range = i.callbackRange;
       if (i.callbackKind == 'reference' &&
           range != null &&
-          range.contains(nav.range)) {
+          range.contains(nav.range) &&
+          !_ownedByNested(innermost, range)) {
         _connect(nav, i);
       }
     }
@@ -63,12 +66,23 @@ void _linkTrackingToInteractions(FileFacts facts) {
 
     for (final i in facts.interactions) {
       final range = i.callbackRange;
-      if (i.callbackKind == 'reference' && range != null && inside(range)) {
+      if (i.callbackKind == 'reference' &&
+          range != null &&
+          inside(range) &&
+          !_ownedByNested(innermost, range)) {
         i.trackingCallIds.add(t.id);
         t.interactionId ??= i.id;
       }
     }
   }
+}
+
+/// True when [innermost], the inline callback that directly contains a call,
+/// sits inside [methodRange]: the call runs when that nested control is
+/// used, not when the method runs.
+bool _ownedByNested(RawInteraction? innermost, OffsetRange methodRange) {
+  final nested = innermost?.callbackRange;
+  return nested != null && methodRange.contains(nested);
 }
 
 void _connect(RawNavigation nav, RawInteraction interaction) {

@@ -19,8 +19,20 @@ Each phase ends with tests and updated docs. Later phases are not started before
 
 - Phase 1: architecture, manifest spec, event spec and storage design are written. The JSON Schema files are in `shared/*/` (without a `$schema` property) with example files, and are tested in `cli/test/schema_test.dart`.
 - Phase 2: `journey init` and a basic `journey status` in `cli/`.
-- Developer-controlled event configuration (between Phases 3 and 4): `journey events` and subcommands, `.journey/event-config.json`. See [event-configuration.md](event-configuration.md).
+- Developer-controlled event configuration (between Phases 3 and 4): `journey setup`, `journey events` and subcommands, `.journey/event-config.json`, `EVENTS.md`, `UNRESOLVED.md`. Item fields of lists and grids are extracted by the analyzer. See [event-configuration.md](event-configuration.md) and [using-with-ai-assistants.md](using-with-ai-assistants.md).
+- AI assistance: handled through the developer's own IDE assistant using files and commands, not through an AI API. The provider-based design in [ai-understanding-design.md](ai-understanding-design.md) is not implemented and is superseded for now.
 - Phase 3: `journey analyze`, the analyzer pipeline and `analysis-report.json`. See [analyzer.md](analyzer.md). Tests run against the sample project in `cli/test/fixtures/sample_flutter_app`.
+
+## SDK status (Phases 7 and 8, first version)
+
+`sdk/flutter` (`journey_sdk`): `JourneySDK.initialize`, `trackAction`, `navigatorObserver`, `flush`, `endSession`; sessions with timeout; lifecycle events; bounded queue with serialized flushes, retry on failure and drop-oldest; `LocalJsonStorage`; asset and file manifest loaders; debug console output. Tests: `sdk/flutter/test` (contract tests against `shared/`, navigation widget tests, session and failure tests). The example app `examples/sample-flutter-app` uses it. Not done: validation of properties against the manifest, and manifest generation itself (Phases 4 to 6), so `manifest_version` is null for now.
+
+## Milestone: AI-assistant product (step 1 of 4 done)
+
+1. MCP server (`journey mcp`) wrapping the engine: 11 tools and an `add_analytics` prompt. See [mcp.md](mcp.md). Done.
+2. PostHog destination in the SDK, with consent and no personal data by default. Done: batched outbox, opt-in consent, anonymous id, `identify`/`reset`, `get_sdk_setup` checks.
+3. Packaging: compiled binary per OS, Kiro Power, Claude Code plugin.
+4. A non-technical user runs the full loop; then decide on a query tool.
 
 ## Open questions
 

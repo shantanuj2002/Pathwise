@@ -1,6 +1,6 @@
 # Design: Optional AI-Assisted Understanding Layer
 
-Status: **proposal, nothing implemented.** No existing code is changed by this document.
+Status: **proposal, not implemented, and superseded for now.** The project uses the developer's own IDE assistant through files and shell commands instead (see [using-with-ai-assistants.md](using-with-ai-assistants.md)). This design stays relevant if a built-in provider is ever wanted: the prerequisites P1 to P5, the closed-set verification and the data contracts still apply.
 
 ## 1. Summary and recommendation
 

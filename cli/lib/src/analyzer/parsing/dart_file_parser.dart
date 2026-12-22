@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/source/line_info.dart';
+import 'package:pub_semver/pub_semver.dart';
 
 import '../discovery/source_discovery.dart';
 
@@ -45,7 +47,23 @@ class ParseFailure {
 }
 
 /// Syntax-only parsing. Needs no pub get and no type resolution.
+///
+/// Parses with the project's language version ([languageVersion], from the
+/// lower bound of `environment: sdk:` in `pubspec.yaml`). The newest
+/// language rejects some syntax older versions accept, such as `var` or
+/// `final` on parameters, so parsing with it reports errors in valid code.
 class DartFileParser {
+  DartFileParser({this.languageVersion});
+
+  /// `(major, minor)`, or null for the analyzer's newest language version.
+  final (int, int)? languageVersion;
+
+  late final FeatureSet? _featureSet = switch (languageVersion) {
+    (final major, final minor) => FeatureSet.fromEnableFlags2(
+        sdkLanguageVersion: Version(major, minor, 0), flags: const []),
+    null => null,
+  };
+
   /// Returns a [ParsedFile] or a [ParseFailure]. Never throws for bad input.
   Object parse(SourceFile file) {
     final String content;
@@ -63,6 +81,7 @@ class DartFileParser {
         content: content,
         path: file.absolutePath,
         throwIfDiagnostics: false,
+        featureSet: _featureSet,
       );
       return ParsedFile(
         file: file,

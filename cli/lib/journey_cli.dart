@@ -18,3 +18,4 @@ export 'src/events/suggestion_builder.dart'
     show EventSuggestionBuilder, eventNamePattern, maxEventNameLength;
 export 'src/events/tracking_code.dart';
 export 'src/manifest/screen_id.dart';
+export 'src/events/unresolved_items.dart';

@@ -1,0 +1,5 @@
+# Runtime data and generated reports stay local.
+# config.json, manifest.json and manifest.pending.json are meant to be committed.
+data/
+reports/
+*.tmp

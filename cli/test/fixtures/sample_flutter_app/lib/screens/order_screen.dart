@@ -40,7 +40,8 @@ class OrderScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (_) => const HomeScreen(loggedIn: true)),
+                MaterialPageRoute(
+                    builder: (_) => const HomeScreen(loggedIn: true)),
                 (route) => false,
               );
             },

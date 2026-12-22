@@ -212,6 +212,12 @@ class InteractionFinding {
     required this.location,
     required this.callbackLocation,
     required this.confidence,
+    this.navigatesForward = false,
+    this.returnsResult = false,
+    this.onlyNavigates = false,
+    this.forwardsCallback = false,
+    this.icon,
+    this.labelHint,
   });
 
   final String id;
@@ -220,7 +226,9 @@ class InteractionFinding {
   final String widgetType;
   final String? constructor;
 
-  /// `onTap` or `onPressed`.
+  /// `onTap`, `onPressed`, `onLongPress`, `onDoubleTap`, `onSelected`,
+  /// `onChanged`, `onDestinationSelected`, `onDismissed` or
+  /// `onSelectionChanged`.
   final String callback;
 
   /// `inline_closure`, `method_reference`, or `expression`.
@@ -241,6 +249,25 @@ class InteractionFinding {
   final SourceLocation callbackLocation;
   final Confidence confidence;
 
+  /// The body opens another screen (any navigation other than a pop).
+  final bool navigatesForward;
+
+  /// The body pops with a value (`Navigator.pop(context, choice)`).
+  final bool returnsResult;
+
+  /// The body does nothing but navigate.
+  final bool onlyNavigates;
+
+  /// The widget passes its own callback field on unchanged; the interaction
+  /// is reported where the widget is used.
+  final bool forwardsCallback;
+
+  /// `Icons.*` name shown by the widget, without style suffix.
+  final String? icon;
+
+  /// Static words of a non-literal label, for naming only.
+  final String? labelHint;
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'owner_class': ownerClass,
@@ -259,6 +286,77 @@ class InteractionFinding {
         'location': location.toJson(),
         'callback_location': callbackLocation.toJson(),
         'confidence': confidence.toJson(),
+        'navigates_forward': navigatesForward,
+        'returns_result': returnsResult,
+        'only_navigates': onlyNavigates,
+        'forwards_callback': forwardsCallback,
+        'icon': icon,
+        'label_hint': labelHint,
+      };
+}
+
+/// A field read from the current item inside an item builder, for example
+/// `option.strikePrice` in a `ListView.builder` over `List<Option>`.
+class ItemField {
+  const ItemField({
+    required this.expression,
+    required this.path,
+    required this.displayed,
+    required this.bindable,
+    this.declaredType,
+    this.via,
+  });
+
+  /// Source text of the access, as written (`option.strikePrice`,
+  /// `item['symbol']`). Text only; never evaluated.
+  final String expression;
+
+  /// Segments after the item variable, joined by dots (`strikePrice`,
+  /// `price.amount`).
+  final String path;
+
+  /// True when the access sits inside `Text(...)`, `SelectableText(...)`,
+  /// `TextSpan(...)` or a string interpolation: the user sees this value.
+  final bool displayed;
+
+  /// False for map access (`item['symbol']`), which cannot be a binding.
+  final bool bindable;
+
+  /// Declared type of the field (`double`, `String?`) when the item class was
+  /// found in the project; null otherwise.
+  final String? declaredType;
+
+  /// Child widget class the read was found in, when the item is passed to
+  /// another widget (`OptionTile`). Null for reads in the builder itself.
+  final String? via;
+
+  ItemField withType(String? type) => ItemField(
+        expression: expression,
+        path: path,
+        displayed: displayed,
+        bindable: bindable,
+        declaredType: type,
+        via: via,
+      );
+
+  ItemField copyWith(
+          {String? expression, bool? displayed, bool? bindable, String? via}) =>
+      ItemField(
+        expression: expression ?? this.expression,
+        path: path,
+        displayed: displayed ?? this.displayed,
+        bindable: bindable ?? this.bindable,
+        declaredType: declaredType,
+        via: via ?? this.via,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'expression': expression,
+        'path': path,
+        'displayed': displayed,
+        'bindable': bindable,
+        'declared_type': declaredType,
+        'via': via,
       };
 }
 
@@ -278,6 +376,9 @@ class DynamicComponentFinding {
     required this.itemParameter,
     required this.itemExpression,
     required this.itemWidget,
+    required this.itemType,
+    required this.itemVariable,
+    required this.itemFields,
     required this.interactionIds,
     required this.trackingCallIds,
     required this.confidence,
@@ -306,6 +407,16 @@ class DynamicComponentFinding {
   /// example `options[index]`.
   final String? itemExpression;
   final String? itemWidget;
+
+  /// Class of the items, from the declared type of the collection
+  /// (`List<Option>` gives `Option`). Null when it cannot be read from source.
+  final String? itemType;
+
+  /// Variable holding the current item inside the builder (`option`).
+  final String? itemVariable;
+
+  /// Fields read from the item inside the builder, in source order.
+  final List<ItemField> itemFields;
   final List<String> interactionIds;
   final List<String> trackingCallIds;
   final Confidence confidence;
@@ -324,6 +435,9 @@ class DynamicComponentFinding {
         'item_parameter': itemParameter,
         'item_expression': itemExpression,
         'item_widget': itemWidget,
+        'item_type': itemType,
+        'item_variable': itemVariable,
+        'item_fields': [for (final f in itemFields) f.toJson()],
         'interaction_ids': interactionIds,
         'tracking_call_ids': trackingCallIds,
         'confidence': confidence.toJson(),

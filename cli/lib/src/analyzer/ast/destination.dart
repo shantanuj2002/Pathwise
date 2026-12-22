@@ -115,10 +115,16 @@ class ClassDestination extends DestinationRef {
     required this.className,
     required this.expression,
     required this.innerClassNames,
+    this.wrapper,
   });
 
   final String className;
   final String expression;
+
+  /// A provider or layout widget that was looked through to find
+  /// [className] (`BlocProvider`), or null. Pages such as `MaterialPage`
+  /// are not counted: they always hold the screen.
+  final String? wrapper;
 
   /// Other capitalized constructor calls inside the expression, in source
   /// order. Used only as candidates when [className] is a wrapper that is
@@ -159,11 +165,40 @@ class ConditionalDestination {
   final String? condition;
 }
 
+/// Widgets that pass their `child` through. The destination of
+/// `BlocProvider(create: ..., child: OrderScreen())` is `OrderScreen`.
+/// Includes pages (go_router), dependency providers (bloc, provider,
+/// riverpod) and layout or scope wrappers that never are a screen.
 const _pageWrappers = {
   'MaterialPage',
   'CupertinoPage',
   'NoTransitionPage',
-  'CustomTransitionPage'
+  'CustomTransitionPage',
+  'BlocProvider',
+  'MultiBlocProvider',
+  'RepositoryProvider',
+  'MultiRepositoryProvider',
+  'BlocListener',
+  'MultiBlocListener',
+  'ChangeNotifierProvider',
+  'ListenableProvider',
+  'Provider',
+  'MultiProvider',
+  'ProviderScope',
+  'UncontrolledProviderScope',
+  'SafeArea',
+  'PopScope',
+  'WillPopScope',
+  'Theme',
+  'Directionality',
+  'MediaQuery',
+  'Material',
+};
+const _pageTypes = {
+  'MaterialPage',
+  'CupertinoPage',
+  'NoTransitionPage',
+  'CustomTransitionPage',
 };
 const _pageRouteTypes = {
   'MaterialPageRoute',
@@ -271,7 +306,7 @@ class DestinationExtractor {
 
   static String? _and(String? a, String b) => a == null ? b : '$a && $b';
 
-  DestinationRef _fromWidgetExpression(Expression e) {
+  DestinationRef _fromWidgetExpression(Expression e, [String? wrapper]) {
     final call = constructorCallOf(e);
     if (call == null) {
       return UnknownDestination(
@@ -283,12 +318,18 @@ class DestinationExtractor {
     }
     if (_pageWrappers.contains(call.typeName)) {
       final child = call.namedArgument('child');
-      if (child != null) return _fromWidgetExpression(unwrap(child));
+      if (child != null) {
+        return _fromWidgetExpression(
+            unwrap(child),
+            wrapper ??
+                (_pageTypes.contains(call.typeName) ? null : call.typeName));
+      }
     }
     return ClassDestination(
       className: call.typeName,
       expression: ctx.text(e),
       innerClassNames: _innerClassNames(e),
+      wrapper: wrapper,
     );
   }
 

@@ -28,6 +28,9 @@ class TrackingRecommendation {
   final List<String> notes;
 }
 
+/// Import that makes `JourneySDK` available in app code.
+const sdkImport = "import 'package:journey_sdk/journey_sdk.dart';";
+
 /// Builds the suggested `JourneySDK.trackAction(...)` call.
 ///
 /// Names, property names and bindings are validated when stored, so they are
@@ -74,6 +77,11 @@ class TrackingCodeGenerator {
     if (existing != null) {
       notes.add(
           'A call with this name already exists at ${existing.location}; compare it with the code above.');
+    } else {
+      notes.add(
+          'Put the call first in the callback, before any navigation, so the event is recorded on the '
+          'screen where the tap happened; if the callback returns early when it cannot go ahead, put '
+          'the call after that check. The file needs `$sdkImport`.');
     }
     notes.addAll(view.integrationNotes);
     if (!event.sourcePresent) {

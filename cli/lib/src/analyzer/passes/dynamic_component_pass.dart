@@ -2,7 +2,9 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 
 import '../ast/ast_support.dart';
+import '../ast/item_field_collector.dart';
 import '../model/common.dart';
+import '../model/findings.dart';
 import 'raw_facts.dart';
 
 /// `Type.constructor` pairs treated as dynamic components.
@@ -56,6 +58,9 @@ class DynamicComponentPass extends RecursiveAstVisitor<void> {
     String? indexParameter;
     String? itemExpression;
     String? itemWidget;
+    String? itemVariable;
+    var itemFields = const <ItemField>[];
+    var consumers = const <ItemConsumer>[];
     SourceLocation? builderLocation;
     OffsetRange? builderRange;
 
@@ -63,7 +68,15 @@ class DynamicComponentPass extends RecursiveAstVisitor<void> {
       final params = builder.parameters?.parameters ?? const [];
       if (params.length >= 2) indexParameter = params[1].name?.lexeme;
       if (indexParameter != null) {
-        itemExpression = _firstIndexedExpression(builder, indexParameter);
+        final indexed = _firstIndexed(builder, indexParameter);
+        itemExpression = indexed == null ? null : ctx.text(indexed, max: 100);
+        // `final option = options[index];` names the current item.
+        final declaration = indexed?.parent;
+        if (declaration is VariableDeclaration) {
+          itemVariable = declaration.name.lexeme;
+          itemFields = _itemFields(builder.body, itemVariable);
+          consumers = _consumers(builder.body, itemVariable);
+        }
       }
       itemWidget = _returnedType(builder);
       builderLocation = ctx.locationOf(builder);
@@ -85,6 +98,9 @@ class DynamicComponentPass extends RecursiveAstVisitor<void> {
       itemParameter: indexParameter,
       itemExpression: itemExpression,
       itemWidget: itemWidget,
+      itemVariable: itemVariable,
+      itemFields: itemFields,
+      itemConsumers: consumers,
       // A non-closure builder cannot be inspected further.
       confidence:
           builder is FunctionExpression ? Confidence.high : Confidence.medium,
@@ -107,6 +123,14 @@ class DynamicComponentPass extends RecursiveAstVisitor<void> {
       itemExpression: null,
       itemWidget:
           generated.closure == null ? null : _returnedType(generated.closure!),
+      itemVariable: generated.itemParameter,
+      itemFields: generated.closure == null || generated.itemParameter == null
+          ? const []
+          : _itemFields(generated.closure!.body, generated.itemParameter!),
+      itemConsumers:
+          generated.closure == null || generated.itemParameter == null
+              ? const []
+              : _consumers(generated.closure!.body, generated.itemParameter!),
       confidence: Confidence.medium,
     );
   }
@@ -121,6 +145,9 @@ class DynamicComponentPass extends RecursiveAstVisitor<void> {
     required String? itemParameter,
     required String? itemExpression,
     required String? itemWidget,
+    required String? itemVariable,
+    required List<ItemField> itemFields,
+    required List<ItemConsumer> itemConsumers,
     required Confidence confidence,
   }) {
     final location = ctx.locationOf(call.node);
@@ -138,6 +165,9 @@ class DynamicComponentPass extends RecursiveAstVisitor<void> {
       itemParameter: itemParameter,
       itemExpression: itemExpression,
       itemWidget: itemWidget,
+      itemVariable: itemVariable,
+      itemFields: itemFields,
+      itemConsumers: itemConsumers,
       confidence: confidence,
     ));
   }
@@ -157,12 +187,23 @@ class DynamicComponentPass extends RecursiveAstVisitor<void> {
   }
 
   /// First `x[index]` expression in the builder body.
-  String? _firstIndexedExpression(
+  IndexExpression? _firstIndexed(
       FunctionExpression builder, String indexParameter) {
     final finder = _IndexFinder(indexParameter);
     builder.body.accept(finder);
-    final found = finder.found;
-    return found == null ? null : ctx.text(found, max: 100);
+    return finder.found;
+  }
+
+  /// Fields read from [itemVariable] anywhere inside [body].
+  List<ItemField> _itemFields(AstNode body, String itemVariable) {
+    return collectItemFields(ctx, itemVariable, body);
+  }
+
+  /// Widgets built inside [body] that receive [itemVariable] as an argument.
+  List<ItemConsumer> _consumers(AstNode body, String itemVariable) {
+    final finder = _ConsumerFinder(itemVariable);
+    body.accept(finder);
+    return finder.consumers;
   }
 
   /// Widget type returned first by [function], if it is a constructor call.
@@ -249,5 +290,44 @@ class _IndexFinder extends RecursiveAstVisitor<void> {
       found = node;
     }
     super.visitIndexExpression(node);
+  }
+}
+
+/// Finds `Widget(param: item)` and `Widget(item)` calls.
+class _ConsumerFinder extends RecursiveAstVisitor<void> {
+  _ConsumerFinder(this.itemVariable);
+
+  final String itemVariable;
+  final consumers = <ItemConsumer>[];
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    _check(node);
+    super.visitMethodInvocation(node);
+  }
+
+  @override
+  void visitInstanceCreationExpression(InstanceCreationExpression node) {
+    _check(node);
+    super.visitInstanceCreationExpression(node);
+  }
+
+  void _check(AstNode node) {
+    final call = constructorCallOf(node);
+    if (call == null || call.constructorName != null) return;
+    for (final argument in call.arguments.arguments) {
+      if (argument is NamedArgument) {
+        final value = unwrap(argument.argumentExpression);
+        if (value is SimpleIdentifier && value.name == itemVariable) {
+          consumers.add(ItemConsumer(
+              widget: call.typeName, parameter: argument.name.lexeme));
+        }
+      } else if (argument is Expression) {
+        final value = unwrap(argument);
+        if (value is SimpleIdentifier && value.name == itemVariable) {
+          consumers.add(ItemConsumer(widget: call.typeName, parameter: null));
+        }
+      }
+    }
   }
 }

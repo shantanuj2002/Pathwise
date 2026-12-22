@@ -6,6 +6,8 @@ import '../util/json_files.dart';
 import 'analyze_command.dart';
 import 'events_command.dart';
 import 'init_command.dart';
+import 'mcp_command.dart';
+import 'setup_command.dart';
 import 'status_command.dart';
 
 /// Entry point for the `journey` CLI. Returns the process exit code.
@@ -20,8 +22,10 @@ class JourneyRunner extends CommandRunner<int> {
     final sink = out ?? stdout;
     addCommand(InitCommand(out: sink));
     addCommand(AnalyzeCommand(out: sink, clock: clock));
+    addCommand(SetupCommand(out: sink, clock: clock ?? DateTime.now));
     addCommand(EventsCommand(out: sink, clock: clock ?? DateTime.now));
     addCommand(StatusCommand(out: sink));
+    addCommand(McpCommand(clock: clock));
   }
 
   final StringSink _err;

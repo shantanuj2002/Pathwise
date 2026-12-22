@@ -21,7 +21,8 @@ class MyApp extends StatelessWidget {
       },
       onGenerateRoute: (settings) {
         if (settings.name == '/login') {
-          return MaterialPageRoute(settings: settings, builder: (_) => const LoginScreen());
+          return MaterialPageRoute(
+              settings: settings, builder: (_) => const LoginScreen());
         }
         return null;
       },

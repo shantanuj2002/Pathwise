@@ -1,5 +1,6 @@
 import 'package:args/command_runner.dart';
 
+import '../events/event_catalog.dart';
 import '../events/event_config.dart';
 import '../events/event_workflow.dart';
 import '../events/tracking_code.dart';
@@ -62,6 +63,7 @@ class EventsReviewCommand extends EventsCommandBase {
     final ws = openWorkspace();
     final queue = ws.workflow.startReview();
     ws.save();
+    ws.writeDocs();
     writeReviewQueue(queue, ws.workflow, out);
     out.writeln('');
     out.writeln('Saved ${ws.paths.relative(ws.paths.eventConfig)}');
@@ -81,20 +83,58 @@ class EventsApproveCommand extends EventsCommandBase {
       'Approve an event. Every property needs a type and a binding first.';
 
   @override
-  String get invocation => 'journey events approve <event-name>';
+  String get invocation =>
+      'journey events approve <event-name> [<event-name> ...]';
 
   @override
   Future<int> run() async {
-    final ref = _arguments(this, 1, '<event-name>').single;
+    final refs = argResults!.rest;
+    if (refs.isEmpty) {
+      throw UsageException(
+          'Expected at least one argument: <event-name>', usage);
+    }
     final ws = openWorkspace();
-    ws.workflow.approve(ref, now: clock());
+    final skipped = <String>{};
+    if (refs.length == 1) {
+      // One event keeps its precise errors ("already approved").
+      ws.workflow.approve(refs.single, now: clock());
+    } else {
+      // Several events: all or nothing, so a partly approved list cannot
+      // happen. Events approved before are skipped.
+      final result = ws.workflow.approveAll(refs, now: clock());
+      skipped.addAll(result.alreadyApproved);
+      for (final name in result.alreadyApproved) {
+        out.writeln('Already approved: $name');
+      }
+      if (result.approved.isEmpty) {
+        out.writeln('Nothing to do: every event was already approved.');
+        return 0;
+      }
+    }
     saved(ws);
 
-    final view = ws.catalog.find(ref)!;
-    out.writeln('Approved "${view.event.name}" (${view.status.json}).');
-    if (view.status.json == 'integration_required') {
+    final todo = <String>[];
+    final reported = <String>{};
+    for (final ref in refs) {
+      final view = ws.catalog.find(ref);
+      if (view == null ||
+          !view.isApproved ||
+          skipped.contains(view.event.name) ||
+          !reported.add(view.event.name)) {
+        continue;
+      }
+      out.writeln('Approved "${view.event.name}" (${view.status.json}).');
+      if (view.status == EventStatus.integrationRequired) {
+        todo.add(view.event.name);
+      }
+    }
+    if (todo.length == 1) {
       out.writeln(
-          'Add the tracking call to your source: journey events show ${view.event.name}');
+          'Add the tracking call to your source: journey events show ${todo.single}');
+    } else if (todo.isNotEmpty) {
+      out.writeln(
+          'Add the tracking calls to your source (journey events show <name>): '
+          '${todo.join(', ')}');
     }
     return 0;
   }
@@ -266,6 +306,32 @@ class EventsRemovePropertyCommand extends EventsCommandBase {
     ws.workflow.removeProperty(args[0], args[1]);
     saved(ws);
     out.writeln('Removed property "${args[1]}". Status: pending_review.');
+    return 0;
+  }
+}
+
+class EventsDescribeCommand extends EventsCommandBase {
+  EventsDescribeCommand({required super.out, required super.clock});
+
+  @override
+  String get name => 'describe';
+
+  @override
+  String get description =>
+      'Say in plain words when an event is recorded, for TRACKING_PLAN.md. '
+      'Does not change the decision.';
+
+  @override
+  String get invocation =>
+      'journey events describe <event-name> "When someone places an order"';
+
+  @override
+  Future<int> run() async {
+    final args = _arguments(this, 2, '<event-name> <description>');
+    final ws = openWorkspace();
+    ws.workflow.describe(args[0], args[1]);
+    saved(ws);
+    out.writeln('Described "${ws.catalog.find(args[0])!.event.name}".');
     return 0;
   }
 }

@@ -1,0 +1,7 @@
+name: watchlist_app
+description: "Fixture: a list whose items can be tapped, with no tracking call yet."
+environment:
+  sdk: ^3.5.0
+dependencies:
+  flutter:
+    sdk: flutter

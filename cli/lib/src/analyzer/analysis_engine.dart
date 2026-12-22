@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:yaml/yaml.dart';
 import '../project/journey_paths.dart';
 import 'discovery/source_discovery.dart';
 import 'model/analysis_result.dart';
@@ -43,7 +46,8 @@ class AnalysisEngine {
       ));
     }
 
-    final parser = DartFileParser();
+    final parser =
+        DartFileParser(languageVersion: projectLanguageVersion(paths.pubspec));
     for (final source in discovery.files) {
       final parsed = parser.parse(source);
       if (parsed is ParseFailure) {
@@ -152,6 +156,15 @@ class AnalysisEngine {
         ),
     ];
 
+    final rawNavById = {
+      for (final f in facts)
+        for (final n in f.navigation) n.id: n,
+    };
+    bool anyNavigation(RawInteraction i, bool Function(RawNavigation n) test) =>
+        i.navigationIds.any((id) {
+          final n = rawNavById[id];
+          return n != null && test(n);
+        });
     final interactions = [
       for (final f in facts)
         for (final i in f.interactions)
@@ -173,8 +186,26 @@ class AnalysisEngine {
             location: i.location,
             callbackLocation: i.callbackLocation,
             confidence: i.confidence,
+            navigatesForward:
+                anyNavigation(i, (n) => n.action != NavigationAction.pop),
+            returnsResult: anyNavigation(i, (n) => n.hasResult),
+            onlyNavigates: i.onlyNavigates,
+            forwardsCallback: i.forwardsCallback,
+            icon: i.icon,
+            labelHint: i.labelHint,
           ),
     ]..sort((a, b) => a.location.compareTo(b.location));
+
+    // Item classes come from the declared type of the collection, e.g.
+    // `final List<Option> options` gives `Option`.
+    final itemTypes = <String, String>{
+      for (final f in facts)
+        for (final d in f.dynamicComponents)
+          if (index.itemTypeOfCollection(
+                  d.ownerClass, d.collectionExpression, d.location.file)
+              case final type?)
+            d.id: type,
+    };
 
     final dynamicComponents = [
       for (final f in facts)
@@ -193,6 +224,15 @@ class AnalysisEngine {
             itemParameter: d.itemParameter,
             itemExpression: d.itemExpression,
             itemWidget: d.itemWidget,
+            itemType: itemTypes[d.id],
+            itemVariable: d.itemVariable,
+            itemFields: [
+              for (final f in _withChildReads(d, index))
+                f.withType(itemTypes[d.id] == null || !f.bindable
+                    ? null
+                    : index.declaredFieldType(
+                        itemTypes[d.id]!, f.path.split('.'), d.location.file)),
+            ],
             interactionIds: d.interactionIds,
             trackingCallIds: d.trackingCallIds,
             confidence: d.confidence,
@@ -258,4 +298,54 @@ class AnalysisEngine {
           'route ${r.path ?? '(unreadable path)'} in a routes map',
         RouteKind.pageRoute => 'a page route',
       };
+
+  /// The item's own field reads plus those of child widgets that receive the
+  /// item (`OptionTile(option: option)`), expressed in the builder's scope.
+  /// One level only: a child that passes the item on again is not followed.
+  List<ItemField> _withChildReads(RawDynamicComponent d, ProjectIndex index) {
+    final merged = {for (final f in d.itemFields) f.expression: f};
+    final variable = d.itemVariable;
+    if (variable == null) return merged.values.toList();
+
+    for (final consumer in d.itemConsumers) {
+      final parameter = consumer.parameter ??
+          index.soleField(consumer.widget, d.location.file);
+      if (parameter == null) continue;
+      for (final read
+          in index.readsOfField(consumer.widget, parameter, d.location.file)) {
+        final expression = read.bindable
+            ? '$variable.${read.path}'
+            : '$variable[\'${read.path}\']';
+        final existing = merged[expression];
+        merged[expression] = existing == null
+            ? read.copyWith(expression: expression, via: consumer.widget)
+            : existing.copyWith(
+                displayed: existing.displayed || read.displayed);
+      }
+    }
+    return merged.values.toList();
+  }
+}
+
+/// Language version of the project: the lower bound of `environment: sdk:`
+/// in [pubspecPath] (`">=3.0.0 <4.0.0"` and `^3.0.0` give `(3, 0)`). Null
+/// when it cannot be read; the parser then uses its newest version.
+(int, int)? projectLanguageVersion(String pubspecPath) {
+  try {
+    final yaml = loadYaml(File(pubspecPath).readAsStringSync());
+    final environment = yaml is Map ? yaml['environment'] : null;
+    final sdk = environment is Map ? environment['sdk'] : null;
+    if (sdk is! String) return null;
+    final match = RegExp(r'(?:>=|\^)\s*(\d+)\.(\d+)').firstMatch(sdk) ??
+        RegExp(r'^\s*(\d+)\.(\d+)').firstMatch(sdk);
+    if (match == null) return null;
+    final version = (int.parse(match[1]!), int.parse(match[2]!));
+    // Dart 2 code needs null-safety-era parsing at least; below 2.12 the
+    // analyzer's legacy mode is not useful for syntax-only analysis.
+    return version.$1 < 2 || (version.$1 == 2 && version.$2 < 12)
+        ? (2, 12)
+        : version;
+  } on Object {
+    return null;
+  }
 }

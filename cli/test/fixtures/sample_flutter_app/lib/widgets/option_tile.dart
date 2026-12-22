@@ -8,5 +8,10 @@ class OptionTile extends StatelessWidget {
   final Option option;
 
   @override
-  Widget build(BuildContext context) => Text(option.symbol);
+  Widget build(BuildContext context) {
+    return ListTile(
+      title: Text(option.symbol),
+      subtitle: Text('${option.strikePrice} ${option.optionType}'),
+    );
+  }
 }

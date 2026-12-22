@@ -97,7 +97,7 @@ void main() {
       expect(text, contains('Events (3)'));
       expect(text, contains('select_option_strike'));
       expect(text, contains('profile_save_press'));
-      expect(text, contains('settings_items_item_tap'));
+      expect(text, contains('select_item'));
       expect(text, contains('suggested'));
       expect(text, contains('lib/screens/profile_screen.dart:'));
       expect(snapshot(project), before, reason: 'listing is read-only');
@@ -183,7 +183,7 @@ void main() {
       expect(events.every((e) => e['decision'] == 'pending_review'), isTrue);
       final text = out.toString();
       expect(text, contains('Events awaiting review (3)'));
-      expect(text, contains('needs: property "underlying" has no type'));
+      expect(text, contains('needs: property "lot_size" has no binding'));
       expect(
           text, contains('ready: journey events approve profile_save_press'));
     });
@@ -202,12 +202,12 @@ void main() {
       await init();
       await run(['events', 'review']);
       await run(['events', 'approve', 'profile_save_press']);
-      await run(['events', 'reject', 'settings_items_item_tap']);
+      await run(['events', 'reject', 'select_item']);
 
       await run(['events', 'review']);
 
       expect(out.toString(), contains('Events awaiting review (1)'));
-      expect(out.toString(), isNot(contains('settings_items_item_tap')));
+      expect(out.toString(), isNot(contains('select_item')));
     });
 
     test('reports an empty queue', () async {
@@ -235,10 +235,8 @@ void main() {
       expect(text, contains('Screen:     option_chain (OptionChainScreen)'));
       expect(text, contains('Trigger:    GestureDetector.onTap'));
       expect(text, contains('ListView.builder, current item `options[index]`'));
-      expect(
-          text,
-          contains(
-              'underlying: (type not set), required, binding option.symbol'));
+      expect(text,
+          contains('underlying: string, required, binding option.symbol'));
       expect(text, contains('lot_size: number, required, binding (not set)'));
       expect(text, contains('Code is generated after approval'));
       expect(text, contains('Before approval:'));
@@ -268,6 +266,75 @@ void main() {
   });
 
   group('journey events approve', () {
+    test('several events: all approved together, already approved skipped',
+        () async {
+      await init();
+      await configureStrike();
+      await run(['events', 'approve', 'select_item']);
+      final code = await run([
+        'events',
+        'approve',
+        'profile_save_press',
+        'select_option_strike',
+        'select_item'
+      ]);
+      expect(code, 0, reason: err.toString());
+      expect(out.toString(), contains('Already approved: select_item'));
+      expect(out.toString(), contains('Approved "profile_save_press"'));
+      expect(out.toString(), contains('Approved "select_option_strike"'));
+      expect(out.toString(), isNot(contains('Approved "select_item"')));
+      for (final n in ['profile_save_press', 'select_option_strike']) {
+        expect(eventJson(n)['decision'], 'approved', reason: n);
+      }
+    });
+    test('several events: one not ready means none is approved', () async {
+      await init();
+      final before = await () async {
+        await run(['events', 'review']);
+        return configFile().readAsStringSync();
+      }();
+      final code = await run(
+          ['events', 'approve', 'profile_save_press', 'select_option_strike']);
+      expect(code, 1);
+      expect(err.toString(), contains('Nothing was approved'));
+      expect(err.toString(), contains('"lot_size" has no binding'));
+      expect(configFile().readAsStringSync(), before);
+    });
+    test('describe sets a plain-language line and keeps the decision',
+        () async {
+      await init();
+      await run(['events', 'approve', 'profile_save_press']);
+      expect(
+          await run([
+            'events',
+            'describe',
+            'profile_save_press',
+            'When someone saves their profile'
+          ]),
+          0,
+          reason: err.toString());
+      final e = eventJson('profile_save_press');
+      expect(e['decision'], 'approved');
+      expect((e['definition'] as Map)['description'],
+          'When someone saves their profile');
+      final plan = File(p.join(project.path, '.journey', 'TRACKING_PLAN.md'))
+          .readAsStringSync();
+      expect(plan, contains('**When someone saves their profile**'));
+
+      expect(await run(['events', 'describe', 'profile_save_press', 'x' * 201]),
+          1);
+      expect(err.toString(), contains('longer than 200'));
+    });
+    test('a hand-edited description that is not one line is refused', () async {
+      await init();
+      await run(['events', 'review']);
+      final json = readConfig();
+      ((json['events'] as List).first as Map)['definition']['description'] =
+          'two\nlines';
+      configFile().writeAsStringSync(jsonEncode(json));
+      expect(await run(['events']), 1);
+      expect(err.toString(), contains('single line'));
+    });
     test('fails with the list of missing items and keeps the config unchanged',
         () async {
       await init();
@@ -278,7 +345,7 @@ void main() {
 
       expect(code, 1);
       expect(err.toString(), contains('Cannot approve "select_option_strike"'));
-      expect(err.toString(), contains('"underlying" has no type'));
+      expect(err.toString(), contains('"lot_size" has no binding'));
       expect(err.toString(), contains('journey events set-property'));
       expect(configFile().readAsStringSync(), before);
     });
@@ -305,6 +372,58 @@ void main() {
       expect(out.toString(), contains('(integration_required)'));
       expect(
           out.toString(), contains('journey events show profile_save_press'));
+    });
+
+    test('adding the call keeps one entry, now integrated, with no duplicate',
+        () async {
+      await init();
+      await run(['events', 'rename', 'profile_save_press', 'save_profile']);
+      await run(['events', 'approve', 'save_profile']);
+      final before = eventJson('save_profile');
+
+      final screen =
+          File(p.join(project.path, 'lib', 'screens', 'profile_screen.dart'));
+      screen.writeAsStringSync(screen.readAsStringSync().replaceFirst(
+          "debugPrint('saved');",
+          "JourneySDK.trackAction('save_profile');\n          debugPrint('saved');"));
+
+      expect(await run(['events', 'show', 'save_profile']), 0);
+      expect(out.toString(), contains('Status:     integrated'));
+      expect(out.toString(), isNot(contains('was not found')));
+      await run(['events']);
+      expect(out.toString(), isNot(contains('save_profile_2')));
+
+      await run(['events', 'review']); // A writing command, to persist.
+      final events = (readConfig()['events'] as List)
+          .cast<Map<String, dynamic>>()
+          .where((e) => ((e['definition'] as Map)['name'] as String)
+              .startsWith('save_profile'))
+          .toList();
+      expect(events, hasLength(1));
+      expect(events.single['id'], before['id']);
+      expect(events.single['decision'], 'approved');
+      expect(events.single['source_present'], isTrue);
+    });
+
+    test('a call with an approved name in another place is the same event',
+        () async {
+      await init();
+      await run(['events', 'rename', 'profile_save_press', 'save_profile']);
+      await run(['events', 'approve', 'save_profile']);
+
+      // The call goes into a helper method, not into the button's callback,
+      // so the button's own suggestion stays and a tracking-call suggestion
+      // with the same name appears. It must not become save_profile_2.
+      final screen =
+          File(p.join(project.path, 'lib', 'screens', 'profile_screen.dart'));
+      screen.writeAsStringSync(screen.readAsStringSync().replaceFirst(
+          'class ProfileScreen',
+          "void saved() { JourneySDK.trackAction('save_profile'); }\nclass ProfileScreen"));
+
+      await run(['events']);
+      expect(out.toString(), isNot(contains('save_profile_2')));
+      await run(['events', 'show', 'save_profile']);
+      expect(out.toString(), contains('Status:     integrated'));
     });
   });
 
@@ -373,11 +492,11 @@ void main() {
     test('reject stores the decision, time and reason', () async {
       await init();
 
-      final code = await run(
-          ['events', 'reject', 'settings_items_item_tap', '--reason', 'noise']);
+      final code =
+          await run(['events', 'reject', 'select_item', '--reason', 'noise']);
 
       expect(code, 0, reason: err.toString());
-      final e = eventJson('settings_items_item_tap');
+      final e = eventJson('select_item');
       expect(e['decision'], 'rejected');
       expect(e['decided_at'], '2025-01-15T10:00:00.000Z');
       expect(e['notes'], 'noise');
@@ -385,13 +504,13 @@ void main() {
 
     test('a rejected event stays rejected after more analysis runs', () async {
       await init();
-      await run(['events', 'reject', 'settings_items_item_tap']);
+      await run(['events', 'reject', 'select_item']);
 
       await run(['events', 'review']);
       await run(['events']);
 
       expect(out.toString(), contains('rejected'));
-      expect(eventJson('settings_items_item_tap')['decision'], 'rejected');
+      expect(eventJson('select_item')['decision'], 'rejected');
     });
 
     test('rename updates the name and returns the event to pending_review',

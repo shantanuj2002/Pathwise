@@ -11,7 +11,8 @@ final router = GoRouter(
       routes: [
         GoRoute(
           path: ':id',
-          builder: (context, state) => OrderDetailScreen(id: state.pathParameters['id']!),
+          builder: (context, state) =>
+              OrderDetailScreen(id: state.pathParameters['id']!),
         ),
       ],
     ),

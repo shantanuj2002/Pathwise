@@ -39,3 +39,11 @@ Map<String, dynamic> readJsonObject(File file) {
   }
   return decoded;
 }
+
+/// Writes [text] atomically (temp file in the same directory, then rename).
+void writeTextAtomic(File file, String text) {
+  file.parent.createSync(recursive: true);
+  final tmp = File('${file.path}.tmp');
+  tmp.writeAsStringSync(text, flush: true);
+  tmp.renameSync(file.path);
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "application": {
+    "id": "shop_sample",
+    "name": "shop_sample",
+    "framework": "flutter"
+  },
+  "project": {
+    "source_dir": "lib",
+    "exclude": [
+      "**/*.g.dart",
+      "**/*.freezed.dart"
+    ]
+  }
+}

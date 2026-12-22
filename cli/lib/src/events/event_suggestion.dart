@@ -36,7 +36,12 @@ enum EventOrigin {
 /// A property seen in source. Only a candidate: the developer decides whether
 /// it becomes part of the event schema.
 class CandidateProperty {
-  const CandidateProperty({required this.name, this.type, this.bindingHint});
+  const CandidateProperty({
+    required this.name,
+    this.type,
+    this.bindingHint,
+    this.usage,
+  });
 
   final String name;
 
@@ -47,21 +52,34 @@ class CandidateProperty {
   /// `option.symbol`). Text only.
   final String? bindingHint;
 
-  Map<String, dynamic> toJson() =>
-      {'name': name, 'type': type, 'binding_hint': bindingHint};
+  /// For fields read from a list or grid item: `displayed` (shown to the user
+  /// in the item) or `other` (only used in logic). Null for properties already
+  /// passed to an existing tracking call.
+  final String? usage;
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'type': type,
+        'binding_hint': bindingHint,
+        'usage': usage,
+      };
 
   static CandidateProperty? tryParse(Object? value) {
     if (value is! Map || value['name'] is! String) return null;
     final type = value['type'];
     final hint = value['binding_hint'];
+    final usage = value['usage'];
     if ((type != null && type is! String) ||
-        (hint != null && hint is! String)) {
+        (hint != null && hint is! String) ||
+        (usage != null && usage is! String)) {
       return null;
     }
     return CandidateProperty(
-        name: value['name'] as String,
-        type: type as String?,
-        bindingHint: hint as String?);
+      name: value['name'] as String,
+      type: type as String?,
+      bindingHint: hint as String?,
+      usage: usage as String?,
+    );
   }
 }
 
@@ -95,6 +113,8 @@ class SuggestionComponent {
     this.itemExpression,
     this.itemParameter,
     this.collection,
+    this.itemType,
+    this.itemVariable,
   });
 
   /// Analyzer dynamic component id.
@@ -109,12 +129,20 @@ class SuggestionComponent {
   final String? itemParameter;
   final String? collection;
 
+  /// Class of the items (`Option`), when it could be read from source.
+  final String? itemType;
+
+  /// Variable holding the current item inside the builder (`option`).
+  final String? itemVariable;
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'widget': widget,
         'item_expression': itemExpression,
         'item_parameter': itemParameter,
         'collection': collection,
+        'item_type': itemType,
+        'item_variable': itemVariable,
       };
 
   static SuggestionComponent? tryParse(Object? value) {
@@ -129,6 +157,8 @@ class SuggestionComponent {
       itemExpression: str('item_expression'),
       itemParameter: str('item_parameter'),
       collection: str('collection'),
+      itemType: str('item_type'),
+      itemVariable: str('item_variable'),
     );
   }
 }
@@ -155,6 +185,7 @@ class EventSuggestion {
     required this.candidates,
     required this.confidence,
     required this.findingIds,
+    this.nameNote,
   });
 
   /// `evt_` plus a hash of [key]. Stable while the key is stable.
@@ -189,6 +220,30 @@ class EventSuggestion {
   /// Analyzer finding ids this suggestion was derived from.
   final List<String> findingIds;
 
+  /// Set when [name] was changed to avoid a clash with another event, or does
+  /// not match the literal used in source. The developer should check it.
+  final String? nameNote;
+
+  EventSuggestion withName(String newName, String note) => EventSuggestion(
+        id: id,
+        key: key,
+        name: newName,
+        kind: kind,
+        origin: origin,
+        screenId: screenId,
+        screenClass: screenClass,
+        ownerClass: ownerClass,
+        trigger: trigger,
+        component: component,
+        label: label,
+        source: source,
+        callbackSource: callbackSource,
+        candidates: candidates,
+        confidence: confidence,
+        findingIds: findingIds,
+        nameNote: note,
+      );
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'key': key,
@@ -206,6 +261,7 @@ class EventSuggestion {
         'candidate_properties': [for (final c in candidates) c.toJson()],
         'confidence': confidence.toJson(),
         'finding_ids': findingIds,
+        'name_note': nameNote,
       };
 
   /// Parses a stored suggestion. Returns null when malformed.
@@ -253,6 +309,7 @@ class EventSuggestion {
       candidates: parsedCandidates.cast<CandidateProperty>(),
       confidence: confidence,
       findingIds: findings.cast<String>(),
+      nameNote: str('name_note'),
     );
   }
 }

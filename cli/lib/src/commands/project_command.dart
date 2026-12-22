@@ -45,15 +45,19 @@ abstract class ProjectCommand extends Command<int> {
   FlutterProject loadProject() => FlutterProject.load(projectPath);
 
   /// Like [loadProject], and also requires `.journey/config.json`.
-  InitializedProject loadInitialized() {
-    final project = loadProject();
-    final paths = project.paths;
-    if (!paths.configFile.existsSync()) {
-      throw JourneyException(
-          'Journey Intelligence is not initialized in ${paths.projectRoot}. Run: journey init --project-path ${paths.projectRoot}');
-    }
-    final config = JourneyConfig.fromJson(readJsonObject(paths.configFile),
-        origin: paths.config);
-    return InitializedProject(project, config);
+  InitializedProject loadInitialized() => loadInitializedProject(projectPath);
+}
+
+/// Loads the Flutter project at [projectPath] and its `.journey/config.json`.
+/// Throws `JourneyException` when either is missing or invalid.
+InitializedProject loadInitializedProject(String projectPath) {
+  final project = FlutterProject.load(projectPath);
+  final paths = project.paths;
+  if (!paths.configFile.existsSync()) {
+    throw JourneyException(
+        'Journey Intelligence is not initialized in ${paths.projectRoot}. Run: journey init --project-path ${paths.projectRoot}');
   }
+  final config = JourneyConfig.fromJson(readJsonObject(paths.configFile),
+      origin: paths.config);
+  return InitializedProject(project, config);
 }

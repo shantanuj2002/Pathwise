@@ -51,6 +51,7 @@ class NavigationPass extends RecursiveAstVisitor<void> {
         baseConfidence: call.confidence,
         location: location,
         range: OffsetRange(node.offset, node.end),
+        hasResult: call.hasResult,
       ));
     }
   }

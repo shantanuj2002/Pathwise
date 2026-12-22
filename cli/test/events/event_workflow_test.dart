@@ -41,11 +41,8 @@ void main() {
     test('seeds new suggestions as suggested, with candidate properties', () {
       final catalog = merge();
 
-      expect(catalog.config.events.map((e) => e.name), [
-        'select_option_strike',
-        'profile_save_press',
-        'settings_items_item_tap'
-      ]);
+      expect(catalog.config.events.map((e) => e.name),
+          ['select_option_strike', 'profile_save_press', 'select_item']);
       expect(
           catalog.config.events
               .every((e) => e.decision == EventDecision.suggested),
@@ -59,8 +56,9 @@ void main() {
         'lot_size',
         'is_weekly'
       ]);
-      expect(e.properties['underlying']!.type, isNull,
-          reason: 'unknown types stay unset');
+      expect(e.properties['underlying']!.type, 'string',
+          reason: 'taken from the declared type of Option.symbol');
+      expect(e.properties['strike_price']!.type, 'number');
       expect(e.properties['lot_size']!.type, 'number');
       expect(
           e.bindings,
@@ -148,7 +146,6 @@ void main() {
           (e) => e.message,
           'message',
           allOf(
-            contains('"underlying" has no type'),
             contains('"lot_size" has no binding'),
             contains('"is_weekly" has no binding'),
           ),
@@ -185,7 +182,7 @@ void main() {
         'startReview moves suggested events to pending_review and leaves decisions alone',
         () {
       final w = EventWorkflow(merge());
-      w.reject('settings_items_item_tap', now: _now);
+      w.reject('select_item', now: _now);
       w.approve('profile_save_press', now: _now);
 
       final queue = w.startReview();
@@ -193,7 +190,7 @@ void main() {
       expect(queue.map((v) => v.event.name), ['select_option_strike']);
       expect(w.catalog.config.byName('profile_save_press')!.decision,
           EventDecision.approved);
-      expect(w.catalog.config.byName('settings_items_item_tap')!.decision,
+      expect(w.catalog.config.byName('select_item')!.decision,
           EventDecision.rejected);
     });
 
@@ -290,12 +287,11 @@ void main() {
     test('unapproved events keep their decision as status', () {
       final w = EventWorkflow(merge());
       w.startReview();
-      w.reject('settings_items_item_tap', now: _now);
+      w.reject('select_item', now: _now);
 
       expect(w.catalog.find('select_option_strike')!.status,
           EventStatus.pendingReview);
-      expect(w.catalog.find('settings_items_item_tap')!.status,
-          EventStatus.rejected);
+      expect(w.catalog.find('select_item')!.status, EventStatus.rejected);
     });
 
     test('differences between the call and the configuration are reported', () {
@@ -501,6 +497,9 @@ JourneySDK.trackAction(
       expect(r.explanation, contains('onPressed callback'));
       expect(r.explanation, contains('NavigatorObserver'));
       expect(r.explanation, contains('does not edit your source'));
+      expect(r.notes.join(' '), contains('before any navigation'));
+      expect(r.notes.join(' '),
+          contains("import 'package:journey_sdk/journey_sdk.dart';"));
     });
 
     test('targets the existing call when there is one', () {

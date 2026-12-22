@@ -166,6 +166,12 @@ class DestinationResolver {
         if (resolution.resolved) {
           screen = resolution.declaration!.name;
           resolutionMethod = 'page_route_builder';
+          if (destination.wrapper != null) {
+            // Found inside BlocProvider(child: ...) and the like: a known
+            // pass-through, so a lookup rather than a direct construction.
+            resolutionMethod = 'through_wrapper';
+            if (confidence == Confidence.high) confidence = Confidence.medium;
+          }
         } else {
           fail(resolution.reason!, resolution.candidates);
         }

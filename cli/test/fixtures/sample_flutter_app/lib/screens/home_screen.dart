@@ -20,7 +20,8 @@ class HomeScreen extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const OptionChainScreen()),
+                MaterialPageRoute(
+                    builder: (context) => const OptionChainScreen()),
               );
             },
             child: const Text('Option chain'),
@@ -46,7 +47,8 @@ class HomeScreen extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => loggedIn ? const OrderScreen() : const LoginScreen(),
+                  builder: (_) =>
+                      loggedIn ? const OrderScreen() : const LoginScreen(),
                 ),
               );
             },

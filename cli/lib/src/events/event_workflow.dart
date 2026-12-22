@@ -89,6 +89,85 @@ class EventWorkflow {
     return problems;
   }
 
+  /// Approves every event in [refs], or none. Events that are already
+  /// approved are skipped and returned in [ApproveAllResult.alreadyApproved].
+  /// When any event is not ready, nothing changes and the exception lists
+  /// the problems of each one.
+  ApproveAllResult approveAll(List<String> refs, {required DateTime now}) {
+    final events = <ConfiguredEvent>[];
+    final already = <String>[];
+    final failures = <String>[];
+    for (final ref in refs) {
+      final ConfiguredEvent event;
+      try {
+        event = _event(ref);
+      } on JourneyException catch (e) {
+        failures.add('- $ref: ${e.message}');
+        continue;
+      }
+      if (event.decision == EventDecision.approved) {
+        if (!already.contains(event.name)) already.add(event.name);
+        continue;
+      }
+      final problems = approvalProblems(event);
+      if (problems.isNotEmpty) {
+        failures.add(
+            '- ${event.name}:\n${problems.map((p) => '    - $p').join('\n')}');
+        continue;
+      }
+      if (!events.contains(event)) events.add(event);
+    }
+    if (failures.isNotEmpty) {
+      throw JourneyException(
+          'Nothing was approved. These events are not ready:\n${failures.join('\n')}\n'
+          'Fix them (for example with `journey events set-property`), then approve again.');
+    }
+    final at = now.toUtc().toIso8601String();
+    for (final event in events) {
+      event
+        ..decision = EventDecision.approved
+        ..decidedAt = at;
+    }
+    return ApproveAllResult([for (final e in events) e.name], already);
+  }
+
+  /// Rejects every event in [refs], or none when a name is unknown. Events
+  /// that are already rejected are skipped. Returns the names rejected now.
+  List<String> rejectAll(List<String> refs,
+      {required DateTime now, String? reason}) {
+    final events = <ConfiguredEvent>[];
+    final unknown = <String>[];
+    for (final ref in refs) {
+      try {
+        final event = _event(ref);
+        if (event.decision != EventDecision.rejected &&
+            !events.contains(event)) {
+          events.add(event);
+        }
+      } on JourneyException {
+        unknown.add(ref);
+      }
+    }
+    if (unknown.isNotEmpty) {
+      throw JourneyException(
+          'Nothing was rejected. Unknown events: ${unknown.join(', ')}. '
+          'Run `journey events` to list them.');
+    }
+    for (final event in events) {
+      reject(event.name, now: now, reason: reason);
+    }
+    return [for (final e in events) e.name];
+  }
+
+  /// Sets the plain-language description. Does not change the decision.
+  void describe(String ref, String text) {
+    final event = _event(ref);
+    final trimmed = text.trim();
+    final problem = validateDescription(trimmed);
+    if (problem != null) throw JourneyException('Cannot describe: $problem.');
+    event.description = trimmed;
+  }
+
   void approve(String ref, {required DateTime now}) {
     final event = _event(ref);
     if (event.decision == EventDecision.approved) {
@@ -228,4 +307,15 @@ class EventWorkflow {
       ..decision = EventDecision.pendingReview
       ..decidedAt = null;
   }
+}
+
+/// Outcome of [EventWorkflow.approveAll].
+class ApproveAllResult {
+  const ApproveAllResult(this.approved, this.alreadyApproved);
+
+  /// Names approved by this call, in the order given.
+  final List<String> approved;
+
+  /// Names that were approved before and were left as they were.
+  final List<String> alreadyApproved;
 }

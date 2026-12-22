@@ -2,7 +2,9 @@ import '../analyzer/model/analysis_result.dart';
 import '../analyzer/model/common.dart';
 import '../analyzer/model/findings.dart';
 import '../manifest/screen_id.dart';
+import 'binding_validator.dart';
 import 'event_suggestion.dart';
+import 'stable_id.dart';
 
 /// Valid event and property names (same pattern as the manifest schema).
 final eventNamePattern = RegExp(r'^[a-z][a-z0-9_]*$');
@@ -16,8 +18,13 @@ const maxEventNameLength = 64;
 /// - Every `JourneySDK.trackAction('literal')` call becomes a suggestion named
 ///   after its literal (calls with the same name are one event).
 /// - An interaction becomes a suggestion when it has no tracking call yet and
-///   either sits inside a dynamic component or contains no navigation. A tap
-///   that only navigates is already covered by `screen_view` events.
+///   either sits inside a dynamic component, or does not open another screen
+///   and is more than a plain close. Opening a screen is already covered by
+///   `screen_view` events; a bare `Navigator.pop(context)` (Cancel, Close)
+///   is not a business action. Popping with a value (a choice in a sheet) and
+///   doing work before popping (Place order) are suggested.
+/// - A widget that only forwards its own `onTap`/`onPressed` field is skipped;
+///   the interaction is suggested where the widget is used.
 /// - Names for interactions come from static facts (screen, label, collection
 ///   identifier, trigger). They are placeholders for the developer to rename.
 ///   No name is ever built from a runtime value.
@@ -70,28 +77,62 @@ class EventSuggestionBuilder {
         ? null
         : components[primary.dynamicComponentId];
 
+    // Types of item fields, by the expression that reads them. A call that
+    // passes `option.symbol` gets the declared type of `Option.symbol`.
+    final fieldTypes = {
+      if (component != null)
+        for (final f in component.itemFields)
+          f.expression: _propertyType(f.declaredType),
+    };
+
     // First call that mentions a property wins; later calls add new names only.
     final candidates = <String, CandidateProperty>{};
     for (final call in calls) {
       for (final property in call.propertyTypes.entries) {
-        final type = property.value == 'unknown' ? null : property.value;
+        final hint = call.propertyExpressions[property.key];
+        final type =
+            property.value == 'unknown' ? fieldTypes[hint] : property.value;
         candidates.putIfAbsent(
           property.key,
           () => CandidateProperty(
             name: property.key,
             type: type,
-            bindingHint: call.propertyExpressions[property.key],
+            bindingHint: hint,
           ),
+        );
+      }
+    }
+
+    // Item fields the call does not pass are offered, never seeded.
+    if (component != null) {
+      final passed = {
+        for (final c in candidates.values)
+          if (c.bindingHint != null) c.bindingHint,
+      };
+      for (final c in _fieldCandidates(component)) {
+        if (candidates.containsKey(c.name) || passed.contains(c.bindingHint)) {
+          continue;
+        }
+        candidates[c.name] = CandidateProperty(
+          name: c.name,
+          type: c.type,
+          bindingHint: c.bindingHint,
+          usage: 'available',
         );
       }
     }
 
     final screen = interaction?.screen ?? primary.screen;
     final key = 'track:$rawName';
+    final name = sanitizeEventName(rawName);
     return EventSuggestion(
       id: _idFor(key),
       key: key,
-      name: sanitizeEventName(rawName),
+      name: name,
+      nameNote: name == rawName
+          ? null
+          : 'Source uses "$rawName", which is not a valid event name. '
+              'Suggested "$name"; change the string in source to match.',
       kind: interaction == null ? EventKind.custom : EventKind.interaction,
       origin: EventOrigin.trackingCall,
       screenId: screen == null ? null : deriveScreenId(screen),
@@ -128,11 +169,15 @@ class EventSuggestionBuilder {
 
     // `result.interactions` is sorted by location, which makes ordinals stable.
     for (final i in result.interactions) {
-      if (i.trackingCallIds.isNotEmpty) continue; // Already instrumented.
+      if (i.forwardsCallback) continue; // Reported where the widget is used.
       final component = i.dynamicComponentId == null
           ? null
           : components[i.dynamicComponentId];
-      if (component == null && i.containsNavigation) continue;
+      if (component == null && _coveredByNavigation(i)) continue;
+      // An instrumented interaction emits no suggestion (its tracking call
+      // does) but still takes its ordinal below, so adding a call to one
+      // button does not shift the keys of the buttons after it.
+      final instrumented = i.trackingCallIds.isNotEmpty;
 
       final widget = _widgetName(i.widgetType, i.constructor);
       final prefix = i.screen != null
@@ -140,21 +185,27 @@ class EventSuggestionBuilder {
           : i.ownerClass != null
               ? toSnakeCase(i.ownerClass!)
               : 'app';
-      final verb = i.callback == 'onPressed' ? 'press' : 'tap';
+      final verb = _verb(i);
 
+      // Keys use only what older versions used (literal labels), so stored
+      // decisions stay attached; names may use more (icons, label hints).
       final String discriminator;
-      final String noun;
+      final String name;
       if (component != null) {
         final collection = _collectionName(component.collectionExpression);
-        noun =
-            '${collection ?? toSnakeCase(_widgetName(component.widgetType, component.constructor))}_item';
+        name = _clip('${_itemVerb(i)}_${_itemNoun(component, collection)}');
         discriminator =
             'dyn:${collection ?? _widgetName(component.widgetType, component.constructor)}';
       } else if (i.label != null && i.label!.trim().isNotEmpty) {
-        noun = toSnakeCase(i.label!);
+        final noun = toSnakeCase(i.label!);
+        name = _clip('${prefix}_${noun}_$verb');
         discriminator = 'label:$noun';
       } else {
-        noun = toSnakeCase(widget);
+        final hint = i.labelHint ?? i.icon;
+        final noun = hint != null && hint.trim().isNotEmpty
+            ? toSnakeCase(hint)
+            : toSnakeCase(widget);
+        name = _clip('${prefix}_${noun}_$verb');
         discriminator = '';
       }
 
@@ -162,11 +213,12 @@ class EventSuggestionBuilder {
           'ui:${i.ownerClass ?? i.location.file}:$widget.${i.callback}:$discriminator';
       final ordinal = ordinals.update(base, (n) => n + 1, ifAbsent: () => 1);
       final key = '$base:$ordinal';
+      if (instrumented) continue;
 
       suggestions.add(EventSuggestion(
         id: _idFor(key),
         key: key,
-        name: _clip('${prefix}_${noun}_$verb'),
+        name: name,
         kind: EventKind.interaction,
         origin: EventOrigin.interaction,
         screenId: i.screen == null ? null : deriveScreenId(i.screen!),
@@ -177,7 +229,7 @@ class EventSuggestionBuilder {
         label: i.label,
         source: i.location,
         callbackSource: i.callbackLocation,
-        candidates: const [],
+        candidates: component == null ? const [] : _fieldCandidates(component),
         // An uninspected callback body makes "contains no navigation" weaker.
         confidence: i.callbackAnalyzed ? i.confidence : _lowered(i.confidence),
         findingIds: [i.id, if (component != null) component.id],
@@ -188,20 +240,86 @@ class EventSuggestionBuilder {
 
   // Helpers
 
-  /// Appends `_2`, `_3`, ... to generated names that collide. Names taken
-  /// from tracking calls are never changed.
+  /// Whether `screen_view` events already describe this interaction.
+  bool _coveredByNavigation(InteractionFinding i) {
+    if (i.navigatesForward) return true;
+    return i.onlyNavigates && !i.returnsResult; // Cancel, Close, Back.
+  }
+
+  /// Last word of a generated name, from the callback.
+  String _verb(InteractionFinding i) => switch (i.callback) {
+        'onPressed' => 'press',
+        'onLongPress' => 'long_press',
+        'onDoubleTap' => 'double_tap',
+        'onDismissed' => 'swipe',
+        'onChanged' ||
+        'onSelected' ||
+        'onSelectionChanged' =>
+          _isToggle(i.widgetType) ? 'toggle' : 'select',
+        'onDestinationSelected' => 'select',
+        _ => 'tap',
+      };
+
+  /// First word of a generated name for an item of a list or grid.
+  String _itemVerb(InteractionFinding i) => switch (i.callback) {
+        'onLongPress' => 'long_press',
+        'onDoubleTap' => 'double_tap',
+        'onDismissed' => 'remove',
+        'onChanged' => _isToggle(i.widgetType) ? 'toggle' : 'select',
+        _ => 'select',
+      };
+
+  bool _isToggle(String widget) => const {
+        'Switch',
+        'SwitchListTile',
+        'CupertinoSwitch',
+        'Checkbox',
+        'CheckboxListTile',
+        'FilterChip',
+      }.contains(widget);
+
+  /// Makes generated names unique. When names clash, each one gets its screen
+  /// as a prefix (`select_option` becomes `option_chain_select_option`); a
+  /// remaining clash gets `_2`, `_3`, ... Every clashing suggestion carries a
+  /// note so the developer reviews it. Names taken from tracking calls are
+  /// never changed.
   List<EventSuggestion> _withUniqueNames(List<EventSuggestion> suggestions) {
     final used = {
       for (final s in suggestions)
         if (s.origin == EventOrigin.trackingCall) s.name,
     };
+    final counts = <String, int>{};
+    for (final s in suggestions) {
+      if (s.origin != EventOrigin.trackingCall) {
+        counts.update(s.name, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+
     return [
       for (final s in suggestions)
         if (s.origin == EventOrigin.trackingCall)
           s
         else
-          _renamed(s, _uniqueName(s.name, used)),
+          _deduplicated(s, counts[s.name]! > 1 || used.contains(s.name), used),
     ];
+  }
+
+  EventSuggestion _deduplicated(
+      EventSuggestion s, bool clashes, Set<String> used) {
+    if (!clashes) {
+      used.add(s.name);
+      return s;
+    }
+    var name = s.name;
+    final prefix = s.screenId ??
+        (s.ownerClass != null ? toSnakeCase(s.ownerClass!) : 'app');
+    if (!name.startsWith('${prefix}_')) name = _clip('${prefix}_$name');
+    name = _uniqueName(name, used);
+    return s.withName(
+        name,
+        name == s.name
+            ? 'Several events would be named "${s.name}"; give this one a specific name.'
+            : 'Several events would be named "${s.name}"; this one was changed to "$name".');
   }
 
   String _uniqueName(String name, Set<String> used) {
@@ -214,26 +332,68 @@ class EventSuggestionBuilder {
     return candidate;
   }
 
-  EventSuggestion _renamed(EventSuggestion s, String name) => name == s.name
-      ? s
-      : EventSuggestion(
-          id: s.id,
-          key: s.key,
+  /// Noun for `select_<noun>`: the item class (`Option`), else the variable
+  /// holding the item (`option`), else the collection (`watchlist`).
+  String _itemNoun(DynamicComponentFinding component, String? collection) {
+    final type = component.itemType;
+    const generic = {
+      'String',
+      'int',
+      'double',
+      'num',
+      'bool',
+      'Object',
+      'dynamic',
+      'Map',
+      'List',
+      'Set',
+      'Iterable',
+    };
+    if (type != null && !generic.contains(type)) return toSnakeCase(type);
+    final variable = component.itemVariable;
+    if (variable != null) return toSnakeCase(variable);
+    if (collection != null) return collection;
+    return '${toSnakeCase(_widgetName(component.widgetType, component.constructor))}_item';
+  }
+
+  /// Properties for a dynamic component's item: the fields read from the item,
+  /// displayed ones first. Types come from the item class declaration; a
+  /// binding is offered only when it is a valid plain reference.
+  List<CandidateProperty> _fieldCandidates(DynamicComponentFinding component) {
+    final result = <String, CandidateProperty>{};
+    final ordered = [
+      ...component.itemFields.where((f) => f.displayed),
+      ...component.itemFields.where((f) => !f.displayed),
+    ];
+    for (final field in ordered) {
+      final name = toSnakeCase(field.path.replaceAll('.', '_'));
+      result.putIfAbsent(
+        name,
+        () => CandidateProperty(
           name: name,
-          kind: s.kind,
-          origin: s.origin,
-          screenId: s.screenId,
-          screenClass: s.screenClass,
-          ownerClass: s.ownerClass,
-          trigger: s.trigger,
-          component: s.component,
-          label: s.label,
-          source: s.source,
-          callbackSource: s.callbackSource,
-          candidates: s.candidates,
-          confidence: s.confidence,
-          findingIds: s.findingIds,
-        );
+          type: _propertyType(field.declaredType),
+          bindingHint:
+              field.bindable && validateBinding(field.expression) == null
+                  ? field.expression
+                  : null,
+          usage: field.displayed ? 'displayed' : 'other',
+        ),
+      );
+    }
+    return result.values.toList();
+  }
+
+  /// Dart type text to a manifest property type; null when unknown.
+  String? _propertyType(String? declared) {
+    final type = declared?.replaceAll(RegExp(r'[?!\s]'), '');
+    return switch (type) {
+      'String' => 'string',
+      'int' => 'integer',
+      'double' || 'num' => 'number',
+      'bool' => 'boolean',
+      _ => null,
+    };
+  }
 
   SuggestionComponent _componentOf(DynamicComponentFinding d) =>
       SuggestionComponent(
@@ -242,6 +402,8 @@ class EventSuggestionBuilder {
         itemExpression: d.itemExpression,
         itemParameter: d.itemParameter,
         collection: d.collectionExpression,
+        itemType: d.itemType,
+        itemVariable: d.itemVariable,
       );
 
   String _widgetName(String type, String? constructor) =>
@@ -277,20 +439,5 @@ class EventSuggestionBuilder {
         : snake.substring(0, maxEventNameLength);
   }
 
-  /// `evt_` + 16 hex digits of a 64-bit FNV-1a style hash of [key]. No
-  /// cryptographic strength is needed: ids only have to be stable and distinct.
-  static String _idFor(String key) {
-    int fnv(String input, int seed) {
-      var hash = seed;
-      for (final unit in input.codeUnits) {
-        hash = ((hash ^ unit) * 0x01000193) & 0xFFFFFFFF;
-      }
-      return hash;
-    }
-
-    final high = fnv(key, 0x811C9DC5);
-    final low = fnv(key.split('').reversed.join(), 0x811C9DC5 ^ 0x5bd1e995);
-    String hex(int v) => v.toRadixString(16).padLeft(8, '0');
-    return 'evt_${hex(high)}${hex(low)}';
-  }
+  static String _idFor(String key) => 'evt_${stableHash(key)}';
 }

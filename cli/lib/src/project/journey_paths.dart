@@ -17,6 +17,10 @@ class JourneyPaths {
   String get pendingManifest => p.join(journeyDir, 'manifest.pending.json');
   String get analysisReport => p.join(journeyDir, 'analysis-report.json');
   String get eventConfig => p.join(journeyDir, 'event-config.json');
+  String get eventsDoc => p.join(journeyDir, 'EVENTS.md');
+  String get unresolvedDoc => p.join(journeyDir, 'UNRESOLVED.md');
+  String get agentGuide => p.join(journeyDir, 'AGENT_GUIDE.md');
+  String get trackingPlan => p.join(journeyDir, 'TRACKING_PLAN.md');
   String get gitignore => p.join(journeyDir, '.gitignore');
   String get dataDir => p.join(journeyDir, 'data');
   String get eventsDir => p.join(dataDir, 'events');
@@ -30,6 +34,10 @@ class JourneyPaths {
 
   File get configFile => File(config);
   File get eventConfigFile => File(eventConfig);
+  File get eventsDocFile => File(eventsDoc);
+  File get unresolvedDocFile => File(unresolvedDoc);
+  File get agentGuideFile => File(agentGuide);
+  File get trackingPlanFile => File(trackingPlan);
   File get manifestFile => File(manifest);
   File get pendingManifestFile => File(pendingManifest);
   File get analysisReportFile => File(analysisReport);

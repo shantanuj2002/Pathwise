@@ -43,7 +43,8 @@ class _OptionChainScreenState extends State<OptionChainScreen> {
                     if (option.isTradable) {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => OrderScreen(option: option)),
+                        MaterialPageRoute(
+                            builder: (_) => OrderScreen(option: option)),
                       );
                     }
                   },

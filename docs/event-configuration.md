@@ -20,9 +20,33 @@ Nothing here edits source code, evaluates expressions, or builds event names fro
 | Source | Suggestion | Notes |
 | --- | --- | --- |
 | `JourneySDK.trackAction('literal', properties: {...})` | One event per literal name, key `track:<name>` | Candidate properties come from the map keys. Types come from literal values only. The source text of each value (`option.symbol`) is offered as a binding hint. The call's enclosing interaction and dynamic component are attached. A non-literal name produces no suggestion (it is already an unresolved finding). |
-| `onTap` / `onPressed` with no tracking call | Key `ui:<class>:<widget>.<callback>:<discriminator>:<n>` | Only when the interaction sits inside a dynamic component, or contains no navigation. A tap that only navigates is covered by `screen_view` events. |
+| A user-action callback (`onTap`, `onPressed`, `onLongPress`, `onDoubleTap`, toggles, selections, swipes; see [analyzer.md](analyzer.md)) with no tracking call | Key `ui:<class>:<widget>.<callback>:<discriminator>:<n>` | When the interaction sits inside a dynamic component; otherwise when it does not open another screen and is more than a plain close. Opening a screen is covered by `screen_view` events. A bare `Navigator.pop(context)` (Cancel, Close) is skipped; popping with a value (a choice in a sheet) and doing work before closing (Place order) are suggested. A widget that forwards its own `onTap` field is skipped; the interaction is suggested where the widget is used. An instrumented interaction keeps its ordinal, so adding a call does not change other keys. |
 
-Names for interactions are placeholders built from static facts: screen id, a literal label or the collection identifier, and the trigger (`tap` / `press`). Examples: `profile_save_press`, `settings_items_item_tap`. Rename them with `journey events rename`. Collisions get `_2`, `_3`. Tracking-call names are never changed.
+Names for interactions are placeholders built from static facts. Rename them with `journey events rename`.
+
+| Interaction | Name | Example |
+| --- | --- | --- |
+| Tap on an item in a list or grid | `select_<item>`: the item class, else the variable holding the item, else the collection | `select_option` |
+| Long press, double tap, swipe or toggle on an item | `long_press_<item>`, `double_tap_<item>`, `remove_<item>`, `toggle_<item>` | `remove_cart_item` |
+| Control with a literal label | `<screen>_<label>_<verb>` | `profile_save_press` |
+| Control with a computed label | `<screen>_<static words>_<verb>`: a ternary's first branch, or the text before an interpolation | `cart_checkout_press` for `Text('Checkout · $total')` |
+| Control with an icon | `<screen>_<icon>_<verb>` | `cart_add_press` for `Icon(Icons.add)` |
+| Anything else | `<screen>_<widget>_<verb>` | `home_gesture_detector_long_press` |
+
+`<verb>` follows the callback: `tap`, `press`, `long_press`, `double_tap`, `swipe`, `select`, or `toggle` for switches, checkboxes and filter chips. Labels, label hints and icons change names only; keys use the literal label, so decisions stay attached when naming improves.
+
+Tracking-call names are never changed. When generated names clash, each clashing name gets its screen as a prefix (`option_chain_select_option`), then `_2`, `_3` if still needed, and the event is listed in `UNRESOLVED.md` for review.
+
+### Parameters of a list or grid item
+
+For a tap inside a `ListView.builder`, `GridView.builder`, `PageView.builder` or a generated `GridView.count`, the analyzer reads the fields the item shows:
+
+1. The class of the items comes from the declared type of the collection (`final List<Option> options` gives `Option`).
+2. Inside the item builder it collects reads of the item variable (`option.symbol`, `option.price.amount`, `row['symbol']`).
+3. If the item is passed to a widget declared in the project (`OptionTile(option: option)`), the fields that widget reads are included (one level deep; `widget.option.symbol` in a `State` class counts).
+4. A field is **displayed** when it is read inside `Text`, `SelectableText`, `TextSpan` or a string interpolation. Declared types map to property types (`String` string, `int` integer, `double`/`num` number, `bool` boolean).
+
+Displayed fields become the event's properties, with the read expression as the binding (`option.symbol`). Fields used only in logic (`option.isTradable`) are offered but not added. Map keys become properties without a binding, because a binding cannot be an index. If the item class cannot be found, the event gets no properties and `UNRESOLVED.md` asks which to add. For an existing `trackAction` call, parameter types are filled from the item class when the call passes a plain field read.
 
 **Keys, not line numbers, give an event its identity.** Moving code, adding blank lines or reformatting does not change a key, name or id, so decisions stay attached. Adding a new identical widget before an existing one can shift the trailing ordinal `n`.
 
@@ -91,13 +115,19 @@ Rules:
 - A rejected event can be approved later; rejecting an approved event is allowed.
 - When an existing call differs from the configuration (missing required property, different expression, extra property), `show` lists the differences as notes.
 
+## One-step setup and the generated files
+
+`journey setup` initializes `.journey/`, analyzes, suggests events, merges them with your saved decisions and writes `EVENTS.md`, `UNRESOLVED.md`, `AGENT_GUIDE.md` and `TRACKING_PLAN.md` (approved events in plain language, grouped by screen, using each event's `definition.description`; changing a description does not affect approval). Nothing is approved. The three Markdown files are generated and never read back; every command that records a decision rewrites them, so they always match `event-config.json`. They contain no timestamps or absolute paths and are identical for identical input. `UNRESOLVED.md` separates items that need a decision from items that only concern the navigation graph. Item ids (`u_xxxxxxxx`) depend on what the item is about, not on line numbers. See [using-with-ai-assistants.md](using-with-ai-assistants.md).
+
 ## Commands
 
 ```
+journey setup                                initialize, analyze, suggest events, write the Markdown files
 journey events [--status <s>]                 list (read-only); same as `events list`
 journey events show <name>                    source, trigger, properties, bindings; code once approved
 journey events review                         list events awaiting a decision; mark suggestions pending_review
-journey events approve <name>
+journey events approve <name> [<name> ...]    several names: all or nothing
+journey events describe <name> "When someone ..."   plain-language line for TRACKING_PLAN.md
 journey events reject <name> [--reason text]
 journey events rename <name> <new-name>
 journey events set-property <name> <property> [--type t] [--binding b] [--required|--optional]

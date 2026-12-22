@@ -2,6 +2,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 
 import '../ast/ast_support.dart';
+import '../ast/item_field_collector.dart';
 import 'raw_facts.dart';
 
 const _scaffoldNames = {'Scaffold', 'CupertinoPageScaffold'};
@@ -20,16 +21,41 @@ class DeclarationPass extends RecursiveAstVisitor<void> {
     final superclass = node.extendsClause?.superclass;
 
     final methods = <String, OffsetRange>{};
+    final fields = <String, String>{};
     for (final member in node.body.members) {
       if (member is MethodDeclaration) {
         methods[member.name.lexeme] = OffsetRange(member.offset, member.end);
+        final returnType = member.returnType;
+        if (member.isGetter && !member.isStatic && returnType != null) {
+          fields[member.name.lexeme] = returnType.toSource();
+        }
       } else if (member is FieldDeclaration) {
         _collectConstants(member.fields, className: name);
+        final type = member.fields.type;
+        if (!member.isStatic && type != null) {
+          for (final variable in member.fields.variables) {
+            fields[variable.name.lexeme] = type.toSource();
+          }
+        }
       }
     }
 
     final scaffold = _ScaffoldFinder();
     node.body.accept(scaffold);
+
+    final stateWidget = stateWidgetOf(node);
+    final reads = FieldReadCollector(ctx, node.body, (segments) {
+      // In a State class, `widget.option.symbol` reads the widget's field.
+      if (stateWidget != null) {
+        return segments.first == 'widget' && segments.length >= 3
+            ? (key: segments[1], skip: 2)
+            : null;
+      }
+      return fields.containsKey(segments.first)
+          ? (key: segments.first, skip: 1)
+          : null;
+    });
+    node.body.accept(reads);
 
     facts.classes.add(ClassFact(
       name: name,
@@ -38,6 +64,10 @@ class DeclarationPass extends RecursiveAstVisitor<void> {
       stateWidget: stateWidgetOf(node),
       hasScaffold: scaffold.found,
       methods: methods,
+      fields: fields,
+      fieldReads: {
+        for (final e in reads.groups.entries) e.key: e.value.values.toList(),
+      },
     ));
     super.visitClassDeclaration(node);
   }

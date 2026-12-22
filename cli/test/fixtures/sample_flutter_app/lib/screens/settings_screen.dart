@@ -13,7 +13,8 @@ class SettingsScreen extends StatelessWidget {
           GridView.count(
             crossAxisCount: 2,
             children: items
-                .map((item) => ListTile(title: Text(item), onTap: () => Navigator.pop(context)))
+                .map((item) => ListTile(
+                    title: Text(item), onTap: () => Navigator.pop(context)))
                 .toList(),
           ),
           GridView.count(

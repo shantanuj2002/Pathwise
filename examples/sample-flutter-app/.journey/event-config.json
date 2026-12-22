@@ -1,0 +1,2756 @@
+{
+  "schema_version": "1.0",
+  "events": [
+    {
+      "id": "evt_eb219eb3f289889a",
+      "key": "ui:CartScreen:ListTile.onTap:dyn:items:1",
+      "decision": "approved",
+      "decided_at": "2026-12-20T03:59:05.212050Z",
+      "notes": null,
+      "definition": {
+        "name": "open_cart_item",
+        "type": "interaction",
+        "screen_id": "cart"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "size": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "total": {
+          "type": "number",
+          "required": true
+        },
+        "quantity": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "item.product.id",
+        "size": "item.size",
+        "product_name": "item.product.name",
+        "total": "item.total",
+        "quantity": "item.quantity"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_eb716d59f148b300",
+        "key": "track:open_cart_item",
+        "name": "open_cart_item",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "cart",
+        "screen_class": "CartScreen",
+        "owner_class": "CartScreen",
+        "trigger": {
+          "widget": "ListTile",
+          "callback": "onTap"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/cart_screen.dart:114:15",
+          "widget": "ListView.builder",
+          "item_expression": "cart.items[index]",
+          "item_parameter": "index",
+          "collection": "cart.items",
+          "item_type": null,
+          "item_variable": "item"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 135,
+          "column": 28
+        },
+        "callback_source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 140,
+          "column": 23
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "item.product.id",
+            "usage": null
+          },
+          {
+            "name": "size",
+            "type": null,
+            "binding_hint": "item.size",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "item.product.name",
+            "usage": null
+          },
+          {
+            "name": "total",
+            "type": null,
+            "binding_hint": "item.total",
+            "usage": null
+          },
+          {
+            "name": "quantity",
+            "type": null,
+            "binding_hint": "item.quantity",
+            "usage": null
+          },
+          {
+            "name": "product",
+            "type": null,
+            "binding_hint": "item.product",
+            "usage": "available"
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/cart_screen.dart:135:28:onTap",
+          "tracking:lib/screens/cart_screen.dart:141:25",
+          "dynamic:lib/screens/cart_screen.dart:114:15"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_d91805f58f822194",
+      "key": "ui:CartScreen:IconButton.onPressed:dyn:items:1",
+      "decision": "approved",
+      "decided_at": "2026-12-20T03:59:05.921296Z",
+      "notes": null,
+      "definition": {
+        "name": "decrease_cart_item_quantity",
+        "type": "interaction",
+        "screen_id": "cart"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "size": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "total": {
+          "type": "number",
+          "required": true
+        },
+        "quantity_before": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "item.product.id",
+        "size": "item.size",
+        "product_name": "item.product.name",
+        "total": "item.total",
+        "quantity_before": "item.quantity"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_f1ee124b0efa7e84",
+        "key": "track:decrease_cart_item_quantity",
+        "name": "decrease_cart_item_quantity",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "cart",
+        "screen_class": "CartScreen",
+        "owner_class": "CartScreen",
+        "trigger": {
+          "widget": "IconButton",
+          "callback": "onPressed"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/cart_screen.dart:114:15",
+          "widget": "ListView.builder",
+          "item_expression": "cart.items[index]",
+          "item_parameter": "index",
+          "collection": "cart.items",
+          "item_type": null,
+          "item_variable": "item"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 163,
+          "column": 27
+        },
+        "callback_source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 165,
+          "column": 29
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "item.product.id",
+            "usage": null
+          },
+          {
+            "name": "size",
+            "type": null,
+            "binding_hint": "item.size",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "item.product.name",
+            "usage": null
+          },
+          {
+            "name": "total",
+            "type": null,
+            "binding_hint": "item.total",
+            "usage": null
+          },
+          {
+            "name": "quantity_before",
+            "type": null,
+            "binding_hint": "item.quantity",
+            "usage": null
+          },
+          {
+            "name": "product",
+            "type": null,
+            "binding_hint": "item.product",
+            "usage": "available"
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/cart_screen.dart:163:27:onPressed",
+          "tracking:lib/screens/cart_screen.dart:166:31",
+          "dynamic:lib/screens/cart_screen.dart:114:15"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_d618013ce484cc93",
+      "key": "ui:CartScreen:IconButton.onPressed:dyn:items:2",
+      "decision": "approved",
+      "decided_at": "2026-12-20T03:59:06.471410Z",
+      "notes": null,
+      "definition": {
+        "name": "increase_cart_item_quantity",
+        "type": "interaction",
+        "screen_id": "cart"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "size": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "total": {
+          "type": "number",
+          "required": true
+        },
+        "quantity_before": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "item.product.id",
+        "size": "item.size",
+        "product_name": "item.product.name",
+        "total": "item.total",
+        "quantity_before": "item.quantity"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_7585d7532d690d7c",
+        "key": "track:increase_cart_item_quantity",
+        "name": "increase_cart_item_quantity",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "cart",
+        "screen_class": "CartScreen",
+        "owner_class": "CartScreen",
+        "trigger": {
+          "widget": "IconButton",
+          "callback": "onPressed"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/cart_screen.dart:114:15",
+          "widget": "ListView.builder",
+          "item_expression": "cart.items[index]",
+          "item_parameter": "index",
+          "collection": "cart.items",
+          "item_type": null,
+          "item_variable": "item"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 180,
+          "column": 27
+        },
+        "callback_source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 182,
+          "column": 29
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "item.product.id",
+            "usage": null
+          },
+          {
+            "name": "size",
+            "type": null,
+            "binding_hint": "item.size",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "item.product.name",
+            "usage": null
+          },
+          {
+            "name": "total",
+            "type": null,
+            "binding_hint": "item.total",
+            "usage": null
+          },
+          {
+            "name": "quantity_before",
+            "type": null,
+            "binding_hint": "item.quantity",
+            "usage": null
+          },
+          {
+            "name": "product",
+            "type": null,
+            "binding_hint": "item.product",
+            "usage": "available"
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/cart_screen.dart:180:27:onPressed",
+          "tracking:lib/screens/cart_screen.dart:183:31",
+          "dynamic:lib/screens/cart_screen.dart:114:15"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_3f92cb23487aefec",
+      "key": "ui:CartScreen:ElevatedButton.onPressed::1",
+      "decision": "approved",
+      "decided_at": "2026-12-20T03:59:06.952612Z",
+      "notes": null,
+      "definition": {
+        "name": "start_checkout",
+        "type": "interaction",
+        "screen_id": "cart"
+      },
+      "properties": {
+        "cart_total": {
+          "type": "number",
+          "required": true
+        },
+        "item_count": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "bindings": {
+        "cart_total": "cart.total",
+        "item_count": "cart.count"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_d0ea415b4b414e76",
+        "key": "track:start_checkout",
+        "name": "start_checkout",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "cart",
+        "screen_class": "CartScreen",
+        "owner_class": "CartScreen",
+        "trigger": {
+          "widget": "ElevatedButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 207,
+          "column": 26
+        },
+        "callback_source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 208,
+          "column": 21
+        },
+        "candidate_properties": [
+          {
+            "name": "cart_total",
+            "type": null,
+            "binding_hint": "cart.total",
+            "usage": null
+          },
+          {
+            "name": "item_count",
+            "type": null,
+            "binding_hint": "cart.count",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/cart_screen.dart:207:26:onPressed",
+          "tracking:lib/screens/cart_screen.dart:209:23"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_08bede7ae8600a39",
+      "key": "ui:HomeScreen:GestureDetector.onTap::1",
+      "decision": "approved",
+      "decided_at": "2026-12-20T03:58:58.271424Z",
+      "notes": null,
+      "definition": {
+        "name": "select_featured_product",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "featured.id",
+        "product_name": "featured.name"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_7db901b55e237dba",
+        "key": "track:select_featured_product",
+        "name": "select_featured_product",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "GestureDetector",
+          "callback": "onTap"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 163,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 164,
+          "column": 15
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "featured.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "featured.name",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:163:13:onTap",
+          "tracking:lib/screens/home_screen.dart:165:17"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_591c8170b3e522a7",
+      "key": "ui:HomeScreen:ProductTile.onTap:dyn:visible_products:1",
+      "decision": "approved",
+      "decided_at": "2026-12-20T03:58:57.451650Z",
+      "notes": null,
+      "definition": {
+        "name": "select_product",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {
+        "category": {
+          "type": "string",
+          "required": true
+        },
+        "price": {
+          "type": "number",
+          "required": true
+        },
+        "rating": {
+          "type": "number",
+          "required": true
+        },
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "bindings": {
+        "category": "product.category",
+        "price": "product.price",
+        "rating": "product.rating",
+        "product_id": "product.id",
+        "product_name": "product.name"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_895149be94c2a915",
+        "key": "track:select_product",
+        "name": "select_product",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "ProductTile",
+          "callback": "onTap"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/home_screen.dart:235:22",
+          "widget": "ListView.builder",
+          "item_expression": "visibleProducts[index]",
+          "item_parameter": "index",
+          "collection": "visibleProducts",
+          "item_type": "Product",
+          "item_variable": "product"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 240,
+          "column": 26
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 243,
+          "column": 21
+        },
+        "candidate_properties": [
+          {
+            "name": "category",
+            "type": "string",
+            "binding_hint": "product.category",
+            "usage": null
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "binding_hint": "product.price",
+            "usage": null
+          },
+          {
+            "name": "rating",
+            "type": "number",
+            "binding_hint": "product.rating",
+            "usage": null
+          },
+          {
+            "name": "product_id",
+            "type": "string",
+            "binding_hint": "product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": "string",
+            "binding_hint": "product.name",
+            "usage": null
+          },
+          {
+            "name": "in_stock",
+            "type": "boolean",
+            "binding_hint": "product.inStock",
+            "usage": "available"
+          },
+          {
+            "name": "sizes_first",
+            "type": null,
+            "binding_hint": "product.sizes.first",
+            "usage": "available"
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:240:26:onTap",
+          "tracking:lib/screens/home_screen.dart:244:23",
+          "dynamic:lib/screens/home_screen.dart:235:22"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_15c36bb3f200e218",
+      "key": "ui:ProductDetailScreen:ListTile.onTap:dyn:sizes:1",
+      "decision": "approved",
+      "decided_at": "2026-12-20T03:59:00.122446Z",
+      "notes": null,
+      "definition": {
+        "name": "select_size",
+        "type": "interaction",
+        "screen_id": "product_detail"
+      },
+      "properties": {
+        "size": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "bindings": {
+        "size": "size"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_9a830b46ca3e477d",
+        "key": "track:select_size",
+        "name": "select_size",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "product_detail",
+        "screen_class": "ProductDetailScreen",
+        "owner_class": "ProductDetailScreen",
+        "trigger": {
+          "widget": "ListTile",
+          "callback": "onTap"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/product_detail_screen.dart:32:16",
+          "widget": "ListView.builder",
+          "item_expression": "product.sizes[index]",
+          "item_parameter": "index",
+          "collection": "product.sizes",
+          "item_type": null,
+          "item_variable": "size"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 37,
+          "column": 20
+        },
+        "callback_source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 40,
+          "column": 15
+        },
+        "candidate_properties": [
+          {
+            "name": "size",
+            "type": null,
+            "binding_hint": "size",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/product_detail_screen.dart:37:20:onTap",
+          "tracking:lib/screens/product_detail_screen.dart:41:17",
+          "dynamic:lib/screens/product_detail_screen.dart:32:16"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_86eaaeb065d4c567",
+      "key": "ui:ProductDetailScreen:IconButton.onPressed::1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:42.508847Z",
+      "notes": null,
+      "definition": {
+        "name": "toggle_favorite",
+        "type": "interaction",
+        "screen_id": "product_detail"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "favorite_action": {
+          "type": "string",
+          "required": true,
+          "constraints": {
+            "allowed_values": [
+              "added",
+              "removed"
+            ]
+          }
+        }
+      },
+      "bindings": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "favorite_action": "favoriteAction"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_166224efa8b9c8a0",
+        "key": "track:toggle_favorite",
+        "name": "toggle_favorite",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "product_detail",
+        "screen_class": "ProductDetailScreen",
+        "owner_class": "ProductDetailScreen",
+        "trigger": {
+          "widget": "IconButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 108,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 114,
+          "column": 15
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "product.name",
+            "usage": null
+          },
+          {
+            "name": "favorite_action",
+            "type": null,
+            "binding_hint": "favoriteAction",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/product_detail_screen.dart:108:13:onPressed",
+          "tracking:lib/screens/product_detail_screen.dart:118:17"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_89eab369d51a86e4",
+      "key": "ui:ProductDetailScreen:IconButton.onPressed::2",
+      "decision": "pending_review",
+      "decided_at": null,
+      "notes": null,
+      "definition": {
+        "name": "decrease_quantity",
+        "type": "interaction",
+        "screen_id": "product_detail"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_89eab369d51a86e4",
+        "key": "ui:ProductDetailScreen:IconButton.onPressed::2",
+        "name": "product_detail_remove_press",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "product_detail",
+        "screen_class": "ProductDetailScreen",
+        "owner_class": "ProductDetailScreen",
+        "trigger": {
+          "widget": "IconButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 193,
+          "column": 17
+        },
+        "callback_source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 195,
+          "column": 19
+        },
+        "candidate_properties": [],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/product_detail_screen.dart:193:17:onPressed"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_88eab1d60850f975",
+      "key": "ui:ProductDetailScreen:IconButton.onPressed::3",
+      "decision": "pending_review",
+      "decided_at": null,
+      "notes": null,
+      "definition": {
+        "name": "increase_quantity",
+        "type": "interaction",
+        "screen_id": "product_detail"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_88eab1d60850f975",
+        "key": "ui:ProductDetailScreen:IconButton.onPressed::3",
+        "name": "product_detail_add_press",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "product_detail",
+        "screen_class": "ProductDetailScreen",
+        "owner_class": "ProductDetailScreen",
+        "trigger": {
+          "widget": "IconButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 203,
+          "column": 17
+        },
+        "callback_source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 205,
+          "column": 19
+        },
+        "candidate_properties": [],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/product_detail_screen.dart:203:17:onPressed"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_c5bee62d7ce87b54",
+      "key": "ui:ProductDetailScreen:ElevatedButton.onPressed::1",
+      "decision": "approved",
+      "decided_at": "2026-12-20T03:59:00.821383Z",
+      "notes": null,
+      "definition": {
+        "name": "add_to_cart",
+        "type": "interaction",
+        "screen_id": "product_detail"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "price": {
+          "type": "number",
+          "required": true
+        },
+        "quantity": {
+          "type": "integer",
+          "required": true
+        },
+        "size": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "price": "product.price",
+        "quantity": "quantity",
+        "size": "size"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_40f3f2e65eae2a9d",
+        "key": "track:add_to_cart",
+        "name": "add_to_cart",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "product_detail",
+        "screen_class": "ProductDetailScreen",
+        "owner_class": "ProductDetailScreen",
+        "trigger": {
+          "widget": "ElevatedButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 208,
+          "column": 17
+        },
+        "callback_source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 209,
+          "column": 19
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "product.name",
+            "usage": null
+          },
+          {
+            "name": "price",
+            "type": null,
+            "binding_hint": "product.price",
+            "usage": null
+          },
+          {
+            "name": "quantity",
+            "type": null,
+            "binding_hint": "quantity",
+            "usage": null
+          },
+          {
+            "name": "size",
+            "type": null,
+            "binding_hint": "size",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/product_detail_screen.dart:208:17:onPressed",
+          "tracking:lib/screens/product_detail_screen.dart:61:5"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_d3a4f88891ffd8c7",
+      "key": "ui:ProductDetailScreen:InkWell.onTap:dyn:related:1",
+      "decision": "approved",
+      "decided_at": "2026-12-20T03:58:59.065031Z",
+      "notes": null,
+      "definition": {
+        "name": "select_related_product",
+        "type": "interaction",
+        "screen_id": "product_detail"
+      },
+      "properties": {
+        "price": {
+          "type": "number",
+          "required": true
+        },
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "bindings": {
+        "price": "item.price",
+        "product_id": "item.id",
+        "product_name": "item.name"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_4116f96e72694085",
+        "key": "track:select_related_product",
+        "name": "select_related_product",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "product_detail",
+        "screen_class": "ProductDetailScreen",
+        "owner_class": "ProductDetailScreen",
+        "trigger": {
+          "widget": "InkWell",
+          "callback": "onTap"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/product_detail_screen.dart:223:24",
+          "widget": "GridView.builder",
+          "item_expression": "related[index]",
+          "item_parameter": "index",
+          "collection": "related",
+          "item_type": "Product",
+          "item_variable": "item"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 232,
+          "column": 28
+        },
+        "callback_source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 233,
+          "column": 23
+        },
+        "candidate_properties": [
+          {
+            "name": "price",
+            "type": "number",
+            "binding_hint": "item.price",
+            "usage": null
+          },
+          {
+            "name": "product_id",
+            "type": "string",
+            "binding_hint": "item.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": "string",
+            "binding_hint": "item.name",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/product_detail_screen.dart:232:28:onTap",
+          "tracking:lib/screens/product_detail_screen.dart:234:25",
+          "dynamic:lib/screens/product_detail_screen.dart:223:24"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_02cf62b3ef4aaf10",
+      "key": "ui:ProductTile:InkWell.onTap::1",
+      "decision": "rejected",
+      "decided_at": "2026-12-21T07:28:00.790780Z",
+      "notes": "Dismiss the old product card tap",
+      "definition": {
+        "name": "tap_product_tile",
+        "type": "interaction",
+        "screen_id": null
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": false,
+      "detected": {
+        "id": "evt_02cf62b3ef4aaf10",
+        "key": "ui:ProductTile:InkWell.onTap::1",
+        "name": "product_tile_ink_well_tap",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": null,
+        "screen_class": null,
+        "owner_class": "ProductTile",
+        "trigger": {
+          "widget": "InkWell",
+          "callback": "onTap"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/widgets/product_tile.dart",
+          "line": 26,
+          "column": 14
+        },
+        "callback_source": {
+          "file": "lib/widgets/product_tile.dart",
+          "line": 27,
+          "column": 9
+        },
+        "candidate_properties": [],
+        "confidence": "medium",
+        "finding_ids": [
+          "interaction:lib/widgets/product_tile.dart:26:14:onTap"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_9bce98f148b53dd4",
+      "key": "ui:ProductTile:IconButton.onPressed::1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:42.675511Z",
+      "notes": null,
+      "definition": {
+        "name": "toggle_favorite_in_list",
+        "type": "interaction",
+        "screen_id": null
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "favorite_action": {
+          "type": "string",
+          "required": true,
+          "constraints": {
+            "allowed_values": [
+              "added",
+              "removed"
+            ]
+          }
+        }
+      },
+      "bindings": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "favorite_action": "favoriteAction"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_7a1b0978697a4ff7",
+        "key": "track:toggle_favorite_in_list",
+        "name": "toggle_favorite_in_list",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": null,
+        "screen_class": null,
+        "owner_class": "ProductTile",
+        "trigger": {
+          "widget": "IconButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/widgets/product_tile.dart",
+          "line": 56,
+          "column": 15
+        },
+        "callback_source": {
+          "file": "lib/widgets/product_tile.dart",
+          "line": 58,
+          "column": 17
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "product.name",
+            "usage": null
+          },
+          {
+            "name": "favorite_action",
+            "type": null,
+            "binding_hint": "favoriteAction",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/widgets/product_tile.dart:56:15:onPressed",
+          "tracking:lib/widgets/product_tile.dart:60:19"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_8cbe2f313d13c62c",
+      "key": "ui:CartScreen:FilledButton.onPressed:label:place_order:1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:38.327274Z",
+      "notes": null,
+      "definition": {
+        "name": "place_order",
+        "type": "interaction",
+        "screen_id": "cart"
+      },
+      "properties": {
+        "cart_total": {
+          "type": "number",
+          "required": true
+        },
+        "item_count": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "bindings": {
+        "cart_total": "cart.total",
+        "item_count": "cart.count"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_d8968a5e8f4450fd",
+        "key": "track:place_order",
+        "name": "place_order",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "cart",
+        "screen_class": "CartScreen",
+        "owner_class": "CartScreen",
+        "trigger": {
+          "widget": "FilledButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": "Place order",
+        "source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 28,
+          "column": 15
+        },
+        "callback_source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 29,
+          "column": 17
+        },
+        "candidate_properties": [
+          {
+            "name": "cart_total",
+            "type": null,
+            "binding_hint": "cart.total",
+            "usage": null
+          },
+          {
+            "name": "item_count",
+            "type": null,
+            "binding_hint": "cart.count",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/cart_screen.dart:28:15:onPressed",
+          "tracking:lib/screens/cart_screen.dart:30:19"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_a60887fdce4600ba",
+      "key": "ui:CartScreen:TextButton.onPressed:label:keep:1",
+      "decision": "rejected",
+      "decided_at": "2026-12-21T07:28:00.365664Z",
+      "notes": "Drop \"Keep\"",
+      "definition": {
+        "name": "cart_keep_press",
+        "type": "interaction",
+        "screen_id": "cart"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_a60887fdce4600ba",
+        "key": "ui:CartScreen:TextButton.onPressed:label:keep:1",
+        "name": "cart_keep_press",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "cart",
+        "screen_class": "CartScreen",
+        "owner_class": "CartScreen",
+        "trigger": {
+          "widget": "TextButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": "Keep",
+        "source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 70,
+          "column": 11
+        },
+        "callback_source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 71,
+          "column": 13
+        },
+        "candidate_properties": [],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/cart_screen.dart:70:11:onPressed"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_787f5644690052d3",
+      "key": "ui:CartScreen:TextButton.onPressed:label:remove:1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:38.838206Z",
+      "notes": null,
+      "definition": {
+        "name": "confirm_remove_cart_item",
+        "type": "interaction",
+        "screen_id": "cart"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "size": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "item.product.id",
+        "product_name": "item.product.name",
+        "size": "item.size"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_45f8e738f64cc68f",
+        "key": "track:confirm_remove_cart_item",
+        "name": "confirm_remove_cart_item",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "cart",
+        "screen_class": "CartScreen",
+        "owner_class": "CartScreen",
+        "trigger": {
+          "widget": "TextButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": "Remove",
+        "source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 74,
+          "column": 11
+        },
+        "callback_source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 75,
+          "column": 13
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "item.product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "item.product.name",
+            "usage": null
+          },
+          {
+            "name": "size",
+            "type": null,
+            "binding_hint": "item.size",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/cart_screen.dart:74:11:onPressed",
+          "tracking:lib/screens/cart_screen.dart:76:15"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_9c058d399a3adfaa",
+      "key": "ui:CartScreen:Dismissible.onDismissed:dyn:items:1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:39.268484Z",
+      "notes": null,
+      "definition": {
+        "name": "swipe_remove_cart_item",
+        "type": "interaction",
+        "screen_id": "cart"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "size": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "total": {
+          "type": "number",
+          "required": true
+        },
+        "quantity": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "item.product.id",
+        "size": "item.size",
+        "product_name": "item.product.name",
+        "total": "item.total",
+        "quantity": "item.quantity"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_f2059f2acf929331",
+        "key": "track:swipe_remove_cart_item",
+        "name": "swipe_remove_cart_item",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "cart",
+        "screen_class": "CartScreen",
+        "owner_class": "CartScreen",
+        "trigger": {
+          "widget": "Dismissible",
+          "callback": "onDismissed"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/cart_screen.dart:114:15",
+          "widget": "ListView.builder",
+          "item_expression": "cart.items[index]",
+          "item_parameter": "index",
+          "collection": "cart.items",
+          "item_type": null,
+          "item_variable": "item"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 118,
+          "column": 26
+        },
+        "callback_source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 121,
+          "column": 21
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "item.product.id",
+            "usage": null
+          },
+          {
+            "name": "size",
+            "type": null,
+            "binding_hint": "item.size",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "item.product.name",
+            "usage": null
+          },
+          {
+            "name": "total",
+            "type": null,
+            "binding_hint": "item.total",
+            "usage": null
+          },
+          {
+            "name": "quantity",
+            "type": null,
+            "binding_hint": "item.quantity",
+            "usage": null
+          },
+          {
+            "name": "product",
+            "type": null,
+            "binding_hint": "item.product",
+            "usage": "available"
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/cart_screen.dart:118:26:onDismissed",
+          "tracking:lib/screens/cart_screen.dart:122:23",
+          "dynamic:lib/screens/cart_screen.dart:114:15"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_209d7babb4d71fd2",
+      "key": "ui:CartScreen:ListTile.onLongPress:dyn:items:1",
+      "decision": "rejected",
+      "decided_at": "2026-12-21T07:27:59.434383Z",
+      "notes": "Drop long-pressing a cart item",
+      "definition": {
+        "name": "long_press_item",
+        "type": "interaction",
+        "screen_id": "cart"
+      },
+      "properties": {
+        "product_id": {
+          "type": null,
+          "required": true
+        },
+        "size": {
+          "type": null,
+          "required": true
+        },
+        "product_name": {
+          "type": null,
+          "required": true
+        },
+        "total": {
+          "type": null,
+          "required": true
+        },
+        "quantity": {
+          "type": null,
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "item.product.id",
+        "size": "item.size",
+        "product_name": "item.product.name",
+        "total": "item.total",
+        "quantity": "item.quantity"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_209d7babb4d71fd2",
+        "key": "ui:CartScreen:ListTile.onLongPress:dyn:items:1",
+        "name": "long_press_item",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "cart",
+        "screen_class": "CartScreen",
+        "owner_class": "CartScreen",
+        "trigger": {
+          "widget": "ListTile",
+          "callback": "onLongPress"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/cart_screen.dart:114:15",
+          "widget": "ListView.builder",
+          "item_expression": "cart.items[index]",
+          "item_parameter": "index",
+          "collection": "cart.items",
+          "item_type": null,
+          "item_variable": "item"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 135,
+          "column": 28
+        },
+        "callback_source": {
+          "file": "lib/screens/cart_screen.dart",
+          "line": 159,
+          "column": 23
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "item.product.id",
+            "usage": "displayed"
+          },
+          {
+            "name": "size",
+            "type": null,
+            "binding_hint": "item.size",
+            "usage": "displayed"
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "item.product.name",
+            "usage": "displayed"
+          },
+          {
+            "name": "total",
+            "type": null,
+            "binding_hint": "item.total",
+            "usage": "displayed"
+          },
+          {
+            "name": "quantity",
+            "type": null,
+            "binding_hint": "item.quantity",
+            "usage": "displayed"
+          },
+          {
+            "name": "product",
+            "type": null,
+            "binding_hint": "item.product",
+            "usage": "other"
+          }
+        ],
+        "confidence": "medium",
+        "finding_ids": [
+          "interaction:lib/screens/cart_screen.dart:135:28:onLongPress",
+          "dynamic:lib/screens/cart_screen.dart:114:15"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_32dc8b730120b3f4",
+      "key": "ui:HomeScreen:ListTile.onTap:label:featured:1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:39.677707Z",
+      "notes": null,
+      "definition": {
+        "name": "change_sort",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {
+        "sort_option": {
+          "type": "string",
+          "required": true,
+          "constraints": {
+            "allowed_values": [
+              "featured",
+              "priceLowHigh",
+              "priceHighLow",
+              "rating"
+            ]
+          }
+        }
+      },
+      "bindings": {
+        "sort_option": "choice.name"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_32dc8b730120b3f4",
+        "key": "ui:HomeScreen:ListTile.onTap:label:featured:1",
+        "name": "home_featured_tap",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "ListTile",
+          "callback": "onTap"
+        },
+        "component": null,
+        "label": "Featured",
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 60,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 62,
+          "column": 15
+        },
+        "candidate_properties": [],
+        "confidence": "medium",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:60:13:onTap"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_c3d34fb000760a5f",
+      "key": "ui:HomeScreen:ListTile.onTap:label:price_low_to_high:1",
+      "decision": "rejected",
+      "decided_at": "2026-12-21T07:28:01.633433Z",
+      "notes": "Sort: one \"change sort\" event with the chosen option, not one event per option",
+      "definition": {
+        "name": "home_price_low_to_high_tap",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_c3d34fb000760a5f",
+        "key": "ui:HomeScreen:ListTile.onTap:label:price_low_to_high:1",
+        "name": "home_price_low_to_high_tap",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "ListTile",
+          "callback": "onTap"
+        },
+        "component": null,
+        "label": "Price: low to high",
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 64,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 66,
+          "column": 15
+        },
+        "candidate_properties": [],
+        "confidence": "medium",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:64:13:onTap"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_83d609aadb3eff11",
+      "key": "ui:HomeScreen:ListTile.onTap:label:price_high_to_low:1",
+      "decision": "rejected",
+      "decided_at": "2026-12-21T07:28:02.339960Z",
+      "notes": "Sort: one \"change sort\" event with the chosen option, not one event per option",
+      "definition": {
+        "name": "home_price_high_to_low_tap",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_83d609aadb3eff11",
+        "key": "ui:HomeScreen:ListTile.onTap:label:price_high_to_low:1",
+        "name": "home_price_high_to_low_tap",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "ListTile",
+          "callback": "onTap"
+        },
+        "component": null,
+        "label": "Price: high to low",
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 68,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 70,
+          "column": 15
+        },
+        "candidate_properties": [],
+        "confidence": "medium",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:68:13:onTap"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_d56d704b8e10edd2",
+      "key": "ui:HomeScreen:ListTile.onTap:label:top_rated:1",
+      "decision": "rejected",
+      "decided_at": "2026-12-21T07:28:03.118034Z",
+      "notes": "Sort: one \"change sort\" event with the chosen option, not one event per option",
+      "definition": {
+        "name": "home_top_rated_tap",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_d56d704b8e10edd2",
+        "key": "ui:HomeScreen:ListTile.onTap:label:top_rated:1",
+        "name": "home_top_rated_tap",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "ListTile",
+          "callback": "onTap"
+        },
+        "component": null,
+        "label": "Top rated",
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 72,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 74,
+          "column": 15
+        },
+        "candidate_properties": [],
+        "confidence": "medium",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:72:13:onTap"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_8689f9d1dab7d8cc",
+      "key": "ui:HomeScreen:SwitchListTile.onChanged:label:only_in_stock:1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:40.095023Z",
+      "notes": null,
+      "definition": {
+        "name": "toggle_in_stock_filter",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {
+        "only_in_stock": {
+          "type": "boolean",
+          "required": true
+        }
+      },
+      "bindings": {
+        "only_in_stock": "value"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_f9a5aacc8adf583b",
+        "key": "track:toggle_in_stock_filter",
+        "name": "toggle_in_stock_filter",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "SwitchListTile",
+          "callback": "onChanged"
+        },
+        "component": null,
+        "label": "Only in stock",
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 99,
+          "column": 17
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 102,
+          "column": 19
+        },
+        "candidate_properties": [
+          {
+            "name": "only_in_stock",
+            "type": null,
+            "binding_hint": "value",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:99:17:onChanged",
+          "tracking:lib/screens/home_screen.dart:103:21"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_ddcd969ef5f265ad",
+      "key": "ui:HomeScreen:TextButton.onPressed:label:reset:1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:40.510922Z",
+      "notes": null,
+      "definition": {
+        "name": "reset_filters",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_f51cd181d9a23e66",
+        "key": "track:reset_filters",
+        "name": "reset_filters",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "TextButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": "Reset",
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 114,
+          "column": 21
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 115,
+          "column": 23
+        },
+        "candidate_properties": [],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:114:21:onPressed",
+          "tracking:lib/screens/home_screen.dart:116:25"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_9e327ffb6b5ae524",
+      "key": "ui:HomeScreen:IconButton.onPressed::1",
+      "decision": "rejected",
+      "decided_at": "2026-12-21T07:27:57.186147Z",
+      "notes": "Drop opening the sort menu",
+      "definition": {
+        "name": "home_sort_press",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": false,
+      "detected": {
+        "id": "evt_9e327ffb6b5ae524",
+        "key": "ui:HomeScreen:IconButton.onPressed::1",
+        "name": "home_sort_press",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "IconButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 137,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 137,
+          "column": 54
+        },
+        "candidate_properties": [],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:137:13:onPressed"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_f40be09b622800ee",
+      "key": "ui:HomeScreen:GestureDetector.onDoubleTap::1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:41.009733Z",
+      "notes": null,
+      "definition": {
+        "name": "double_tap_favorite_featured",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "favorite_action": {
+          "type": "string",
+          "required": true,
+          "constraints": {
+            "allowed_values": [
+              "added",
+              "removed"
+            ]
+          }
+        }
+      },
+      "bindings": {
+        "product_id": "featured.id",
+        "product_name": "featured.name",
+        "favorite_action": "favoriteAction"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_9cf91b4df909cd3c",
+        "key": "track:double_tap_favorite_featured",
+        "name": "double_tap_favorite_featured",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "GestureDetector",
+          "callback": "onDoubleTap"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 163,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 174,
+          "column": 15
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "featured.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "featured.name",
+            "usage": null
+          },
+          {
+            "name": "favorite_action",
+            "type": null,
+            "binding_hint": "favoriteAction",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:163:13:onDoubleTap",
+          "tracking:lib/screens/home_screen.dart:178:17"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_5ceba5d2843d4161",
+      "key": "ui:HomeScreen:GestureDetector.onLongPress::1",
+      "decision": "suggested",
+      "decided_at": null,
+      "notes": null,
+      "definition": {
+        "name": "home_gesture_detector_long_press",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_5ceba5d2843d4161",
+        "key": "ui:HomeScreen:GestureDetector.onLongPress::1",
+        "name": "home_gesture_detector_long_press",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "GestureDetector",
+          "callback": "onLongPress"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 163,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 188,
+          "column": 15
+        },
+        "candidate_properties": [],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:163:13:onLongPress"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_670e1d5d20ac04fc",
+      "key": "ui:HomeScreen:ChoiceChip.onSelected:dyn:categories:1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:41.361153Z",
+      "notes": null,
+      "definition": {
+        "name": "select_category",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {
+        "category": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "bindings": {
+        "category": "category"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_8579fca399856ca8",
+        "key": "track:select_category",
+        "name": "select_category",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "ChoiceChip",
+          "callback": "onSelected"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/home_screen.dart:211:22",
+          "widget": "ListView.builder",
+          "item_expression": "categories[index]",
+          "item_parameter": "index",
+          "collection": "categories",
+          "item_type": null,
+          "item_variable": "category"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 219,
+          "column": 28
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 222,
+          "column": 23
+        },
+        "candidate_properties": [
+          {
+            "name": "category",
+            "type": null,
+            "binding_hint": "category",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:219:28:onSelected",
+          "tracking:lib/screens/home_screen.dart:223:25",
+          "dynamic:lib/screens/home_screen.dart:211:22"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_454e04580b63420f",
+      "key": "ui:HomeScreen:ProductTile.onLongPress:dyn:visible_products:1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:41.582897Z",
+      "notes": null,
+      "definition": {
+        "name": "open_quick_actions",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {
+        "category": {
+          "type": "string",
+          "required": true
+        },
+        "price": {
+          "type": "number",
+          "required": true
+        },
+        "rating": {
+          "type": "number",
+          "required": true
+        },
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "bindings": {
+        "category": "product.category",
+        "price": "product.price",
+        "rating": "product.rating",
+        "product_id": "product.id",
+        "product_name": "product.name"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_7ec95e2aa261db71",
+        "key": "track:open_quick_actions",
+        "name": "open_quick_actions",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "ProductTile",
+          "callback": "onLongPress"
+        },
+        "component": {
+          "id": "dynamic:lib/screens/home_screen.dart:235:22",
+          "widget": "ListView.builder",
+          "item_expression": "visibleProducts[index]",
+          "item_parameter": "index",
+          "collection": "visibleProducts",
+          "item_type": "Product",
+          "item_variable": "product"
+        },
+        "label": null,
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 240,
+          "column": 26
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 256,
+          "column": 21
+        },
+        "candidate_properties": [
+          {
+            "name": "category",
+            "type": "string",
+            "binding_hint": "product.category",
+            "usage": null
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "binding_hint": "product.price",
+            "usage": null
+          },
+          {
+            "name": "rating",
+            "type": "number",
+            "binding_hint": "product.rating",
+            "usage": null
+          },
+          {
+            "name": "product_id",
+            "type": "string",
+            "binding_hint": "product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": "string",
+            "binding_hint": "product.name",
+            "usage": null
+          },
+          {
+            "name": "in_stock",
+            "type": "boolean",
+            "binding_hint": "product.inStock",
+            "usage": "available"
+          },
+          {
+            "name": "sizes_first",
+            "type": null,
+            "binding_hint": "product.sizes.first",
+            "usage": "available"
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:240:26:onLongPress",
+          "tracking:lib/screens/home_screen.dart:257:23",
+          "dynamic:lib/screens/home_screen.dart:235:22"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_9e5c57e79f7b2722",
+      "key": "ui:HomeScreen:FloatingActionButton.extended.onPressed:label:filter:1",
+      "decision": "rejected",
+      "decided_at": "2026-12-21T07:27:57.682808Z",
+      "notes": "Drop opening the filter panel",
+      "definition": {
+        "name": "home_filter_press",
+        "type": "interaction",
+        "screen_id": "home"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": false,
+      "detected": {
+        "id": "evt_9e5c57e79f7b2722",
+        "key": "ui:HomeScreen:FloatingActionButton.extended.onPressed:label:filter:1",
+        "name": "home_filter_press",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "home",
+        "screen_class": "HomeScreen",
+        "owner_class": "HomeScreen",
+        "trigger": {
+          "widget": "FloatingActionButton.extended",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": "Filter",
+        "source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 238,
+          "column": 31
+        },
+        "callback_source": {
+          "file": "lib/screens/home_screen.dart",
+          "line": 239,
+          "column": 11
+        },
+        "candidate_properties": [],
+        "confidence": "medium",
+        "finding_ids": [
+          "interaction:lib/screens/home_screen.dart:238:31:onPressed"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_6e0276ca4cc3d555",
+      "key": "ui:ProductDetailScreen:GestureDetector.onDoubleTap::1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:41.750377Z",
+      "notes": null,
+      "definition": {
+        "name": "double_tap_favorite_product",
+        "type": "interaction",
+        "screen_id": "product_detail"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "favorite_action": {
+          "type": "string",
+          "required": true,
+          "constraints": {
+            "allowed_values": [
+              "added",
+              "removed"
+            ]
+          }
+        }
+      },
+      "bindings": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "favorite_action": "favoriteAction"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_c7c91816e73bf011",
+        "key": "track:double_tap_favorite_product",
+        "name": "double_tap_favorite_product",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "product_detail",
+        "screen_class": "ProductDetailScreen",
+        "owner_class": "ProductDetailScreen",
+        "trigger": {
+          "widget": "GestureDetector",
+          "callback": "onDoubleTap"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 139,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 140,
+          "column": 15
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "product.name",
+            "usage": null
+          },
+          {
+            "name": "favorite_action",
+            "type": null,
+            "binding_hint": "favoriteAction",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/product_detail_screen.dart:139:13:onDoubleTap",
+          "tracking:lib/screens/product_detail_screen.dart:144:17"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_604708534428e98c",
+      "key": "ui:ProductDetailScreen:GestureDetector.onLongPress::1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:41.983668Z",
+      "notes": null,
+      "definition": {
+        "name": "zoom_product_image",
+        "type": "interaction",
+        "screen_id": "product_detail"
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "product.id",
+        "product_name": "product.name"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_dedd277f7e9b031a",
+        "key": "track:zoom_product_image",
+        "name": "zoom_product_image",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": "product_detail",
+        "screen_class": "ProductDetailScreen",
+        "owner_class": "ProductDetailScreen",
+        "trigger": {
+          "widget": "GestureDetector",
+          "callback": "onLongPress"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 139,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 154,
+          "column": 15
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "product.name",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/product_detail_screen.dart:139:13:onLongPress",
+          "tracking:lib/screens/product_detail_screen.dart:155:17"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_1a3fffe9e845773a",
+      "key": "ui:QuickActionsSheet:ListTile.onTap:label:add_to_cart:1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:42.176568Z",
+      "notes": null,
+      "definition": {
+        "name": "quick_add_to_cart",
+        "type": "interaction",
+        "screen_id": null
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "price": {
+          "type": "number",
+          "required": true
+        }
+      },
+      "bindings": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "price": "product.price"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_1f2eedf28dcf5f1d",
+        "key": "track:quick_add_to_cart",
+        "name": "quick_add_to_cart",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": null,
+        "screen_class": null,
+        "owner_class": "QuickActionsSheet",
+        "trigger": {
+          "widget": "ListTile",
+          "callback": "onTap"
+        },
+        "component": null,
+        "label": "Add to cart",
+        "source": {
+          "file": "lib/widgets/quick_actions_sheet.dart",
+          "line": 26,
+          "column": 11
+        },
+        "callback_source": {
+          "file": "lib/widgets/quick_actions_sheet.dart",
+          "line": 30,
+          "column": 13
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "product.name",
+            "usage": null
+          },
+          {
+            "name": "price",
+            "type": null,
+            "binding_hint": "product.price",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/widgets/quick_actions_sheet.dart:26:11:onTap",
+          "tracking:lib/widgets/quick_actions_sheet.dart:31:15"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_594554118fe88ef0",
+      "key": "ui:QuickActionsSheet:ListTile.onTap::1",
+      "decision": "approved",
+      "decided_at": "2026-12-21T07:29:42.347500Z",
+      "notes": null,
+      "definition": {
+        "name": "quick_toggle_favorite",
+        "type": "interaction",
+        "screen_id": null
+      },
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_name": {
+          "type": "string",
+          "required": true
+        },
+        "favorite_action": {
+          "type": "string",
+          "required": true,
+          "constraints": {
+            "allowed_values": [
+              "added",
+              "removed"
+            ]
+          }
+        }
+      },
+      "bindings": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "favorite_action": "favoriteAction"
+      },
+      "source_present": true,
+      "detected": {
+        "id": "evt_00276dc33819bcf0",
+        "key": "track:quick_toggle_favorite",
+        "name": "quick_toggle_favorite",
+        "kind": "interaction",
+        "origin": "tracking_call",
+        "screen_id": null,
+        "screen_class": null,
+        "owner_class": "QuickActionsSheet",
+        "trigger": {
+          "widget": "ListTile",
+          "callback": "onTap"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/widgets/quick_actions_sheet.dart",
+          "line": 46,
+          "column": 11
+        },
+        "callback_source": {
+          "file": "lib/widgets/quick_actions_sheet.dart",
+          "line": 55,
+          "column": 13
+        },
+        "candidate_properties": [
+          {
+            "name": "product_id",
+            "type": null,
+            "binding_hint": "product.id",
+            "usage": null
+          },
+          {
+            "name": "product_name",
+            "type": null,
+            "binding_hint": "product.name",
+            "usage": null
+          },
+          {
+            "name": "favorite_action",
+            "type": null,
+            "binding_hint": "favoriteAction",
+            "usage": null
+          }
+        ],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/widgets/quick_actions_sheet.dart:46:11:onTap",
+          "tracking:lib/widgets/quick_actions_sheet.dart:59:15"
+        ],
+        "name_note": null
+      }
+    }
+  ]
+}

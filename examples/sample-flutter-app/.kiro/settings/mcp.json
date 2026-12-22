@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "journey-intelligence": {
+      "command": "/Users/karansamant/Downloads/JourneyIntellegence/cli/build/journey",
+      "args": [
+        "mcp",
+        "--project-path",
+        "/Users/karansamant/Downloads/JourneyIntellegence/examples/sample-flutter-app"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "setup_project",
+        "list_events",
+        "list_open_items",
+        "get_event",
+        "rename_event",
+        "set_event_property",
+        "remove_event_property",
+        "get_sdk_setup",
+        "check_integration",
+        "describe_event",
+        "get_tracking_plan"
+      ]
+    }
+  }
+}

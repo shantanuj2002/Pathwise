@@ -31,11 +31,8 @@ void main() {
     test(
         'suggests an existing trackAction call, a plain button and a dynamic item',
         () {
-      expect(suggestions.map((s) => s.name), [
-        'select_option_strike',
-        'profile_save_press',
-        'settings_items_item_tap'
-      ]);
+      expect(suggestions.map((s) => s.name),
+          ['select_option_strike', 'profile_save_press', 'select_item']);
     });
 
     test('does not suggest taps that only navigate', () {
@@ -67,11 +64,13 @@ void main() {
       expect(
         {for (final c in s.candidates) c.name: (c.type, c.bindingHint)},
         {
-          'underlying': (null, 'option.symbol'),
-          'strike_price': (null, 'option.strikePrice'),
-          'option_type': (null, 'option.optionType'),
+          'underlying': ('string', 'option.symbol'),
+          'strike_price': ('number', 'option.strikePrice'),
+          'option_type': ('string', 'option.optionType'),
           'lot_size': ('number', '50'),
           'is_weekly': ('boolean', 'true'),
+          // Read in the item but not passed to the call: offered, not seeded.
+          'is_tradable': ('boolean', 'option.isTradable'),
         },
       );
     });
@@ -86,7 +85,7 @@ void main() {
     });
 
     test('an item in a generated list is named after the collection', () {
-      final s = named('settings_items_item_tap');
+      final s = named('select_item');
       expect(s.component!.widget, 'GridView.count');
       expect(s.confidence, Confidence.medium);
       expect(s.trigger!.widget, 'ListTile');
@@ -153,7 +152,7 @@ class A extends StatelessWidget {
       ]);
     });
 
-    test('a button without a label is named after its widget', () {
+    test('a button without a label is named after its icon', () {
       final result = suggest({
         'a.dart': '''
 class Cart extends StatelessWidget {
@@ -162,7 +161,9 @@ class Cart extends StatelessWidget {
 ''',
       });
 
-      expect(result.single.name, 'cart_icon_button_press');
+      expect(result.single.name, 'cart_add_press');
+      expect(result.single.key, 'ui:Cart:IconButton.onPressed::1',
+          reason: 'the icon is used for the name, not the key');
       expect(result.single.screenId, isNull, reason: 'Cart is not a screen');
     });
 
@@ -179,7 +180,7 @@ class A extends StatelessWidget {
 ''',
       });
 
-      expect(result.single.name, 'a_list_view_builder_item_tap');
+      expect(result.single.name, 'select_list_view_builder_item');
     });
 
     test('a collection path gives its last identifier', () {
@@ -194,7 +195,7 @@ class A extends StatelessWidget {
 ''',
       });
 
-      expect(result.single.name, 'a_watchlist_item_tap');
+      expect(result.single.name, 'select_watchlist');
     });
 
     test('names stay valid and within the length limit', () {
@@ -229,7 +230,7 @@ class A extends StatelessWidget {
 ''',
       });
 
-      expect(result.single.name, 'a_strikes_item_tap');
+      expect(result.single.name, 'select_strike');
       expect(result.single.label, isNull,
           reason: 'interpolated text is not a literal label');
     });
@@ -315,9 +316,9 @@ class A extends StatelessWidget {
       final result = suggest({
         'a.dart': '''
 class A extends StatelessWidget {
-  A({this.onTap});
-  final VoidCallback? onTap;
-  Widget build(BuildContext context) => InkWell(onTap: onTap, child: Text('x'));
+  A({this.onSave});
+  final VoidCallback? onSave;
+  Widget build(BuildContext context) => InkWell(onTap: onSave, child: Text('x'));
 }
 ''',
       });

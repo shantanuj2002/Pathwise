@@ -1,0 +1,3375 @@
+{
+  "report_version": "1.0",
+  "generated_at": "2026-12-21T09:57:36.415981Z",
+  "generator": {
+    "name": "journey_cli",
+    "version": "0.1.0"
+  },
+  "application": {
+    "id": "shop_sample",
+    "framework": "flutter"
+  },
+  "project": {
+    "source_dir": "lib",
+    "analysis_mode": "syntactic"
+  },
+  "summary": {
+    "files_discovered": 9,
+    "files_excluded": 0,
+    "files_with_problems": 0,
+    "screens": 3,
+    "routes": 2,
+    "navigation_operations": 25,
+    "navigation_unresolved": 0,
+    "interactions": 46,
+    "dynamic_components": 5,
+    "tracking_calls": 24,
+    "unresolved": 0,
+    "warnings": 0
+  },
+  "files": [
+    {
+      "path": "lib/data/catalog.dart",
+      "status": "parsed",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "lib/main.dart",
+      "status": "parsed",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "lib/models/product.dart",
+      "status": "parsed",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "lib/screens/cart_screen.dart",
+      "status": "parsed",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "lib/screens/home_screen.dart",
+      "status": "parsed",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "lib/screens/product_detail_screen.dart",
+      "status": "parsed",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "lib/state/cart.dart",
+      "status": "parsed",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "lib/widgets/product_tile.dart",
+      "status": "parsed",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "lib/widgets/quick_actions_sheet.dart",
+      "status": "parsed",
+      "diagnostic_count": 0
+    }
+  ],
+  "screens": [
+    {
+      "id": "screen:lib/screens/cart_screen.dart#CartScreen",
+      "class_name": "CartScreen",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 8,
+        "column": 7
+      },
+      "confidence": "high",
+      "base_class": "StatelessWidget",
+      "state_class": null,
+      "reasons": [
+        {
+          "code": "widget_base",
+          "detail": "extends StatelessWidget"
+        },
+        {
+          "code": "contains_scaffold",
+          "detail": "builds a Scaffold in CartScreen"
+        },
+        {
+          "code": "route_destination",
+          "detail": "destination of route /cart in a routes map at lib/main.dart:25:9"
+        },
+        {
+          "code": "name_suffix",
+          "detail": "name ends with Screen or Page"
+        }
+      ]
+    },
+    {
+      "id": "screen:lib/screens/home_screen.dart#HomeScreen",
+      "class_name": "HomeScreen",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 13,
+        "column": 7
+      },
+      "confidence": "high",
+      "base_class": "StatefulWidget",
+      "state_class": "_HomeScreenState",
+      "reasons": [
+        {
+          "code": "widget_base",
+          "detail": "extends StatefulWidget"
+        },
+        {
+          "code": "contains_scaffold",
+          "detail": "builds a Scaffold in _HomeScreenState"
+        },
+        {
+          "code": "route_destination",
+          "detail": "destination of route / in a routes map at lib/main.dart:24:9"
+        },
+        {
+          "code": "name_suffix",
+          "detail": "name ends with Screen or Page"
+        }
+      ]
+    },
+    {
+      "id": "screen:lib/screens/product_detail_screen.dart#ProductDetailScreen",
+      "class_name": "ProductDetailScreen",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 8,
+        "column": 7
+      },
+      "confidence": "high",
+      "base_class": "StatefulWidget",
+      "state_class": "_ProductDetailScreenState",
+      "reasons": [
+        {
+          "code": "widget_base",
+          "detail": "extends StatefulWidget"
+        },
+        {
+          "code": "contains_scaffold",
+          "detail": "builds a Scaffold in _ProductDetailScreenState"
+        },
+        {
+          "code": "navigation_destination",
+          "detail": "destination of Navigator.push at lib/screens/cart_screen.dart:151:25 (+3 more)"
+        },
+        {
+          "code": "name_suffix",
+          "detail": "name ends with Screen or Page"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "route:lib/main.dart:24:9",
+      "kind": "named_routes_map",
+      "path": "/",
+      "name": null,
+      "destination_screen": "HomeScreen",
+      "destination_expression": "const HomeScreen()",
+      "destination_status": "resolved",
+      "detection_method": "app_routes_map",
+      "location": {
+        "file": "lib/main.dart",
+        "line": 24,
+        "column": 9
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "route:lib/main.dart:25:9",
+      "kind": "named_routes_map",
+      "path": "/cart",
+      "name": null,
+      "destination_screen": "CartScreen",
+      "destination_expression": "const CartScreen()",
+      "destination_status": "resolved",
+      "detection_method": "app_routes_map",
+      "location": {
+        "file": "lib/main.dart",
+        "line": 25,
+        "column": 9
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    }
+  ],
+  "navigation": [
+    {
+      "id": "nav:lib/screens/cart_screen.dart:39:19",
+      "source_class": "CartScreen",
+      "source_screen": "CartScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/cart_screen.dart:28:15:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 39,
+        "column": 19
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/cart_screen.dart:40:19",
+      "source_class": "CartScreen",
+      "source_screen": "CartScreen",
+      "navigation_method": "Navigator.popUntil",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/cart_screen.dart:28:15:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 40,
+        "column": 19
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/cart_screen.dart:50:34",
+      "source_class": "CartScreen",
+      "source_screen": "CartScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/cart_screen.dart:49:15:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 50,
+        "column": 34
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/cart_screen.dart:71:30",
+      "source_class": "CartScreen",
+      "source_screen": "CartScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/cart_screen.dart:70:11:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 71,
+        "column": 30
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/cart_screen.dart:84:15",
+      "source_class": "CartScreen",
+      "source_screen": "CartScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/cart_screen.dart:74:11:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 84,
+        "column": 15
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/cart_screen.dart:108:40",
+      "source_class": "CartScreen",
+      "source_screen": "CartScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/cart_screen.dart:107:21:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 108,
+        "column": 40
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/cart_screen.dart:151:25",
+      "source_class": "CartScreen",
+      "source_screen": "CartScreen",
+      "navigation_method": "Navigator.push",
+      "action": "push",
+      "destination_screen": "ProductDetailScreen",
+      "destination_route": null,
+      "destination_expression": "ProductDetailScreen(product: item.product)",
+      "destination_status": "resolved",
+      "resolution_method": "page_route_builder",
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/cart_screen.dart:135:28:onTap"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 151,
+        "column": 25
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/home_screen.dart:47:5",
+      "source_class": "HomeScreen",
+      "source_screen": "HomeScreen",
+      "navigation_method": "Navigator.push",
+      "action": "push",
+      "destination_screen": "ProductDetailScreen",
+      "destination_route": null,
+      "destination_expression": "ProductDetailScreen(product: product)",
+      "destination_status": "resolved",
+      "resolution_method": "page_route_builder",
+      "condition": null,
+      "interaction_ids": [],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 47,
+        "column": 5
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/home_screen.dart:62:28",
+      "source_class": "HomeScreen",
+      "source_screen": "HomeScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:60:13:onTap",
+        "interaction:lib/screens/home_screen.dart:148:13:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 62,
+        "column": 28
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/home_screen.dart:66:28",
+      "source_class": "HomeScreen",
+      "source_screen": "HomeScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:64:13:onTap",
+        "interaction:lib/screens/home_screen.dart:148:13:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 66,
+        "column": 28
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/home_screen.dart:70:28",
+      "source_class": "HomeScreen",
+      "source_screen": "HomeScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:68:13:onTap",
+        "interaction:lib/screens/home_screen.dart:148:13:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 70,
+        "column": 28
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/home_screen.dart:74:28",
+      "source_class": "HomeScreen",
+      "source_screen": "HomeScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:72:13:onTap",
+        "interaction:lib/screens/home_screen.dart:148:13:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 74,
+        "column": 28
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/home_screen.dart:121:25",
+      "source_class": "HomeScreen",
+      "source_screen": "HomeScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:114:21:onPressed",
+        "interaction:lib/screens/home_screen.dart:279:31:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 121,
+        "column": 25
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/home_screen.dart:126:40",
+      "source_class": "HomeScreen",
+      "source_screen": "HomeScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:125:21:onPressed",
+        "interaction:lib/screens/home_screen.dart:279:31:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 126,
+        "column": 40
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/home_screen.dart:155:32",
+      "source_class": "HomeScreen",
+      "source_screen": "HomeScreen",
+      "navigation_method": "Navigator.pushNamed",
+      "action": "push_named",
+      "destination_screen": "CartScreen",
+      "destination_route": "/cart",
+      "destination_expression": "'/cart'",
+      "destination_status": "resolved",
+      "resolution_method": "route_table_path",
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:149:13:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 155,
+        "column": 32
+      },
+      "confidence": "medium",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/home_screen.dart:287:29",
+      "source_class": "HomeScreen",
+      "source_screen": "HomeScreen",
+      "navigation_method": "Navigator.pushNamed",
+      "action": "push_named",
+      "destination_screen": "CartScreen",
+      "destination_route": "/cart",
+      "destination_expression": "'/cart'",
+      "destination_status": "resolved",
+      "resolution_method": "route_table_path",
+      "condition": "index == 1",
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:284:30:onDestinationSelected"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 287,
+        "column": 29
+      },
+      "confidence": "medium",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/product_detail_screen.dart:45:17",
+      "source_class": "ProductDetailScreen",
+      "source_screen": "ProductDetailScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/product_detail_screen.dart:37:20:onTap",
+        "interaction:lib/screens/product_detail_screen.dart:183:13:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 45,
+        "column": 17
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/product_detail_screen.dart:79:30",
+      "source_class": "ProductDetailScreen",
+      "source_screen": "ProductDetailScreen",
+      "navigation_method": "Navigator.pushNamed",
+      "action": "push_named",
+      "destination_screen": "CartScreen",
+      "destination_route": "/cart",
+      "destination_expression": "'/cart'",
+      "destination_status": "resolved",
+      "resolution_method": "route_table_path",
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/product_detail_screen.dart:77:19:onPressed",
+        "interaction:lib/screens/product_detail_screen.dart:208:17:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 79,
+        "column": 30
+      },
+      "confidence": "medium",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/product_detail_screen.dart:90:24",
+      "source_class": "ProductDetailScreen",
+      "source_screen": "ProductDetailScreen",
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/product_detail_screen.dart:89:16:onTap"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 90,
+        "column": 24
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/product_detail_screen.dart:131:32",
+      "source_class": "ProductDetailScreen",
+      "source_screen": "ProductDetailScreen",
+      "navigation_method": "Navigator.pushNamed",
+      "action": "push_named",
+      "destination_screen": "CartScreen",
+      "destination_route": "/cart",
+      "destination_expression": "'/cart'",
+      "destination_status": "resolved",
+      "resolution_method": "route_table_path",
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/product_detail_screen.dart:129:13:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 131,
+        "column": 32
+      },
+      "confidence": "medium",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/screens/product_detail_screen.dart:242:25",
+      "source_class": "ProductDetailScreen",
+      "source_screen": "ProductDetailScreen",
+      "navigation_method": "Navigator.pushReplacement",
+      "action": "push_replacement",
+      "destination_screen": "ProductDetailScreen",
+      "destination_route": null,
+      "destination_expression": "ProductDetailScreen(product: item)",
+      "destination_status": "resolved",
+      "resolution_method": "page_route_builder",
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/screens/product_detail_screen.dart:232:28:onTap"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 242,
+        "column": 25
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/widgets/quick_actions_sheet.dart:40:15",
+      "source_class": "QuickActionsSheet",
+      "source_screen": null,
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/widgets/quick_actions_sheet.dart:26:11:onTap"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 40,
+        "column": 15
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/widgets/quick_actions_sheet.dart:68:15",
+      "source_class": "QuickActionsSheet",
+      "source_screen": null,
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/widgets/quick_actions_sheet.dart:46:11:onTap"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 68,
+        "column": 15
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/widgets/quick_actions_sheet.dart:75:15",
+      "source_class": "QuickActionsSheet",
+      "source_screen": null,
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/widgets/quick_actions_sheet.dart:71:11:onTap"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 75,
+        "column": 15
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/widgets/quick_actions_sheet.dart:76:15",
+      "source_class": "QuickActionsSheet",
+      "source_screen": null,
+      "navigation_method": "Navigator.push",
+      "action": "push",
+      "destination_screen": "ProductDetailScreen",
+      "destination_route": null,
+      "destination_expression": "ProductDetailScreen(product: product)",
+      "destination_status": "resolved",
+      "resolution_method": "page_route_builder",
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/widgets/quick_actions_sheet.dart:71:11:onTap"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 76,
+        "column": 15
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    }
+  ],
+  "interactions": [
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:28:15:onPressed",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "FilledButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/cart_screen.dart:39:19",
+        "nav:lib/screens/cart_screen.dart:40:19"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/cart_screen.dart:30:19"
+      ],
+      "label": "Place order",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 28,
+        "column": 15
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 29,
+        "column": 17
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:49:15:onPressed",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "TextButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/cart_screen.dart:50:34"
+      ],
+      "tracking_call_ids": [],
+      "label": "Cancel",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 49,
+        "column": 15
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 50,
+        "column": 17
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:70:11:onPressed",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "TextButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/cart_screen.dart:71:30"
+      ],
+      "tracking_call_ids": [],
+      "label": "Keep",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 70,
+        "column": 11
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 71,
+        "column": 13
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:74:11:onPressed",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "TextButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/cart_screen.dart:84:15"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/cart_screen.dart:76:15"
+      ],
+      "label": "Remove",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 74,
+        "column": 11
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 75,
+        "column": 13
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:107:21:onPressed",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "TextButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/cart_screen.dart:108:40"
+      ],
+      "tracking_call_ids": [],
+      "label": "Continue shopping",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 107,
+        "column": 21
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 108,
+        "column": 23
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:118:26:onDismissed",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "Dismissible",
+      "constructor": null,
+      "callback": "onDismissed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/cart_screen.dart:122:23"
+      ],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 118,
+        "column": 26
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 121,
+        "column": 21
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:135:28:onTap",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/cart_screen.dart:151:25"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/cart_screen.dart:141:25"
+      ],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 135,
+        "column": 28
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 140,
+        "column": 23
+      },
+      "confidence": "medium",
+      "navigates_forward": true,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:135:28:onLongPress",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onLongPress",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 135,
+        "column": 28
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 159,
+        "column": 23
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:163:27:onPressed",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "IconButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/cart_screen.dart:166:31"
+      ],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 163,
+        "column": 27
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 165,
+        "column": 29
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": "remove",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:180:27:onPressed",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "IconButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/cart_screen.dart:183:31"
+      ],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 180,
+        "column": 27
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 182,
+        "column": 29
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": "add",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/cart_screen.dart:207:26:onPressed",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "ElevatedButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/cart_screen.dart:209:23"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 207,
+        "column": 26
+      },
+      "callback_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 208,
+        "column": 21
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": "Checkout"
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:60:13:onTap",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:62:28"
+      ],
+      "tracking_call_ids": [],
+      "label": "Featured",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 60,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 62,
+        "column": 15
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:64:13:onTap",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:66:28"
+      ],
+      "tracking_call_ids": [],
+      "label": "Price: low to high",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 64,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 66,
+        "column": 15
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:68:13:onTap",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:70:28"
+      ],
+      "tracking_call_ids": [],
+      "label": "Price: high to low",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 68,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 70,
+        "column": 15
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:72:13:onTap",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:74:28"
+      ],
+      "tracking_call_ids": [],
+      "label": "Top rated",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 72,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 74,
+        "column": 15
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:99:17:onChanged",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "SwitchListTile",
+      "constructor": null,
+      "callback": "onChanged",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:103:21"
+      ],
+      "label": "Only in stock",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 99,
+        "column": 17
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 102,
+        "column": 19
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:114:21:onPressed",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "TextButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:121:25"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:116:25"
+      ],
+      "label": "Reset",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 114,
+        "column": 21
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 115,
+        "column": 23
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:125:21:onPressed",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "FilledButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:126:40"
+      ],
+      "tracking_call_ids": [],
+      "label": "Apply",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 125,
+        "column": 21
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 126,
+        "column": 23
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:148:13:onPressed",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "IconButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "reference",
+      "callback_reference": "_openSortSheet",
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:62:28",
+        "nav:lib/screens/home_screen.dart:66:28",
+        "nav:lib/screens/home_screen.dart:70:28",
+        "nav:lib/screens/home_screen.dart:74:28"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:81:7"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 148,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 148,
+        "column": 54
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": "sort",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:149:13:onPressed",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "IconButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:155:32"
+      ],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 149,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 155,
+        "column": 15
+      },
+      "confidence": "high",
+      "navigates_forward": true,
+      "returns_result": false,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": "shopping_cart",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:163:13:onTap",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "GestureDetector",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:165:17"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 163,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 164,
+        "column": 15
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:163:13:onDoubleTap",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "GestureDetector",
+      "constructor": null,
+      "callback": "onDoubleTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:178:17"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 163,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 174,
+        "column": 15
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:163:13:onLongPress",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "GestureDetector",
+      "constructor": null,
+      "callback": "onLongPress",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 163,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 188,
+        "column": 15
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:219:28:onSelected",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "ChoiceChip",
+      "constructor": null,
+      "callback": "onSelected",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:223:25"
+      ],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/home_screen.dart:211:22",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 219,
+        "column": 28
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 222,
+        "column": 23
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:240:26:onTap",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "ProductTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:244:23"
+      ],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/home_screen.dart:235:22",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 240,
+        "column": 26
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 243,
+        "column": 21
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:240:26:onLongPress",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "ProductTile",
+      "constructor": null,
+      "callback": "onLongPress",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:257:23"
+      ],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/home_screen.dart:235:22",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 240,
+        "column": 26
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 256,
+        "column": 21
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:279:31:onPressed",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "FloatingActionButton",
+      "constructor": "extended",
+      "callback": "onPressed",
+      "callback_kind": "reference",
+      "callback_reference": "_openFilterSheet",
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:121:25",
+        "nav:lib/screens/home_screen.dart:126:40"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:103:21",
+        "tracking:lib/screens/home_screen.dart:116:25"
+      ],
+      "label": "Filter",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 279,
+        "column": 31
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 280,
+        "column": 11
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": "filter_list",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/home_screen.dart:284:30:onDestinationSelected",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "NavigationBar",
+      "constructor": null,
+      "callback": "onDestinationSelected",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/home_screen.dart:287:29"
+      ],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 284,
+        "column": 30
+      },
+      "callback_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 286,
+        "column": 11
+      },
+      "confidence": "high",
+      "navigates_forward": true,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:37:20:onTap",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/product_detail_screen.dart:45:17"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/product_detail_screen.dart:41:17"
+      ],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/product_detail_screen.dart:32:16",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 37,
+        "column": 20
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 40,
+        "column": 15
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": "Size"
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:77:19:onPressed",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "SnackBarAction",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/product_detail_screen.dart:79:30"
+      ],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 77,
+        "column": 19
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 79,
+        "column": 13
+      },
+      "confidence": "medium",
+      "navigates_forward": true,
+      "returns_result": false,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:89:16:onTap",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "GestureDetector",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/product_detail_screen.dart:90:24"
+      ],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 89,
+        "column": 16
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 90,
+        "column": 11
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:108:13:onPressed",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "IconButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/product_detail_screen.dart:118:17"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 108,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 114,
+        "column": 15
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": "favorite",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:129:13:onPressed",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "IconButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/product_detail_screen.dart:131:32"
+      ],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 129,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 131,
+        "column": 15
+      },
+      "confidence": "high",
+      "navigates_forward": true,
+      "returns_result": false,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": "shopping_cart",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:139:13:onDoubleTap",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "GestureDetector",
+      "constructor": null,
+      "callback": "onDoubleTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/product_detail_screen.dart:144:17"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 139,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 140,
+        "column": 15
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:139:13:onLongPress",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "GestureDetector",
+      "constructor": null,
+      "callback": "onLongPress",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/screens/product_detail_screen.dart:155:17"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 139,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 154,
+        "column": 15
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:183:13:onPressed",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "OutlinedButton",
+      "constructor": "icon",
+      "callback": "onPressed",
+      "callback_kind": "reference",
+      "callback_reference": "_pickSize",
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/product_detail_screen.dart:45:17"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/product_detail_screen.dart:41:17"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 183,
+        "column": 13
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 184,
+        "column": 15
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": "straighten",
+      "label_hint": "Select size"
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:193:17:onPressed",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "IconButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 193,
+        "column": 17
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 195,
+        "column": 19
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": "remove",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:203:17:onPressed",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "IconButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 203,
+        "column": 17
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 205,
+        "column": 19
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": "add",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:208:17:onPressed",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "ElevatedButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "reference",
+      "callback_reference": "_addToCart",
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/product_detail_screen.dart:79:30"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/product_detail_screen.dart:61:5"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 208,
+        "column": 17
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 209,
+        "column": 19
+      },
+      "confidence": "high",
+      "navigates_forward": true,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": "Add to cart"
+    },
+    {
+      "id": "interaction:lib/screens/product_detail_screen.dart:232:28:onTap",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "InkWell",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/screens/product_detail_screen.dart:242:25"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/product_detail_screen.dart:234:25"
+      ],
+      "label": null,
+      "dynamic_component_id": "dynamic:lib/screens/product_detail_screen.dart:223:24",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 232,
+        "column": 28
+      },
+      "callback_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 233,
+        "column": 23
+      },
+      "confidence": "high",
+      "navigates_forward": true,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/widgets/product_tile.dart:27:14:onTap",
+      "owner_class": "ProductTile",
+      "screen": null,
+      "widget_type": "InkWell",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "reference",
+      "callback_reference": "onTap",
+      "callback_analyzed": false,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/widgets/product_tile.dart",
+        "line": 27,
+        "column": 14
+      },
+      "callback_location": {
+        "file": "lib/widgets/product_tile.dart",
+        "line": 28,
+        "column": 9
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": true,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/widgets/product_tile.dart:27:14:onLongPress",
+      "owner_class": "ProductTile",
+      "screen": null,
+      "widget_type": "InkWell",
+      "constructor": null,
+      "callback": "onLongPress",
+      "callback_kind": "reference",
+      "callback_reference": "onLongPress",
+      "callback_analyzed": false,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/widgets/product_tile.dart",
+        "line": 27,
+        "column": 14
+      },
+      "callback_location": {
+        "file": "lib/widgets/product_tile.dart",
+        "line": 29,
+        "column": 9
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": true,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/widgets/product_tile.dart:56:15:onPressed",
+      "owner_class": "ProductTile",
+      "screen": null,
+      "widget_type": "IconButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [
+        "tracking:lib/widgets/product_tile.dart:60:19"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/widgets/product_tile.dart",
+        "line": 56,
+        "column": 15
+      },
+      "callback_location": {
+        "file": "lib/widgets/product_tile.dart",
+        "line": 58,
+        "column": 17
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": "favorite",
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/widgets/quick_actions_sheet.dart:26:11:onTap",
+      "owner_class": "QuickActionsSheet",
+      "screen": null,
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/widgets/quick_actions_sheet.dart:40:15"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/widgets/quick_actions_sheet.dart:31:15"
+      ],
+      "label": "Add to cart",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 26,
+        "column": 11
+      },
+      "callback_location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 30,
+        "column": 13
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/widgets/quick_actions_sheet.dart:46:11:onTap",
+      "owner_class": "QuickActionsSheet",
+      "screen": null,
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/widgets/quick_actions_sheet.dart:68:15"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/widgets/quick_actions_sheet.dart:59:15"
+      ],
+      "label": null,
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 46,
+        "column": 11
+      },
+      "callback_location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 55,
+        "column": 13
+      },
+      "confidence": "medium",
+      "navigates_forward": false,
+      "returns_result": false,
+      "only_navigates": false,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": "Remove from favorites"
+    },
+    {
+      "id": "interaction:lib/widgets/quick_actions_sheet.dart:71:11:onTap",
+      "owner_class": "QuickActionsSheet",
+      "screen": null,
+      "widget_type": "ListTile",
+      "constructor": null,
+      "callback": "onTap",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/widgets/quick_actions_sheet.dart:75:15",
+        "nav:lib/widgets/quick_actions_sheet.dart:76:15"
+      ],
+      "tracking_call_ids": [],
+      "label": "View details",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 71,
+        "column": 11
+      },
+      "callback_location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 74,
+        "column": 13
+      },
+      "confidence": "medium",
+      "navigates_forward": true,
+      "returns_result": false,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    }
+  ],
+  "dynamic_components": [
+    {
+      "id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "widget_type": "ListView",
+      "constructor": "builder",
+      "item_source": "builder",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 114,
+        "column": 15
+      },
+      "item_builder_location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 116,
+        "column": 30
+      },
+      "item_count_expression": "cart.items.length",
+      "collection_expression": "cart.items",
+      "item_parameter": "index",
+      "item_expression": "cart.items[index]",
+      "item_widget": "Dismissible",
+      "item_type": null,
+      "item_variable": "item",
+      "item_fields": [
+        {
+          "expression": "item.product.id",
+          "path": "product.id",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": null,
+          "via": null
+        },
+        {
+          "expression": "item.size",
+          "path": "size",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": null,
+          "via": null
+        },
+        {
+          "expression": "item.product.name",
+          "path": "product.name",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": null,
+          "via": null
+        },
+        {
+          "expression": "item.total",
+          "path": "total",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": null,
+          "via": null
+        },
+        {
+          "expression": "item.quantity",
+          "path": "quantity",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": null,
+          "via": null
+        },
+        {
+          "expression": "item.product",
+          "path": "product",
+          "displayed": false,
+          "bindable": true,
+          "declared_type": null,
+          "via": null
+        }
+      ],
+      "interaction_ids": [
+        "interaction:lib/screens/cart_screen.dart:118:26:onDismissed",
+        "interaction:lib/screens/cart_screen.dart:135:28:onTap",
+        "interaction:lib/screens/cart_screen.dart:135:28:onLongPress",
+        "interaction:lib/screens/cart_screen.dart:163:27:onPressed",
+        "interaction:lib/screens/cart_screen.dart:180:27:onPressed"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/cart_screen.dart:122:23",
+        "tracking:lib/screens/cart_screen.dart:141:25",
+        "tracking:lib/screens/cart_screen.dart:166:31",
+        "tracking:lib/screens/cart_screen.dart:183:31"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "dynamic:lib/screens/home_screen.dart:211:22",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "ListView",
+      "constructor": "builder",
+      "item_source": "builder",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 211,
+        "column": 22
+      },
+      "item_builder_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 215,
+        "column": 30
+      },
+      "item_count_expression": "categories.length",
+      "collection_expression": "categories",
+      "item_parameter": "index",
+      "item_expression": "categories[index]",
+      "item_widget": "Padding",
+      "item_type": null,
+      "item_variable": "category",
+      "item_fields": [],
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:219:28:onSelected"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:223:25"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "dynamic:lib/screens/home_screen.dart:235:22",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "widget_type": "ListView",
+      "constructor": "builder",
+      "item_source": "builder",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 235,
+        "column": 22
+      },
+      "item_builder_location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 238,
+        "column": 30
+      },
+      "item_count_expression": "visibleProducts.length",
+      "collection_expression": "visibleProducts",
+      "item_parameter": "index",
+      "item_expression": "visibleProducts[index]",
+      "item_widget": "ProductTile",
+      "item_type": "Product",
+      "item_variable": "product",
+      "item_fields": [
+        {
+          "expression": "product.category",
+          "path": "category",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": "String",
+          "via": null
+        },
+        {
+          "expression": "product.price",
+          "path": "price",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": "double",
+          "via": null
+        },
+        {
+          "expression": "product.rating",
+          "path": "rating",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": "double",
+          "via": null
+        },
+        {
+          "expression": "product.id",
+          "path": "id",
+          "displayed": false,
+          "bindable": true,
+          "declared_type": "String",
+          "via": null
+        },
+        {
+          "expression": "product.name",
+          "path": "name",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": "String",
+          "via": null
+        },
+        {
+          "expression": "product.inStock",
+          "path": "inStock",
+          "displayed": false,
+          "bindable": true,
+          "declared_type": "bool",
+          "via": "ProductTile"
+        },
+        {
+          "expression": "product.sizes.first",
+          "path": "sizes.first",
+          "displayed": false,
+          "bindable": true,
+          "declared_type": null,
+          "via": "QuickActionsSheet"
+        }
+      ],
+      "interaction_ids": [
+        "interaction:lib/screens/home_screen.dart:240:26:onTap",
+        "interaction:lib/screens/home_screen.dart:240:26:onLongPress"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/home_screen.dart:244:23",
+        "tracking:lib/screens/home_screen.dart:257:23"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "dynamic:lib/screens/product_detail_screen.dart:32:16",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "ListView",
+      "constructor": "builder",
+      "item_source": "builder",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 32,
+        "column": 16
+      },
+      "item_builder_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 35,
+        "column": 24
+      },
+      "item_count_expression": "product.sizes.length",
+      "collection_expression": "product.sizes",
+      "item_parameter": "index",
+      "item_expression": "product.sizes[index]",
+      "item_widget": "ListTile",
+      "item_type": null,
+      "item_variable": "size",
+      "item_fields": [],
+      "interaction_ids": [
+        "interaction:lib/screens/product_detail_screen.dart:37:20:onTap"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/product_detail_screen.dart:41:17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "dynamic:lib/screens/product_detail_screen.dart:223:24",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "widget_type": "GridView",
+      "constructor": "builder",
+      "item_source": "builder",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 223,
+        "column": 24
+      },
+      "item_builder_location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 230,
+        "column": 32
+      },
+      "item_count_expression": "related.length",
+      "collection_expression": "related",
+      "item_parameter": "index",
+      "item_expression": "related[index]",
+      "item_widget": "InkWell",
+      "item_type": "Product",
+      "item_variable": "item",
+      "item_fields": [
+        {
+          "expression": "item.price",
+          "path": "price",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": "double",
+          "via": null
+        },
+        {
+          "expression": "item.id",
+          "path": "id",
+          "displayed": false,
+          "bindable": true,
+          "declared_type": "String",
+          "via": null
+        },
+        {
+          "expression": "item.name",
+          "path": "name",
+          "displayed": true,
+          "bindable": true,
+          "declared_type": "String",
+          "via": null
+        }
+      ],
+      "interaction_ids": [
+        "interaction:lib/screens/product_detail_screen.dart:232:28:onTap"
+      ],
+      "tracking_call_ids": [
+        "tracking:lib/screens/product_detail_screen.dart:234:25"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "tracking_calls": [
+    {
+      "id": "tracking:lib/screens/cart_screen.dart:30:19",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "event_name": "place_order",
+      "property_types": {
+        "cart_total": "unknown",
+        "item_count": "unknown"
+      },
+      "property_expressions": {
+        "cart_total": "cart.total",
+        "item_count": "cart.count"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/cart_screen.dart:28:15:onPressed",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 30,
+        "column": 19
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/cart_screen.dart:76:15",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "event_name": "confirm_remove_cart_item",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown",
+        "size": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "item.product.id",
+        "product_name": "item.product.name",
+        "size": "item.size"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/cart_screen.dart:74:11:onPressed",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 76,
+        "column": 15
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/cart_screen.dart:122:23",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "event_name": "swipe_remove_cart_item",
+      "property_types": {
+        "product_id": "unknown",
+        "size": "unknown",
+        "product_name": "unknown",
+        "total": "unknown",
+        "quantity": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "item.product.id",
+        "size": "item.size",
+        "product_name": "item.product.name",
+        "total": "item.total",
+        "quantity": "item.quantity"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/cart_screen.dart:118:26:onDismissed",
+      "dynamic_component_id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 122,
+        "column": 23
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/cart_screen.dart:141:25",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "event_name": "open_cart_item",
+      "property_types": {
+        "product_id": "unknown",
+        "size": "unknown",
+        "product_name": "unknown",
+        "total": "unknown",
+        "quantity": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "item.product.id",
+        "size": "item.size",
+        "product_name": "item.product.name",
+        "total": "item.total",
+        "quantity": "item.quantity"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/cart_screen.dart:135:28:onTap",
+      "dynamic_component_id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 141,
+        "column": 25
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/cart_screen.dart:166:31",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "event_name": "decrease_cart_item_quantity",
+      "property_types": {
+        "product_id": "unknown",
+        "size": "unknown",
+        "product_name": "unknown",
+        "total": "unknown",
+        "quantity_before": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "item.product.id",
+        "size": "item.size",
+        "product_name": "item.product.name",
+        "total": "item.total",
+        "quantity_before": "item.quantity"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/cart_screen.dart:163:27:onPressed",
+      "dynamic_component_id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 166,
+        "column": 31
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/cart_screen.dart:183:31",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "event_name": "increase_cart_item_quantity",
+      "property_types": {
+        "product_id": "unknown",
+        "size": "unknown",
+        "product_name": "unknown",
+        "total": "unknown",
+        "quantity_before": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "item.product.id",
+        "size": "item.size",
+        "product_name": "item.product.name",
+        "total": "item.total",
+        "quantity_before": "item.quantity"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/cart_screen.dart:180:27:onPressed",
+      "dynamic_component_id": "dynamic:lib/screens/cart_screen.dart:114:15",
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 183,
+        "column": 31
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/cart_screen.dart:209:23",
+      "owner_class": "CartScreen",
+      "screen": "CartScreen",
+      "event_name": "start_checkout",
+      "property_types": {
+        "cart_total": "unknown",
+        "item_count": "unknown"
+      },
+      "property_expressions": {
+        "cart_total": "cart.total",
+        "item_count": "cart.count"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/cart_screen.dart:207:26:onPressed",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/cart_screen.dart",
+        "line": 209,
+        "column": 23
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/home_screen.dart:81:7",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "event_name": "change_sort",
+      "property_types": {
+        "sort_option": "unknown"
+      },
+      "property_expressions": {
+        "sort_option": "choice.name"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/home_screen.dart:148:13:onPressed",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 81,
+        "column": 7
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/home_screen.dart:103:21",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "event_name": "toggle_in_stock_filter",
+      "property_types": {
+        "only_in_stock": "unknown"
+      },
+      "property_expressions": {
+        "only_in_stock": "value"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/home_screen.dart:99:17:onChanged",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 103,
+        "column": 21
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/home_screen.dart:116:25",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "event_name": "reset_filters",
+      "property_types": {},
+      "property_expressions": {},
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/home_screen.dart:114:21:onPressed",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 116,
+        "column": 25
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/home_screen.dart:165:17",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "event_name": "select_featured_product",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "featured.id",
+        "product_name": "featured.name"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/home_screen.dart:163:13:onTap",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 165,
+        "column": 17
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/home_screen.dart:178:17",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "event_name": "double_tap_favorite_featured",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown",
+        "favorite_action": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "featured.id",
+        "product_name": "featured.name",
+        "favorite_action": "favoriteAction"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/home_screen.dart:163:13:onDoubleTap",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 178,
+        "column": 17
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/home_screen.dart:223:25",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "event_name": "select_category",
+      "property_types": {
+        "category": "unknown"
+      },
+      "property_expressions": {
+        "category": "category"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/home_screen.dart:219:28:onSelected",
+      "dynamic_component_id": "dynamic:lib/screens/home_screen.dart:211:22",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 223,
+        "column": 25
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/home_screen.dart:244:23",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "event_name": "select_product",
+      "property_types": {
+        "category": "unknown",
+        "price": "unknown",
+        "rating": "unknown",
+        "product_id": "unknown",
+        "product_name": "unknown"
+      },
+      "property_expressions": {
+        "category": "product.category",
+        "price": "product.price",
+        "rating": "product.rating",
+        "product_id": "product.id",
+        "product_name": "product.name"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/home_screen.dart:240:26:onTap",
+      "dynamic_component_id": "dynamic:lib/screens/home_screen.dart:235:22",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 244,
+        "column": 23
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/home_screen.dart:257:23",
+      "owner_class": "HomeScreen",
+      "screen": "HomeScreen",
+      "event_name": "open_quick_actions",
+      "property_types": {
+        "category": "unknown",
+        "price": "unknown",
+        "rating": "unknown",
+        "product_id": "unknown",
+        "product_name": "unknown"
+      },
+      "property_expressions": {
+        "category": "product.category",
+        "price": "product.price",
+        "rating": "product.rating",
+        "product_id": "product.id",
+        "product_name": "product.name"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/home_screen.dart:240:26:onLongPress",
+      "dynamic_component_id": "dynamic:lib/screens/home_screen.dart:235:22",
+      "location": {
+        "file": "lib/screens/home_screen.dart",
+        "line": 257,
+        "column": 23
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/product_detail_screen.dart:41:17",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "event_name": "select_size",
+      "property_types": {
+        "size": "unknown"
+      },
+      "property_expressions": {
+        "size": "size"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/product_detail_screen.dart:37:20:onTap",
+      "dynamic_component_id": "dynamic:lib/screens/product_detail_screen.dart:32:16",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 41,
+        "column": 17
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/product_detail_screen.dart:61:5",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "event_name": "add_to_cart",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown",
+        "price": "unknown",
+        "quantity": "unknown",
+        "size": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "price": "product.price",
+        "quantity": "quantity",
+        "size": "size"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/product_detail_screen.dart:208:17:onPressed",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 61,
+        "column": 5
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/product_detail_screen.dart:118:17",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "event_name": "toggle_favorite",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown",
+        "favorite_action": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "favorite_action": "favoriteAction"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/product_detail_screen.dart:108:13:onPressed",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 118,
+        "column": 17
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/product_detail_screen.dart:144:17",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "event_name": "double_tap_favorite_product",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown",
+        "favorite_action": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "favorite_action": "favoriteAction"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/product_detail_screen.dart:139:13:onDoubleTap",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 144,
+        "column": 17
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/product_detail_screen.dart:155:17",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "event_name": "zoom_product_image",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "product.id",
+        "product_name": "product.name"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/product_detail_screen.dart:139:13:onLongPress",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 155,
+        "column": 17
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/screens/product_detail_screen.dart:234:25",
+      "owner_class": "ProductDetailScreen",
+      "screen": "ProductDetailScreen",
+      "event_name": "select_related_product",
+      "property_types": {
+        "price": "unknown",
+        "product_id": "unknown",
+        "product_name": "unknown"
+      },
+      "property_expressions": {
+        "price": "item.price",
+        "product_id": "item.id",
+        "product_name": "item.name"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/screens/product_detail_screen.dart:232:28:onTap",
+      "dynamic_component_id": "dynamic:lib/screens/product_detail_screen.dart:223:24",
+      "location": {
+        "file": "lib/screens/product_detail_screen.dart",
+        "line": 234,
+        "column": 25
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/widgets/product_tile.dart:60:19",
+      "owner_class": "ProductTile",
+      "screen": null,
+      "event_name": "toggle_favorite_in_list",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown",
+        "favorite_action": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "favorite_action": "favoriteAction"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/widgets/product_tile.dart:56:15:onPressed",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/widgets/product_tile.dart",
+        "line": 60,
+        "column": 19
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/widgets/quick_actions_sheet.dart:31:15",
+      "owner_class": "QuickActionsSheet",
+      "screen": null,
+      "event_name": "quick_add_to_cart",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown",
+        "price": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "price": "product.price"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/widgets/quick_actions_sheet.dart:26:11:onTap",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 31,
+        "column": 15
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "tracking:lib/widgets/quick_actions_sheet.dart:59:15",
+      "owner_class": "QuickActionsSheet",
+      "screen": null,
+      "event_name": "quick_toggle_favorite",
+      "property_types": {
+        "product_id": "unknown",
+        "product_name": "unknown",
+        "favorite_action": "unknown"
+      },
+      "property_expressions": {
+        "product_id": "product.id",
+        "product_name": "product.name",
+        "favorite_action": "favoriteAction"
+      },
+      "properties_analyzed": true,
+      "interaction_id": "interaction:lib/widgets/quick_actions_sheet.dart:46:11:onTap",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/widgets/quick_actions_sheet.dart",
+        "line": 59,
+        "column": 15
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    }
+  ],
+  "unresolved": [],
+  "warnings": []
+}

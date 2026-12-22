@@ -230,13 +230,13 @@ void main() {
       expect(unresolvedFor(n).reason, contains('not a constructor call'));
     });
 
-    test('a wrapper widget from another package is not guessed through', () {
+    test('a known provider wrapper is looked through, at medium confidence',
+        () {
       final n = nav(order, 'Navigator.push(', occurrence: 2);
-      expect(n.destinationStatus, DestinationStatus.unresolved);
-      expect(n.destinationScreen, isNull);
-      final u = unresolvedFor(n);
-      expect(u.reason, contains('BlocProvider'));
-      expect(u.candidates, containsAll(['ReceiptScreen', 'OrderBloc']));
+      expect(n.destinationStatus, DestinationStatus.resolved);
+      expect(n.destinationScreen, 'ReceiptScreen');
+      expect(n.resolutionMethod, 'through_wrapper');
+      expect(n.confidence, Confidence.medium);
     });
 
     test('onGenerateRoute is recorded as an unresolved dynamic route', () {
@@ -249,7 +249,7 @@ void main() {
     test('every unresolved navigation links back to its finding', () {
       final unresolvedNav = result.navigation
           .where((n) => n.destinationStatus == DestinationStatus.unresolved);
-      expect(unresolvedNav, hasLength(4));
+      expect(unresolvedNav, hasLength(3));
       for (final n in unresolvedNav) {
         expect(unresolvedFor(n).relatedIds, contains(n.id));
       }
@@ -526,7 +526,7 @@ void main() {
       final s = result.summaryJson();
       expect(s['screens'], result.screens.length);
       expect(s['navigation_operations'], result.navigation.length);
-      expect(s['navigation_unresolved'], 4);
+      expect(s['navigation_unresolved'], 3);
       expect(s['dynamic_components'], 2);
     });
   });

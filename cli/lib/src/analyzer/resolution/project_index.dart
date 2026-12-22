@@ -1,4 +1,5 @@
 import '../ast/destination.dart';
+import '../model/findings.dart';
 import '../passes/raw_facts.dart';
 
 class ClassResolution {
@@ -108,5 +109,80 @@ class ProjectIndex {
     }
     return ResolvedKey.problem(
         'constant ${key.constRefs.last} is not a const string literal in the analyzed sources');
+  }
+
+  /// Class of the items in the collection named by [collectionExpression]
+  /// (`options`, `widget.options`), read from the declared type of a field of
+  /// [ownerClass] or its `State` class: `List<Option>` gives `Option`.
+  /// Returns null when the collection is not a field, or its type is not a
+  /// plain `List` / `Iterable` / `Set` of a named type.
+  String? itemTypeOfCollection(
+      String? ownerClass, String? collectionExpression, String fromFile) {
+    if (ownerClass == null || collectionExpression == null) return null;
+    final name = RegExp(r'^(?:[A-Za-z_]\w*\.)*([A-Za-z_]\w*)$')
+        .firstMatch(collectionExpression.trim())
+        ?.group(1);
+    if (name == null) return null;
+
+    final candidates = [
+      ...classesNamed(ownerClass, fromFile: fromFile),
+      ...stateClassesOf(ownerClass),
+    ];
+    for (final cls in candidates) {
+      final declared = cls.fields[name];
+      if (declared == null) continue;
+      final match = RegExp(
+              r'^(?:List|Iterable|Set|Queue)<([A-Za-z_]\w*)(?:<.*>)?\??>\??$')
+          .firstMatch(declared.replaceAll(' ', ''));
+      if (match != null) return match.group(1);
+    }
+    return null;
+  }
+
+  /// Declared type text of `className.path` (`double`, `String?`), following
+  /// nested classes one segment at a time. Null when any class on the way is
+  /// not a single project class or the field is not declared with a type.
+  String? declaredFieldType(
+      String className, List<String> path, String fromFile) {
+    var current = className;
+    for (var i = 0; i < path.length; i++) {
+      final matches = classesNamed(current, fromFile: fromFile);
+      if (matches.length != 1) return null;
+      final type = matches.single.fields[path[i]];
+      if (type == null) return null;
+      if (i == path.length - 1) return type;
+      final next = RegExp(r'^([A-Za-z_]\w*)').firstMatch(type)?.group(1);
+      if (next == null) return null;
+      current = next;
+    }
+    return null;
+  }
+
+  /// Sub-fields read from field [field] of widget class [className], taken
+  /// from the class itself and from its `State` class (through `widget.`).
+  List<ItemField> readsOfField(
+      String className, String field, String fromFile) {
+    final matches = classesNamed(className, fromFile: fromFile);
+    if (matches.length != 1) return const [];
+    final result = <String, ItemField>{};
+    for (final cls in [matches.single, ...stateClassesOf(className)]) {
+      for (final read in cls.fieldReads[field] ?? const <ItemField>[]) {
+        final existing = result[read.path];
+        result[read.path] = existing == null
+            ? read
+            : existing.copyWith(
+                displayed: existing.displayed || read.displayed);
+      }
+    }
+    return result.values.toList();
+  }
+
+  /// The only instance field of [className], used to place a positional
+  /// constructor argument. Null when there are several or none.
+  String? soleField(String className, String fromFile) {
+    final matches = classesNamed(className, fromFile: fromFile);
+    if (matches.length != 1) return null;
+    final names = matches.single.fields.keys.toList();
+    return names.length == 1 ? names.single : null;
   }
 }

@@ -17,6 +17,7 @@ class NavigationCall {
     required this.routeExpression,
     required this.nameExpression,
     required this.lookupByName,
+    required this.hasResult,
   });
 
   final MethodInvocation node;
@@ -42,6 +43,10 @@ class NavigationCall {
   /// True for go_router `*Named` methods, which look a route up by its
   /// `name`. `Navigator.pushNamed` and go_router path methods look up by path.
   final bool lookupByName;
+
+  /// True for a pop that returns a value (`Navigator.pop(context, choice)`):
+  /// the user picked something, so it is more than closing a screen.
+  final bool hasResult;
 }
 
 // Navigator static / Navigator.of(context) methods. Value: (action, argument role).
@@ -53,7 +58,12 @@ const _navigatorMethods = <String, (NavigationAction, _Arg)>{
   'pushReplacementNamed': (NavigationAction.pushReplacement, _Arg.name),
   'pushNamedAndRemoveUntil': (NavigationAction.pushAndRemoveUntil, _Arg.name),
   'pop': (NavigationAction.pop, _Arg.none),
+  'maybePop': (NavigationAction.pop, _Arg.none),
+  'popUntil': (NavigationAction.pop, _Arg.none),
 };
+
+/// Pop methods whose first argument (after `context`) is a result value.
+const _popWithResult = {'pop', 'maybePop'};
 
 // go_router extension methods on BuildContext / GoRouter.
 const _goRouterMethods = <String, (NavigationAction, _Arg)>{
@@ -150,5 +160,7 @@ NavigationCall _build(
     routeExpression: role == _Arg.route ? argAt(0) : null,
     nameExpression: role == _Arg.name ? argAt(0) : null,
     lookupByName: goRouter && node.methodName.name.endsWith('Named'),
+    hasResult:
+        _popWithResult.contains(node.methodName.name) && argAt(0) != null,
   );
 }
