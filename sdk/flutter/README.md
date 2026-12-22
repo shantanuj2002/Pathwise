@@ -1,19 +1,22 @@
 # pathwise
 
-Runtime tracking for Pathwise. Records screen views, explicit
-actions and app lifecycle, and sends them to [PostHog](https://posthog.com)
-when a project key is given; otherwise they stay on the device as JSONL. No
-device identifiers; a random anonymous id per install. Event format:
-[`docs/event-spec.md`](../../docs/event-spec.md).
+Product analytics for Flutter apps. Records screen views, user actions and app
+lifecycle, asks for consent, and sends events to [PostHog](https://posthog.com).
+Without a PostHog key, events stay on the device as JSONL. No device
+identifiers: a random anonymous id per install.
+
+Pathwise is built to be set up by your AI assistant: the
+[Pathwise MCP server](https://github.com/shantanuj2002/Pathwise/blob/main/docs/mcp.md)
+reads your app, proposes a tracking plan, and adds the calls after you approve
+it. You can also use the SDK on its own, as below. Event format:
+[event-spec.md](https://github.com/shantanuj2002/Pathwise/blob/main/docs/event-spec.md).
+
+Supported: Android, iOS, macOS, Windows and Linux. Not web yet.
 
 ## Setup
 
-`pubspec.yaml` (the package is not published; use a path dependency):
-
-```yaml
-dependencies:
-  pathwise:
-    path: <path-to-pathwise>/sdk/flutter
+```
+flutter pub add pathwise
 ```
 
 `main.dart`:

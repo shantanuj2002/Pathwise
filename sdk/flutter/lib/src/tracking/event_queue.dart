@@ -75,7 +75,8 @@ class EventQueue {
     _pending.removeRange(0, overflow);
     droppedCount += overflow;
     onError(
-      StateError('Pathwise event queue full: dropped $overflow oldest event(s)'),
+      StateError(
+          'Pathwise event queue full: dropped $overflow oldest event(s)'),
       StackTrace.current,
     );
   }

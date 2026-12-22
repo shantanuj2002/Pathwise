@@ -1,7 +1,21 @@
 name: pathwise
-description: Runtime tracking for Pathwise. Records screen views, explicit actions and lifecycle events as local JSONL.
+description: Product analytics for Flutter apps. Tracks screens and actions, asks for consent, and sends events to PostHog, with an offline queue.
 version: 0.1.0
-publish_to: none
+homepage: https://github.com/shantanuj2002/Pathwise
+repository: https://github.com/shantanuj2002/Pathwise/tree/main/sdk/flutter
+issue_tracker: https://github.com/shantanuj2002/Pathwise/issues
+topics:
+  - analytics
+  - posthog
+  - tracking
+  - product-analytics
+  - mcp
+platforms:
+  android:
+  ios:
+  macos:
+  linux:
+  windows:
 
 environment:
   sdk: ^3.5.0

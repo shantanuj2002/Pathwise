@@ -38,10 +38,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               title: Text('Size $size'),
               trailing: size == selectedSize ? const Icon(Icons.check) : null,
               onTap: () {
-                Pathwise.trackAction(
-                  'select_size',
-                  properties: {'size': size},
-                );
+                Pathwise.trackAction('select_size', properties: {'size': size});
                 Navigator.pop(context, size);
               },
             );

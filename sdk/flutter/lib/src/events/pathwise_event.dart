@@ -105,8 +105,8 @@ class PathwiseEvent {
       'application_id': applicationId,
       'manifest_version': manifestVersion,
     };
-    final screenScoped =
-        type == PathwiseEventType.screenView || type == PathwiseEventType.action;
+    final screenScoped = type == PathwiseEventType.screenView ||
+        type == PathwiseEventType.action;
     if (screenScoped || screenId != null) json['screen_id'] = screenId;
     if (screenScoped || routeName != null) json['route_name'] = routeName;
     if (navigation != null) json['navigation'] = navigation!.toJson();

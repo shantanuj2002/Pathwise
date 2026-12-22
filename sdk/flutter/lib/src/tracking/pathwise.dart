@@ -96,7 +96,8 @@ abstract final class Pathwise {
     await tracker.describe(posthog);
   }
 
-  static Future<Directory?> _defaultStateDirectory(PathwiseConfig config) async {
+  static Future<Directory?> _defaultStateDirectory(
+      PathwiseConfig config) async {
     // Under `flutter test` the platform folder lookup can block a widget
     // test; keep state in memory there.
     if (Platform.environment.containsKey('FLUTTER_TEST')) return null;
@@ -451,8 +452,8 @@ class _Tracker with WidgetsBindingObserver {
       return;
     }
     final session = sessions.current!;
-    final screenScoped =
-        type == PathwiseEventType.screenView || type == PathwiseEventType.action;
+    final screenScoped = type == PathwiseEventType.screenView ||
+        type == PathwiseEventType.action;
     final event = PathwiseEvent(
       eventId: generateUuidV4(),
       type: type,
