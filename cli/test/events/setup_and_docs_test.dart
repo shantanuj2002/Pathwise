@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -17,7 +17,7 @@ void main() {
   Directory copyOf(String fixture) => copyDirectory(
         Directory(fixture),
         Directory(p.join(
-            Directory.systemTemp.createTempSync('journey_setup_').path, 'app')),
+            Directory.systemTemp.createTempSync('pathwise_setup_').path, 'app')),
       );
 
   setUp(() {
@@ -32,15 +32,15 @@ void main() {
   Future<int> run(List<String> args) {
     out.clear();
     err.clear();
-    return JourneyRunner(
+    return PathwiseRunner(
             out: out, err: err, clock: () => DateTime.utc(2025, 1, 15, 10))
         .run([...args, '-p', project.path]);
   }
 
   String read(String relative) =>
-      File(p.join(project.path, '.journey', relative)).readAsStringSync();
+      File(p.join(project.path, '.pathwise', relative)).readAsStringSync();
 
-  group('journey setup on a list with a tappable item', () {
+  group('pathwise setup on a list with a tappable item', () {
     setUp(() => project = copyOf(watchlistFixture));
 
     test('creates everything in one step and approves nothing', () async {
@@ -61,11 +61,11 @@ void main() {
         'analysis-report.json',
         'config.json'
       ]) {
-        expect(File(p.join(project.path, '.journey', f)).existsSync(), isTrue,
+        expect(File(p.join(project.path, '.pathwise', f)).existsSync(), isTrue,
             reason: f);
       }
       expect(
-          File(p.join(project.path, '.journey', 'manifest.json')).existsSync(),
+          File(p.join(project.path, '.pathwise', 'manifest.json')).existsSync(),
           isFalse);
     });
 
@@ -102,7 +102,7 @@ void main() {
       final events = read('EVENTS.md');
       expect(events, contains('**Code (proposal: not approved yet)**'));
       expect(events, contains('''
-JourneySDK.trackAction(
+Pathwise.trackAction(
   'select_option',
   properties: {
     'symbol': option.symbol,
@@ -155,10 +155,10 @@ JourneySDK.trackAction(
       expect(read('EVENTS.md'), contains('## pick_option'));
     });
 
-    test('writes only inside .journey/ and never changes source', () async {
+    test('writes only inside .pathwise/ and never changes source', () async {
       final before = {
         for (final e in snapshot(project).entries)
-          if (!e.key.startsWith('.journey')) e.key: e.value,
+          if (!e.key.startsWith('.pathwise')) e.key: e.value,
       };
 
       await run(['setup']);
@@ -166,7 +166,7 @@ JourneySDK.trackAction(
 
       final after = {
         for (final e in snapshot(project).entries)
-          if (!e.key.startsWith('.journey')) e.key: e.value,
+          if (!e.key.startsWith('.pathwise')) e.key: e.value,
       };
       expect(after, before);
     });
@@ -189,7 +189,7 @@ JourneySDK.trackAction(
       await run(['setup']);
 
       final guide = read('AGENT_GUIDE.md');
-      expect(guide, contains('journey events approve'));
+      expect(guide, contains('pathwise events approve'));
       expect(guide, contains('only the developer approves'));
       expect(guide, contains('UNRESOLVED.md'));
       expect(guide, contains('Never put a runtime value in a name'));
@@ -197,14 +197,14 @@ JourneySDK.trackAction(
       expect(guide, contains('## What makes a good tracking plan'));
       expect(guide, contains('Start with the outcomes'));
       expect(guide, contains('**first statement**'));
-      expect(guide, contains("import 'package:journey_sdk/journey_sdk.dart';"));
-      expect(guide, contains('JourneySDK.navigatorObserver'));
+      expect(guide, contains("import 'package:pathwise/pathwise.dart';"));
+      expect(guide, contains('Pathwise.navigatorObserver'));
       expect(
           guide, contains('Never add calls for events that are not approved'));
     });
   });
 
-  group('journey setup on the sample app', () {
+  group('pathwise setup on the sample app', () {
     setUp(() => project = copyOf(fixturePath));
 
     test('lists what needs a decision, and keeps navigation items apart',
@@ -223,7 +223,7 @@ JourneySDK.trackAction(
       expect(
           unresolved,
           contains(
-              '`journey events set-property select_option_strike lot_size --binding <variable.field>`'));
+              '`pathwise events set-property select_option_strike lot_size --binding <variable.field>`'));
       // A list item whose fields cannot be read.
       expect(unresolved, contains('Which parameters should this event carry?'));
       expect(unresolved, contains('could not be read from source'));
@@ -340,14 +340,14 @@ JourneySDK.trackAction(
     });
   });
 
-  group('journey setup preconditions', () {
+  group('pathwise setup preconditions', () {
     test('works on a project that was never initialized', () async {
       project = copyOf(watchlistFixture);
-      expect(Directory(p.join(project.path, '.journey')).existsSync(), isFalse);
+      expect(Directory(p.join(project.path, '.pathwise')).existsSync(), isFalse);
 
       expect(await run(['setup']), 0);
 
-      expect(File(p.join(project.path, '.journey', 'config.json')).existsSync(),
+      expect(File(p.join(project.path, '.pathwise', 'config.json')).existsSync(),
           isTrue);
     });
 
@@ -390,7 +390,7 @@ class A extends StatelessWidget {
       expect(clashes, hasLength(2));
       expect(clashes.map((i) => i.eventName), ['a_go_press', 'a_go_press_2']);
       expect(clashes.first.fixes.single,
-          startsWith('journey events rename a_go_press'));
+          startsWith('pathwise events rename a_go_press'));
     });
 
     test('a developer rename settles the clash', () {
@@ -417,7 +417,7 @@ class A extends StatelessWidget {
         () {
       final items = buildUnresolvedItems(catalogFor({
         'a.dart':
-            "class A { void f() { JourneySDK.trackAction('Select-Strike'); } }",
+            "class A { void f() { Pathwise.trackAction('Select-Strike'); } }",
       }));
 
       final item = items.singleWhere((i) => i.kind == 'name_in_source');
@@ -426,7 +426,7 @@ class A extends StatelessWidget {
 
     test('a non-literal event name is reported', () {
       final items = buildUnresolvedItems(catalogFor({
-        'a.dart': 'class A { void f(String n) { JourneySDK.trackAction(n); } }',
+        'a.dart': 'class A { void f(String n) { Pathwise.trackAction(n); } }',
       }));
 
       final item = items.singleWhere((i) => i.kind == 'event_name_dynamic');
@@ -476,7 +476,7 @@ class A extends StatelessWidget {
       final item = items.singleWhere((i) => i.kind == 'no_item_fields');
       expect(item.why, contains('could not be read from source'));
       expect(item.fixes.first,
-          contains('journey events set-property select_stocks'));
+          contains('pathwise events set-property select_stocks'));
     });
 
     test('fields used only in logic are listed as options, not seeded', () {
@@ -507,7 +507,7 @@ class A extends StatelessWidget {
 
     test('an event whose source disappeared is flagged', () {
       final stored = catalogFor({
-        'a.dart': "class A { void f() { JourneySDK.trackAction('opened'); } }",
+        'a.dart': "class A { void f() { Pathwise.trackAction('opened'); } }",
       }).config;
 
       final gone =
@@ -521,7 +521,7 @@ class A extends StatelessWidget {
     test('ids depend on the subject, not on the position', () {
       String idOf(String prefix) => buildUnresolvedItems(catalogFor({
             'a.dart':
-                "$prefix class A { void f(String n) { JourneySDK.trackAction('Bad-Name'); } }",
+                "$prefix class A { void f(String n) { Pathwise.trackAction('Bad-Name'); } }",
           })).singleWhere((i) => i.kind == 'name_in_source').id;
 
       expect(idOf(''), idOf('\n\n\n'));

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 
 import 'screens/cart_screen.dart';
 import 'screens/home_screen.dart';
@@ -14,7 +14,7 @@ const _posthogHost = String.fromEnvironment(
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await JourneySDK.initialize(
+  await Pathwise.initialize(
     applicationId: 'shop_sample',
     posthog: const PostHogOptions(apiKey: _posthogKey, host: _posthogHost),
   );
@@ -35,7 +35,7 @@ class _ShopAppState extends State<ShopApp> {
   void initState() {
     super.initState();
     // Ask once. The answer is stored by the SDK.
-    if (JourneySDK.isInitialized && JourneySDK.consentDecision == null) {
+    if (Pathwise.isInitialized && Pathwise.consentDecision == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _askForConsent());
     }
   }
@@ -64,7 +64,7 @@ class _ShopAppState extends State<ShopApp> {
         ],
       ),
     );
-    await JourneySDK.setConsent(allowed ?? false);
+    await Pathwise.setConsent(allowed ?? false);
   }
 
   @override
@@ -73,7 +73,7 @@ class _ShopAppState extends State<ShopApp> {
       title: 'Shop Sample',
       navigatorKey: _navigatorKey,
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      navigatorObservers: [JourneySDK.navigatorObserver],
+      navigatorObservers: [Pathwise.navigatorObserver],
       initialRoute: '/',
       routes: {
         '/': (context) => const HomeScreen(),

@@ -1,4 +1,4 @@
-package dev.journey.shop_sample
+package dev.pathwise.shop_sample
 
 import io.flutter.embedding.android.FlutterActivity
 

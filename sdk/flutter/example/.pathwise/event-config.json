@@ -2381,7 +2381,7 @@
       },
       "properties": {},
       "bindings": {},
-      "source_present": false,
+      "source_present": true,
       "detected": {
         "id": "evt_9e5c57e79f7b2722",
         "key": "ui:HomeScreen:FloatingActionButton.extended.onPressed:label:filter:1",
@@ -2399,18 +2399,18 @@
         "label": "Filter",
         "source": {
           "file": "lib/screens/home_screen.dart",
-          "line": 238,
+          "line": 279,
           "column": 31
         },
         "callback_source": {
           "file": "lib/screens/home_screen.dart",
-          "line": 239,
+          "line": 280,
           "column": 11
         },
         "candidate_properties": [],
         "confidence": "medium",
         "finding_ids": [
-          "interaction:lib/screens/home_screen.dart:238:31:onPressed"
+          "interaction:lib/screens/home_screen.dart:279:31:onPressed"
         ],
         "name_note": null
       }
@@ -2748,6 +2748,147 @@
         "finding_ids": [
           "interaction:lib/widgets/quick_actions_sheet.dart:46:11:onTap",
           "tracking:lib/widgets/quick_actions_sheet.dart:59:15"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_5c4b80a6bdb2bacd",
+      "key": "ui:ShopApp:TextButton.onPressed:label:no_thanks:1",
+      "decision": "suggested",
+      "decided_at": null,
+      "notes": null,
+      "definition": {
+        "name": "shop_app_no_thanks_press",
+        "type": "interaction",
+        "screen_id": null
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_5c4b80a6bdb2bacd",
+        "key": "ui:ShopApp:TextButton.onPressed:label:no_thanks:1",
+        "name": "shop_app_no_thanks_press",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": null,
+        "screen_class": null,
+        "owner_class": "ShopApp",
+        "trigger": {
+          "widget": "TextButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": "No thanks",
+        "source": {
+          "file": "lib/main.dart",
+          "line": 56,
+          "column": 11
+        },
+        "callback_source": {
+          "file": "lib/main.dart",
+          "line": 57,
+          "column": 13
+        },
+        "candidate_properties": [],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/main.dart:56:11:onPressed"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_2699fcb53411aa8a",
+      "key": "ui:ShopApp:FilledButton.onPressed:label:allow:1",
+      "decision": "suggested",
+      "decided_at": null,
+      "notes": null,
+      "definition": {
+        "name": "shop_app_allow_press",
+        "type": "interaction",
+        "screen_id": null
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_2699fcb53411aa8a",
+        "key": "ui:ShopApp:FilledButton.onPressed:label:allow:1",
+        "name": "shop_app_allow_press",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": null,
+        "screen_class": null,
+        "owner_class": "ShopApp",
+        "trigger": {
+          "widget": "FilledButton",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": "Allow",
+        "source": {
+          "file": "lib/main.dart",
+          "line": 60,
+          "column": 11
+        },
+        "callback_source": {
+          "file": "lib/main.dart",
+          "line": 61,
+          "column": 13
+        },
+        "candidate_properties": [],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/main.dart:60:11:onPressed"
+        ],
+        "name_note": null
+      }
+    },
+    {
+      "id": "evt_0aed2f467f7bb859",
+      "key": "ui:ProductDetailScreen:OutlinedButton.icon.onPressed::1",
+      "decision": "suggested",
+      "decided_at": null,
+      "notes": null,
+      "definition": {
+        "name": "product_detail_select_size_press",
+        "type": "interaction",
+        "screen_id": "product_detail"
+      },
+      "properties": {},
+      "bindings": {},
+      "source_present": true,
+      "detected": {
+        "id": "evt_0aed2f467f7bb859",
+        "key": "ui:ProductDetailScreen:OutlinedButton.icon.onPressed::1",
+        "name": "product_detail_select_size_press",
+        "kind": "interaction",
+        "origin": "interaction",
+        "screen_id": "product_detail",
+        "screen_class": "ProductDetailScreen",
+        "owner_class": "ProductDetailScreen",
+        "trigger": {
+          "widget": "OutlinedButton.icon",
+          "callback": "onPressed"
+        },
+        "component": null,
+        "label": null,
+        "source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 183,
+          "column": 13
+        },
+        "callback_source": {
+          "file": "lib/screens/product_detail_screen.dart",
+          "line": 184,
+          "column": 15
+        },
+        "candidate_properties": [],
+        "confidence": "high",
+        "finding_ids": [
+          "interaction:lib/screens/product_detail_screen.dart:183:13:onPressed"
         ],
         "name_note": null
       }

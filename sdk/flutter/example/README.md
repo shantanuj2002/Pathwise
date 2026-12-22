@@ -1,6 +1,6 @@
 # shop_sample
 
-A small shop app for testing Journey Intelligence. It has three screens and many
+A small shop app for testing Pathwise. It has three screens and many
 kinds of interaction, so it shows what the analyzer finds and what it misses.
 
 | Screen | File | Interactions |
@@ -20,33 +20,33 @@ flutter run
 flutter test        # widget tests for the main flows
 ```
 
-## Run Journey Intelligence on it
+## Run Pathwise on it
 
 From this folder:
 
 ```
-dart run ../../../cli/bin/journey.dart setup
-dart run ../../../cli/bin/journey.dart events
+dart run ../../../cli/bin/pathwise.dart setup
+dart run ../../../cli/bin/pathwise.dart events
 ```
 
-Then read `.journey/EVENTS.md` and `.journey/UNRESOLVED.md`, or ask your AI
-assistant to follow `.journey/AGENT_GUIDE.md`. To start over, delete `.journey/`.
+Then read `.pathwise/EVENTS.md` and `.pathwise/UNRESOLVED.md`, or ask your AI
+assistant to follow `.pathwise/AGENT_GUIDE.md`. To start over, delete `.pathwise/`.
 
 ## Runtime tracking
 
-The app already uses the SDK (`journey_sdk` from the parent folder, `sdk/flutter`):
-`JourneySDK.initialize` and `navigatorObservers` in `lib/main.dart`. Screen views
-are tracked automatically. Taps are tracked once a `JourneySDK.trackAction(...)`
+The app already uses the SDK (`pathwise` from the parent folder, `sdk/flutter`):
+`Pathwise.initialize` and `navigatorObservers` in `lib/main.dart`. Screen views
+are tracked automatically. Taps are tracked once a `Pathwise.trackAction(...)`
 call is in the callback:
 
-1. Approve an event: `journey events approve add_to_cart`.
-2. Add the call shown by `journey events show add_to_cart`, or ask the assistant to
-   (in Kiro: `#journey`, then "add tracking code for the approved events").
+1. Approve an event: `pathwise events approve add_to_cart`.
+2. Add the call shown by `pathwise events show add_to_cart`, or ask the assistant to
+   (in Kiro: `#pathwise`, then "add tracking code for the approved events").
 3. `flutter run -d macos` and tap through. The run console shows each event:
 
 ```
-[journey] #3 screen_view product_detail (push from home)
-[journey] #4 action add_to_cart {product_id: p2, price: 45.0, quantity: 2} on product_detail
+[pathwise] #3 screen_view product_detail (push from home)
+[pathwise] #4 action add_to_cart {product_id: p2, price: 45.0, quantity: 2} on product_detail
 ```
 
 Events are also written as JSONL; the folder is printed at startup.

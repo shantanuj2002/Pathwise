@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 
 import '../data/catalog.dart';
 import '../models/product.dart';
@@ -38,7 +38,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               title: Text('Size $size'),
               trailing: size == selectedSize ? const Icon(Icons.check) : null,
               onTap: () {
-                JourneySDK.trackAction(
+                Pathwise.trackAction(
                   'select_size',
                   properties: {'size': size},
                 );
@@ -58,7 +58,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       _pickSize();
       return;
     }
-    JourneySDK.trackAction(
+    Pathwise.trackAction(
       'add_to_cart',
       properties: {
         'product_id': product.id,
@@ -115,7 +115,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 final favoriteAction = cart.isFavorite(product)
                     ? 'removed'
                     : 'added';
-                JourneySDK.trackAction(
+                Pathwise.trackAction(
                   'toggle_favorite',
                   properties: {
                     'product_id': product.id,
@@ -141,7 +141,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 final favoriteAction = cart.isFavorite(product)
                     ? 'removed'
                     : 'added';
-                JourneySDK.trackAction(
+                Pathwise.trackAction(
                   'double_tap_favorite_product',
                   properties: {
                     'product_id': product.id,
@@ -152,7 +152,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 cart.toggleFavorite(product);
               },
               onLongPress: () {
-                JourneySDK.trackAction(
+                Pathwise.trackAction(
                   'zoom_product_image',
                   properties: {
                     'product_id': product.id,
@@ -231,7 +231,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     final item = related[index];
                     return InkWell(
                       onTap: () {
-                        JourneySDK.trackAction(
+                        Pathwise.trackAction(
                           'select_related_product',
                           properties: {
                             'price': item.price,

@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:args/command_runner.dart';
 import 'package:path/path.dart' as p;
 
-import '../mcp/journey_mcp.dart';
+import '../mcp/pathwise_mcp.dart';
 
-/// `journey mcp`: runs the MCP server on stdin/stdout for AI assistants.
+/// `pathwise mcp`: runs the MCP server on stdin/stdout for AI assistants.
 ///
 /// stdout carries protocol messages only. Diagnostics go to stderr.
 class McpCommand extends Command<int> {
@@ -19,8 +19,8 @@ class McpCommand extends Command<int> {
           valueHelp: 'path')
       ..addOption('sdk-path',
           help:
-              'Folder of the journey_sdk Flutter package, used in setup instructions. '
-              'Defaults to \$JOURNEY_SDK_PATH, then sdk/flutter next to this tool.',
+              'Folder of the pathwise Flutter package, used in setup instructions. '
+              'Defaults to \$PATHWISE_SDK_PATH, then sdk/flutter next to this tool.',
           valueHelp: 'path');
   }
 
@@ -37,23 +37,23 @@ class McpCommand extends Command<int> {
   @override
   Future<int> run() async {
     final args = argResults!;
-    final server = JourneyMcp(
+    final server = PathwiseMcp(
       defaultProjectPath: args['project-path'] as String?,
       sdkPath: (args['sdk-path'] as String?) ?? locateSdk(),
       clock: clock,
       log: stderr,
     ).build();
-    stderr.writeln('journey mcp: ready (stdio)');
+    stderr.writeln('pathwise mcp: ready (stdio)');
     await server.serve(stdin, stdout.writeln);
     await stdout.flush();
     return 0;
   }
 
-  /// `$JOURNEY_SDK_PATH`, else an `sdk/flutter` folder holding `journey_sdk`
+  /// `$PATHWISE_SDK_PATH`, else an `sdk/flutter` folder holding `pathwise`
   /// found by walking up from this program (works for `dart run` and for a
   /// binary compiled into `cli/build/`).
   static String? locateSdk() {
-    final fromEnv = Platform.environment['JOURNEY_SDK_PATH'];
+    final fromEnv = Platform.environment['PATHWISE_SDK_PATH'];
     if (fromEnv != null && fromEnv.isNotEmpty) {
       return p.normalize(p.absolute(fromEnv));
     }
@@ -69,7 +69,7 @@ class McpCommand extends Command<int> {
         final pubspec = File(p.join(candidate, 'pubspec.yaml'));
         if (pubspec.existsSync() &&
             pubspec.readAsStringSync().contains(
-                RegExp(r'^name:\s*journey_sdk\s*$', multiLine: true))) {
+                RegExp(r'^name:\s*pathwise\s*$', multiLine: true))) {
           return p.normalize(candidate);
         }
         final parent = p.dirname(dir);

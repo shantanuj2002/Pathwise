@@ -5,7 +5,7 @@ import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
 import '../commands/events_command.dart';
-import '../commands/journey_runner.dart';
+import '../commands/pathwise_runner.dart';
 import '../commands/project_command.dart';
 import '../events/event_catalog.dart';
 import '../events/event_config.dart';
@@ -15,13 +15,13 @@ import '../util/json_files.dart';
 import '../version.dart';
 import 'mcp_server.dart';
 
-/// The Journey Intelligence tools, exposed to AI assistants over MCP.
+/// The Pathwise tools, exposed to AI assistants over MCP.
 ///
 /// Every tool runs the same engine as the CLI, in process. Like the CLI, the
-/// tools write only inside `<project>/.journey/`; source edits (tracking
+/// tools write only inside `<project>/.pathwise/`; source edits (tracking
 /// calls, SDK setup) are made by the assistant, as diffs the user reviews.
-class JourneyMcp {
-  JourneyMcp({
+class PathwiseMcp {
+  PathwiseMcp({
     this.defaultProjectPath,
     this.sdkPath,
     DateTime Function()? clock,
@@ -32,15 +32,15 @@ class JourneyMcp {
   /// server's working directory.
   final String? defaultProjectPath;
 
-  /// Folder of the `journey_sdk` Flutter package, if known.
+  /// Folder of the `pathwise` Flutter package, if known.
   final String? sdkPath;
   final DateTime Function() _clock;
   final StringSink? log;
 
   McpServer build() => McpServer(
-        name: 'journey-intelligence',
-        title: 'Journey Intelligence',
-        version: journeyCliVersion,
+        name: 'pathwise',
+        title: 'Pathwise',
+        version: pathwiseCliVersion,
         instructions: serverInstructions,
         tools: _tools(),
         prompts: [_addAnalyticsPrompt(defaultProjectPath)],
@@ -80,7 +80,7 @@ class JourneyMcp {
           description:
               'Start here. Analyzes the Flutter app, finds screens, taps and lists, and suggests '
               'analytics events. Safe to run again at any time: saved decisions are kept. '
-              'Writes only inside .journey/ in the app folder. Returns the events found.',
+              'Writes only inside .pathwise/ in the app folder. Returns the events found.',
           inputSchema: _schema({}),
           idempotent: true,
           handler: (args) async {
@@ -446,7 +446,7 @@ class JourneyMcp {
               ws.save();
               ws.writeDocs();
               return ToolResult('Left out ${done.length}: ${done.join(', ')}.');
-            } on JourneyException catch (e) {
+            } on PathwiseException catch (e) {
               return ToolResult.error(_withHint(e.message, project));
             }
           },
@@ -455,8 +455,8 @@ class JourneyMcp {
           name: 'get_sdk_setup',
           title: 'SDK setup',
           description:
-              'Checks whether the app is set up to send events (journey_sdk dependency, '
-              'JourneySDK.initialize in main(), the navigator observer) and returns the exact '
+              'Checks whether the app is set up to send events (pathwise dependency, '
+              'Pathwise.initialize in main(), the navigator observer) and returns the exact '
               'changes to make for anything missing. Call before adding tracking code.',
           inputSchema: _schema({}),
           readOnly: true,
@@ -471,7 +471,7 @@ class JourneyMcp {
               'and matches the approved parameters; plus the SDK setup. Run after editing code and '
               'report the result to the user.',
           inputSchema: _schema({}),
-          idempotent: true, // Refreshes the generated .journey/*.md files.
+          idempotent: true, // Refreshes the generated .pathwise/*.md files.
           handler: (args) async => _checkIntegration(_project(args)),
         ),
         McpTool(
@@ -480,14 +480,14 @@ class JourneyMcp {
           description:
               'What the app records, in plain language, grouped by screen: approved events with their '
               'descriptions and details, and how many suggestions are undecided or left out. The same '
-              'text is kept in .journey/TRACKING_PLAN.md. Use it to answer "what am I tracking?".',
+              'text is kept in .pathwise/TRACKING_PLAN.md. Use it to answer "what am I tracking?".',
           inputSchema: _schema({}),
-          idempotent: true, // Refreshes the generated .journey/*.md files.
+          idempotent: true, // Refreshes the generated .pathwise/*.md files.
           handler: (args) async {
             final EventsWorkspace ws;
             try {
               ws = _workspace(_project(args));
-            } on JourneyException catch (e) {
+            } on PathwiseException catch (e) {
               return ToolResult.error(_withHint(e.message, _project(args)));
             }
             ws.writeDocs();
@@ -511,7 +511,7 @@ class JourneyMcp {
   Future<ToolResult> _cli(List<String> args, String projectPath) async {
     final out = StringBuffer();
     final err = StringBuffer();
-    final code = await JourneyRunner(out: out, err: err, clock: _clock)
+    final code = await PathwiseRunner(out: out, err: err, clock: _clock)
         .run([...args, '--project-path', projectPath]);
     final text = [out.toString().trimRight(), err.toString().trimRight()]
         .where((s) => s.isNotEmpty)
@@ -581,7 +581,7 @@ class JourneyMcp {
             '(get_event shows the code and where it goes).');
       }
       return ToolResult(out.toString().trimRight());
-    } on JourneyException catch (e) {
+    } on PathwiseException catch (e) {
       return ToolResult.error(_withHint(e.message, projectRoot));
     }
   }
@@ -593,27 +593,27 @@ class JourneyMcp {
     }
     final sdk = sdkPath;
     final dependency = sdk == null
-        ? '  journey_sdk:\n    path: <path to journey-intelligence>/sdk/flutter'
-        : '  journey_sdk:\n    path: ${_relativeOrAbsolute(sdk, projectRoot)}';
+        ? '  pathwise:\n    path: <path to pathwise>/sdk/flutter'
+        : '  pathwise:\n    path: ${_relativeOrAbsolute(sdk, projectRoot)}';
     String box(bool? ok) => ok == true ? 'x' : ' ';
     final out = StringBuffer()
       ..writeln('SDK setup for ${checks.appId}:')
       ..writeln('Recording:')
       ..writeln(
-          '- [${box(checks.hasDependency)}] pubspec.yaml depends on journey_sdk')
+          '- [${box(checks.hasDependency)}] pubspec.yaml depends on pathwise')
       ..writeln(
-          '- [${box(checks.hasInitialize)}] main() awaits JourneySDK.initialize before runApp')
+          '- [${box(checks.hasInitialize)}] main() awaits Pathwise.initialize before runApp')
       ..writeln(
-          '- [${box(checks.hasObserver)}] MaterialApp has navigatorObservers: [JourneySDK.navigatorObserver]')
+          '- [${box(checks.hasObserver)}] MaterialApp has navigatorObservers: [Pathwise.navigatorObserver]')
       ..writeln('Sending to PostHog:')
       ..writeln(
-          '- [${box(checks.passesPostHog)}] JourneySDK.initialize passes PostHogOptions')
+          '- [${box(checks.passesPostHog)}] Pathwise.initialize passes PostHogOptions')
       ..writeln(
           '- [${box(checks.keyFileHasKey)}] $analyticsEnvFile holds the project key (phc_...)')
       ..writeln(
           '- [${box(checks.keyFileIgnored)}] .gitignore lists $analyticsEnvFile')
       ..writeln(
-          '- [${box(checks.hasConsentCall)}] the app asks for consent (JourneySDK.setConsent)');
+          '- [${box(checks.hasConsentCall)}] the app asks for consent (Pathwise.setConsent)');
     if (checks.macosNetwork != null) {
       out.writeln(
           '- [${box(checks.macosNetwork)}] macOS entitlements allow outgoing network');
@@ -644,7 +644,7 @@ class JourneyMcp {
       step(
           'pubspec.yaml, under `dependencies:`',
           '```yaml\n$dependency\n```\nThen run `flutter pub get`.'
-              '${sdk == null ? '\nThe SDK location is unknown to this server; ask the user where journey-intelligence is, or start the server with --sdk-path.' : ''}');
+              '${sdk == null ? '\nThe SDK location is unknown to this server; ask the user where pathwise is, or start the server with --sdk-path.' : ''}');
     }
     if (!checks.hasInitialize || !checks.passesPostHog) {
       step(
@@ -654,10 +654,10 @@ class JourneyMcp {
               "const _posthogHost = String.fromEnvironment('POSTHOG_HOST', defaultValue: PostHogOptions.usHost);\n\n"
               'Future<void> main() async {\n'
               '  WidgetsFlutterBinding.ensureInitialized();\n'
-              '  await JourneySDK.initialize(\n'
+              '  await Pathwise.initialize(\n'
               "    applicationId: '${checks.appId}',\n"
               '    posthog: const PostHogOptions(apiKey: _posthogKey, host: _posthogHost),\n'
-              '    // config: const JourneyConfig(consent: ConsentMode.optOut), // only if the user chose opt-out\n'
+              '    // config: const PathwiseConfig(consent: ConsentMode.optOut), // only if the user chose opt-out\n'
               '  );\n'
               '  runApp(const MyApp()); // keep the existing runApp argument\n'
               '}\n```\n'
@@ -666,8 +666,8 @@ class JourneyMcp {
     if (!checks.hasObserver) {
       step(
           'The MaterialApp (or MaterialApp.router / CupertinoApp): add',
-          '```dart\nnavigatorObservers: [JourneySDK.navigatorObserver],\n```\n'
-              'If it already has navigatorObservers, add JourneySDK.navigatorObserver to that list.');
+          '```dart\nnavigatorObservers: [Pathwise.navigatorObserver],\n```\n'
+              'If it already has navigatorObservers, add Pathwise.navigatorObserver to that list.');
     }
     if (!checks.keyFileHasKey) {
       step(
@@ -689,11 +689,11 @@ class JourneyMcp {
           'Consent',
           'Ask the user: "Are many of your users in Europe?" (or anywhere you need permission first).\n'
               '- Yes, or not sure: keep the default (opt-in) and add a one-time prompt after the first frame, '
-              'shown only when `JourneySDK.isInitialized && JourneySDK.consentDecision == null`, with '
-              '"Allow" and "No thanks", calling `JourneySDK.setConsent(true)` or `(false)`. Say in one line what '
+              'shown only when `Pathwise.isInitialized && Pathwise.consentDecision == null`, with '
+              '"Allow" and "No thanks", calling `Pathwise.setConsent(true)` or `(false)`. Say in one line what '
               'is shared and that no name, email or payment details are sent.\n'
-              '- No: pass `config: const JourneyConfig(consent: ConsentMode.optOut)` and add a switch in the '
-              'app\'s settings that calls `JourneySDK.setConsent(value)`.');
+              '- No: pass `config: const PathwiseConfig(consent: ConsentMode.optOut)` and add a switch in the '
+              'app\'s settings that calls `Pathwise.setConsent(value)`.');
     }
     if (checks.macosNetwork == false) {
       step(
@@ -707,8 +707,8 @@ class JourneyMcp {
     }
     out
       ..writeln(
-          '\nLogged-in apps (optional): after login call `JourneySDK.identify(<internal user id>)` '
-          'and after logout `JourneySDK.reset()`. Only internal ids; never an email, phone number or name.')
+          '\nLogged-in apps (optional): after login call `Pathwise.identify(<internal user id>)` '
+          'and after logout `Pathwise.reset()`. Only internal ids; never an email, phone number or name.')
       ..writeln(
           'Run the app with `flutter run --dart-define-from-file=$analyticsEnvFile`.');
     return ToolResult(out.toString());
@@ -718,7 +718,7 @@ class JourneyMcp {
     final EventsWorkspace ws;
     try {
       ws = _workspace(projectRoot);
-    } on JourneyException catch (e) {
+    } on PathwiseException catch (e) {
       return ToolResult.error(_withHint(e.message, projectRoot));
     }
     // The code may have changed since the last decision; keep the generated
@@ -775,7 +775,7 @@ class JourneyMcp {
     } else if (approved.isNotEmpty && (sdk?.complete ?? false)) {
       out.writeln(
           '\nEverything approved is in the code. Run the app in debug mode: every event '
-          'is printed to the console as "[journey] #n action <name> {...}".');
+          'is printed to the console as "[pathwise] #n action <name> {...}".');
     }
     ws.writeAnalysisCaveat(out);
     return ToolResult(out.toString(), structured: {
@@ -841,12 +841,12 @@ class _SdkChecks {
       if (yaml is YamlMap) {
         if (yaml['name'] is String) appId = yaml['name'] as String;
         final deps = yaml['dependencies'];
-        hasDependency = deps is YamlMap && deps.containsKey('journey_sdk');
+        hasDependency = deps is YamlMap && deps.containsKey('pathwise');
       }
     } on Object {
-      hasDependency = text.contains('journey_sdk:');
+      hasDependency = text.contains('pathwise:');
     }
-    final configFile = File(p.join(projectRoot, '.journey', 'config.json'));
+    final configFile = File(p.join(projectRoot, '.pathwise', 'config.json'));
     if (configFile.existsSync()) {
       try {
         final id = (readJsonObject(configFile)['application'] as Map?)?['id'];
@@ -865,12 +865,12 @@ class _SdkChecks {
         if (!f.path.endsWith('.dart')) continue;
         final source = f.readAsStringSync();
         hasInitialize =
-            hasInitialize || source.contains('JourneySDK.initialize(');
+            hasInitialize || source.contains('Pathwise.initialize(');
         hasObserver =
-            hasObserver || source.contains('JourneySDK.navigatorObserver');
+            hasObserver || source.contains('Pathwise.navigatorObserver');
         passesPostHog = passesPostHog || source.contains('PostHogOptions(');
         hasConsentCall =
-            hasConsentCall || source.contains('JourneySDK.setConsent(');
+            hasConsentCall || source.contains('Pathwise.setConsent(');
       }
     }
     final checks = _SdkChecks(appId, hasDependency, hasInitialize, hasObserver)
@@ -918,7 +918,7 @@ const analyticsEnvFile = 'analytics.env.json';
 
 /// Sent to the assistant when it connects.
 final serverInstructions = '''
-Journey Intelligence adds product analytics (event tracking) to a Flutter app.
+Pathwise adds product analytics (event tracking) to a Flutter app.
 Always pass project_path: the absolute path of the app folder that contains pubspec.yaml.
 
 Workflow:
@@ -927,13 +927,13 @@ Workflow:
 3. Build the plan with the rules below and explain it to the user in plain, non-technical language: outcomes and funnel first, then extras, each with when it is recorded and which details are sent. Ask for confirmation.
 4. After the user says yes, call approve_events once with every event they agreed to (user_confirmed: true), then reject_events once with the suggestions the plan leaves out. Use approve_event and reject_event only for single later changes.
 5. get_sdk_setup and make the listed changes if anything is missing.
-6. For each approved event, insert the code shown by get_event as the first statement of the named callback, before any navigation; if the callback returns early when it cannot go ahead, put the call after that check. Arrow bodies become block bodies; method references become closures that call the method. Keep behavior identical and add the journey_sdk import. If an agreed event needs a call where the tool did not suggest one (a choice returned from a sheet), add it with the agreed name, run setup_project, set its parameter types, and approve it.
-7. check_integration, then tell the user what is tracked; get_tracking_plan gives the plain-language summary, also saved in .journey/TRACKING_PLAN.md.
+6. For each approved event, insert the code shown by get_event as the first statement of the named callback, before any navigation; if the callback returns early when it cannot go ahead, put the call after that check. Arrow bodies become block bodies; method references become closures that call the method. Keep behavior identical and add the pathwise import. If an agreed event needs a call where the tool did not suggest one (a choice returned from a sheet), add it with the agreed name, run setup_project, set its parameter types, and approve it.
+7. check_integration, then tell the user what is tracked; get_tracking_plan gives the plain-language summary, also saved in .pathwise/TRACKING_PLAN.md.
 
 Rules for a good plan:
 $trackingPlanRules
 
-Never put runtime values in event names; never invent variables for bindings. Tools validate every input; if one refuses, read the message and correct the call. The tools change only files in .journey/; source edits are yours, as reviewable diffs.''';
+Never put runtime values in event names; never invent variables for bindings. Tools validate every input; if one refuses, read the message and correct the call. The tools change only files in .pathwise/; source edits are yours, as reviewable diffs.''';
 
 /// No arguments: a non-technical user should not have to know a path. The
 /// app is the server's `--project-path`, else the open workspace.
@@ -947,7 +947,7 @@ McpPrompt _addAnalyticsPrompt(String? defaultProjectPath) => McpPrompt(
             ? 'the Flutter app in this workspace (pass its absolute path as project_path)'
             : 'the Flutter app at ${p.normalize(p.absolute(defaultProjectPath))}';
         return '''
-Add analytics to $where using the Journey Intelligence tools.
+Add analytics to $where using the Pathwise tools.
 
 I am not a developer, so talk to me in plain language and keep technical details out unless I ask.
 
@@ -959,6 +959,6 @@ I am not a developer, so talk to me in plain language and keep technical details
    Mention anything you are unsure about, then ask me to confirm.
 5. After I confirm, approve the whole list I agreed to in one step (approve_events), and leave out the rest in one step (reject_events).
 6. Make sure the SDK is set up (get_sdk_setup), then add the tracking code for each approved event.
-7. Run check_integration and tell me in one or two sentences what is now tracked, how I can see it working, and that the full plan is in .journey/TRACKING_PLAN.md.''';
+7. Run check_integration and tell me in one or two sentences what is now tracked, how I can see it working, and that the full plan is in .pathwise/TRACKING_PLAN.md.''';
       },
     );

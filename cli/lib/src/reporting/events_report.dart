@@ -3,7 +3,7 @@ import '../events/event_config.dart';
 import '../events/event_workflow.dart';
 import '../events/tracking_code.dart';
 
-/// Terminal output for `journey events ...`. Formatting only.
+/// Terminal output for `pathwise events ...`. Formatting only.
 
 void writeEventList(List<EventView> views, StringSink out,
     {String? statusFilter}) {
@@ -16,7 +16,7 @@ void writeEventList(List<EventView> views, StringSink out,
     out.writeln(
         'Suggestions come from interactions inside dynamic components, interactions without');
     out.writeln(
-        'navigation, and existing JourneySDK.trackAction calls. Run `journey analyze` to see what was detected.');
+        'navigation, and existing Pathwise.trackAction calls. Run `pathwise analyze` to see what was detected.');
     return;
   }
 
@@ -145,7 +145,7 @@ void writeEventDetails(
     final problems = workflow.approvalProblems(e);
     out.writeln('Code is generated after approval.');
     if (problems.isEmpty) {
-      out.writeln('Ready to approve: journey events approve ${e.name}');
+      out.writeln('Ready to approve: pathwise events approve ${e.name}');
     } else {
       out.writeln('Before approval:');
       for (final p in problems) {
@@ -172,13 +172,13 @@ void writeReviewQueue(
         '${d.trigger == null ? '' : ', ${d.trigger!.widget}.${d.trigger!.callback}'}');
     final problems = workflow.approvalProblems(e);
     if (problems.isEmpty) {
-      out.writeln('  ready: journey events approve ${e.name}');
+      out.writeln('  ready: pathwise events approve ${e.name}');
     } else {
       for (final p in problems) {
         out.writeln('  needs: $p');
       }
     }
     out.writeln(
-        '  inspect: journey events show ${e.name}   skip: journey events reject ${e.name}');
+        '  inspect: pathwise events show ${e.name}   skip: pathwise events reject ${e.name}');
   }
 }

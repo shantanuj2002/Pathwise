@@ -1,4 +1,4 @@
-import 'package:journey_cli/src/mcp/mcp_server.dart';
+import 'package:pathwise_cli/src/mcp/mcp_server.dart';
 import 'package:test/test.dart';
 
 McpServer server() => McpServer(

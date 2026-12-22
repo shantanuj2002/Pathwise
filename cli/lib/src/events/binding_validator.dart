@@ -1,9 +1,9 @@
 /// Validation for runtime binding expressions.
 ///
 /// A binding records which value the developer passes for a property, such as
-/// `option.symbol`. It is integration metadata, not code: Journey Intelligence
+/// `option.symbol`. It is integration metadata, not code: Pathwise
 /// never evaluates it. The only use is to print it into a suggested
-/// `JourneySDK.trackAction(...)` call for the developer to paste. To keep that
+/// `Pathwise.trackAction(...)` call for the developer to paste. To keep that
 /// safe and unambiguous, a binding must be a plain reference path:
 ///
 /// - identifiers separated by `.` or `?.`

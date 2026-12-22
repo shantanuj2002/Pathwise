@@ -1,6 +1,6 @@
 # Developer-Controlled Event Configuration
 
-The analyzer finds interactions and dynamic components. It cannot know which business values a `ListView.builder` item holds (a symbol, a strike, a product id). Journey Intelligence therefore **suggests** reusable events, and the **developer** decides which are tracked, what properties they carry, and where each value comes from.
+The analyzer finds interactions and dynamic components. It cannot know which business values a `ListView.builder` item holds (a symbol, a strike, a product id). Pathwise therefore **suggests** reusable events, and the **developer** decides which are tracked, what properties they carry, and where each value comes from.
 
 Nothing here edits source code, evaluates expressions, or builds event names from runtime values.
 
@@ -19,10 +19,10 @@ Nothing here edits source code, evaluates expressions, or builds event names fro
 
 | Source | Suggestion | Notes |
 | --- | --- | --- |
-| `JourneySDK.trackAction('literal', properties: {...})` | One event per literal name, key `track:<name>` | Candidate properties come from the map keys. Types come from literal values only. The source text of each value (`option.symbol`) is offered as a binding hint. The call's enclosing interaction and dynamic component are attached. A non-literal name produces no suggestion (it is already an unresolved finding). |
+| `Pathwise.trackAction('literal', properties: {...})` | One event per literal name, key `track:<name>` | Candidate properties come from the map keys. Types come from literal values only. The source text of each value (`option.symbol`) is offered as a binding hint. The call's enclosing interaction and dynamic component are attached. A non-literal name produces no suggestion (it is already an unresolved finding). |
 | A user-action callback (`onTap`, `onPressed`, `onLongPress`, `onDoubleTap`, toggles, selections, swipes; see [analyzer.md](analyzer.md)) with no tracking call | Key `ui:<class>:<widget>.<callback>:<discriminator>:<n>` | When the interaction sits inside a dynamic component; otherwise when it does not open another screen and is more than a plain close. Opening a screen is covered by `screen_view` events. A bare `Navigator.pop(context)` (Cancel, Close) is skipped; popping with a value (a choice in a sheet) and doing work before closing (Place order) are suggested. A widget that forwards its own `onTap` field is skipped; the interaction is suggested where the widget is used. An instrumented interaction keeps its ordinal, so adding a call does not change other keys. |
 
-Names for interactions are placeholders built from static facts. Rename them with `journey events rename`.
+Names for interactions are placeholders built from static facts. Rename them with `pathwise events rename`.
 
 | Interaction | Name | Example |
 | --- | --- | --- |
@@ -52,9 +52,9 @@ Displayed fields become the event's properties, with the read expression as the 
 
 **Confidence** is the analyzer's confidence in the interaction, one level lower when the callback body could not be inspected.
 
-## Persistence: `.journey/event-config.json`
+## Persistence: `.pathwise/event-config.json`
 
-Developer-owned, meant to be committed. It is written only by commands that record a decision or an edit (`review`, `approve`, `reject`, `rename`, `set-property`, `remove-property`). `journey events`, `show` and `analyze` never write it.
+Developer-owned, meant to be committed. It is written only by commands that record a decision or an edit (`review`, `approve`, `reject`, `rename`, `set-property`, `remove-property`). `pathwise events`, `show` and `analyze` never write it.
 
 ```json
 {
@@ -100,13 +100,13 @@ The file is validated strictly when loaded. Unknown fields, invalid names, bindi
 | Status | Meaning | Persisted? |
 | --- | --- | --- |
 | `suggested` | Derived from the analysis; nobody has acted on it | decision |
-| `pending_review` | Review started (`journey events review`) or the event was edited | decision |
+| `pending_review` | Review started (`pathwise events review`) or the event was edited | decision |
 | `approved` | The developer approved the definition (the decision) | decision |
 | `rejected` | The developer rejected it | decision |
 | `integration_required` | Approved, but no `trackAction('<name>')` call exists in source | derived |
 | `integrated` | Approved, and a call with that name exists | derived |
 
-Only the decision (`suggested`, `pending_review`, `approved`, `rejected`) is stored. For an approved event the displayed status is always refined to `integration_required` or `integrated` by checking the current analysis. `journey events --status approved` matches both.
+Only the decision (`suggested`, `pending_review`, `approved`, `rejected`) is stored. For an approved event the displayed status is always refined to `integration_required` or `integrated` by checking the current analysis. `pathwise events --status approved` matches both.
 
 Rules:
 - **Approval is explicit.** Nothing is approved by analysis, merging or review.
@@ -117,22 +117,22 @@ Rules:
 
 ## One-step setup and the generated files
 
-`journey setup` initializes `.journey/`, analyzes, suggests events, merges them with your saved decisions and writes `EVENTS.md`, `UNRESOLVED.md`, `AGENT_GUIDE.md` and `TRACKING_PLAN.md` (approved events in plain language, grouped by screen, using each event's `definition.description`; changing a description does not affect approval). Nothing is approved. The Markdown files are generated and never read back; every command that records a decision rewrites them, so they always match `event-config.json`. They contain no timestamps or absolute paths and are identical for identical input. `UNRESOLVED.md` separates items that need a decision from items that only concern the navigation graph. Item ids (`u_xxxxxxxx`) depend on what the item is about, not on line numbers. See [mcp.md](mcp.md).
+`pathwise setup` initializes `.pathwise/`, analyzes, suggests events, merges them with your saved decisions and writes `EVENTS.md`, `UNRESOLVED.md`, `AGENT_GUIDE.md` and `TRACKING_PLAN.md` (approved events in plain language, grouped by screen, using each event's `definition.description`; changing a description does not affect approval). Nothing is approved. The Markdown files are generated and never read back; every command that records a decision rewrites them, so they always match `event-config.json`. They contain no timestamps or absolute paths and are identical for identical input. `UNRESOLVED.md` separates items that need a decision from items that only concern the navigation graph. Item ids (`u_xxxxxxxx`) depend on what the item is about, not on line numbers. See [mcp.md](mcp.md).
 
 ## Commands
 
 ```
-journey setup                                initialize, analyze, suggest events, write the Markdown files
-journey events [--status <s>]                 list (read-only); same as `events list`
-journey events show <name>                    source, trigger, properties, bindings; code once approved
-journey events review                         list events awaiting a decision; mark suggestions pending_review
-journey events approve <name> [<name> ...]    several names: all or nothing
-journey events describe <name> "When someone ..."   plain-language line for TRACKING_PLAN.md
-journey events reject <name> [--reason text]
-journey events rename <name> <new-name>
-journey events set-property <name> <property> [--type t] [--binding b] [--required|--optional]
+pathwise setup                                initialize, analyze, suggest events, write the Markdown files
+pathwise events [--status <s>]                 list (read-only); same as `events list`
+pathwise events show <name>                    source, trigger, properties, bindings; code once approved
+pathwise events review                         list events awaiting a decision; mark suggestions pending_review
+pathwise events approve <name> [<name> ...]    several names: all or nothing
+pathwise events describe <name> "When someone ..."   plain-language line for TRACKING_PLAN.md
+pathwise events reject <name> [--reason text]
+pathwise events rename <name> <new-name>
+pathwise events set-property <name> <property> [--type t] [--binding b] [--required|--optional]
                             [--allowed a,b] [--min n] [--max n] [--max-length n] [--clear-constraints]
-journey events remove-property <name> <property>
+pathwise events remove-property <name> <property>
 ```
 
 All accept `--project-path`. `<name>` can also be the event `id`.
@@ -150,7 +150,7 @@ To keep it safe and unambiguous, a binding must be a plain reference path: ident
 For approved events, `show` prints:
 
 ```dart
-JourneySDK.trackAction(
+Pathwise.trackAction(
   'select_option_strike',
   properties: {
     'underlying': option.symbol,
@@ -179,11 +179,11 @@ The manifest generator reads `event-config.json` and, for every event whose deci
 
 `bindings` are not copied. Unapproved, rejected and orphaned events are not emitted. The manifest schema already accepts `required`, `constraints` and `description` on event definitions (`shared/manifest-schema/manifest.schema.json`).
 
-Approving a manifest is a separate step (`journey approve`, Phase 6). Nothing in this workflow creates or modifies a manifest.
+Approving a manifest is a separate step (`pathwise approve`, Phase 6). Nothing in this workflow creates or modifies a manifest.
 
 ## Future SDK validation
 
-For `JourneySDK.trackAction(name, properties: ...)` the SDK can validate against the approved manifest:
+For `Pathwise.trackAction(name, properties: ...)` the SDK can validate against the approved manifest:
 
 1. `name` is an approved event.
 2. Every name in `required` is present.
@@ -198,4 +198,4 @@ Properties not in the schema are the SDK's decision (drop, or record and flag). 
 - Property types are only suggested from literal values; everything else starts unset.
 - Bindings are not checked against the source. A typo is found by the compiler when the generated code is pasted.
 - Two screens that map to the same screen id (`LoginScreen`, `LoginPage`) are not disambiguated until the manifest phase.
-- `journey events` re-runs the analysis on every call. This is fast for typical projects.
+- `pathwise events` re-runs the analysis on every call. This is fast for typical projects.

@@ -29,7 +29,7 @@ class PropertyEdit {
 }
 
 /// The review and configuration rules. Every operation changes the in-memory
-/// [EventConfig] and throws [JourneyException] with an actionable message when
+/// [EventConfig] and throws [PathwiseException] with an actionable message when
 /// it is not allowed. Persisting is the caller's job.
 ///
 /// Approval is explicit. Any edit to an event returns it to `pending_review`,
@@ -44,8 +44,8 @@ class EventWorkflow {
   ConfiguredEvent _event(String ref) {
     final view = catalog.find(ref);
     if (view == null) {
-      throw JourneyException(
-          'No event named "$ref". Run `journey events` to list events.');
+      throw PathwiseException(
+          'No event named "$ref". Run `pathwise events` to list events.');
     }
     return view.event;
   }
@@ -101,7 +101,7 @@ class EventWorkflow {
       final ConfiguredEvent event;
       try {
         event = _event(ref);
-      } on JourneyException catch (e) {
+      } on PathwiseException catch (e) {
         failures.add('- $ref: ${e.message}');
         continue;
       }
@@ -118,9 +118,9 @@ class EventWorkflow {
       if (!events.contains(event)) events.add(event);
     }
     if (failures.isNotEmpty) {
-      throw JourneyException(
+      throw PathwiseException(
           'Nothing was approved. These events are not ready:\n${failures.join('\n')}\n'
-          'Fix them (for example with `journey events set-property`), then approve again.');
+          'Fix them (for example with `pathwise events set-property`), then approve again.');
     }
     final at = now.toUtc().toIso8601String();
     for (final event in events) {
@@ -144,14 +144,14 @@ class EventWorkflow {
             !events.contains(event)) {
           events.add(event);
         }
-      } on JourneyException {
+      } on PathwiseException {
         unknown.add(ref);
       }
     }
     if (unknown.isNotEmpty) {
-      throw JourneyException(
+      throw PathwiseException(
           'Nothing was rejected. Unknown events: ${unknown.join(', ')}. '
-          'Run `journey events` to list them.');
+          'Run `pathwise events` to list them.');
     }
     for (final event in events) {
       reject(event.name, now: now, reason: reason);
@@ -164,20 +164,20 @@ class EventWorkflow {
     final event = _event(ref);
     final trimmed = text.trim();
     final problem = validateDescription(trimmed);
-    if (problem != null) throw JourneyException('Cannot describe: $problem.');
+    if (problem != null) throw PathwiseException('Cannot describe: $problem.');
     event.description = trimmed;
   }
 
   void approve(String ref, {required DateTime now}) {
     final event = _event(ref);
     if (event.decision == EventDecision.approved) {
-      throw JourneyException('Event "${event.name}" is already approved.');
+      throw PathwiseException('Event "${event.name}" is already approved.');
     }
     final problems = approvalProblems(event);
     if (problems.isNotEmpty) {
-      throw JourneyException(
+      throw PathwiseException(
           'Cannot approve "${event.name}":\n${problems.map((p) => '  - $p').join('\n')}\n'
-          'Fix these with `journey events set-property`.');
+          'Fix these with `pathwise events set-property`.');
     }
     event
       ..decision = EventDecision.approved
@@ -187,7 +187,7 @@ class EventWorkflow {
   void reject(String ref, {required DateTime now, String? reason}) {
     final event = _event(ref);
     if (event.decision == EventDecision.rejected) {
-      throw JourneyException('Event "${event.name}" is already rejected.');
+      throw PathwiseException('Event "${event.name}" is already rejected.');
     }
     event
       ..decision = EventDecision.rejected
@@ -198,12 +198,12 @@ class EventWorkflow {
   void rename(String ref, String newName) {
     final event = _event(ref);
     final problem = validateEventName(newName);
-    if (problem != null) throw JourneyException('Cannot rename: $problem.');
+    if (problem != null) throw PathwiseException('Cannot rename: $problem.');
     if (newName == event.name) {
-      throw JourneyException('Event is already named "$newName".');
+      throw PathwiseException('Event is already named "$newName".');
     }
     if (_config.byName(newName) != null) {
-      throw JourneyException('An event named "$newName" already exists.');
+      throw PathwiseException('An event named "$newName" already exists.');
     }
     event.name = newName;
     _edited(event);
@@ -214,22 +214,22 @@ class EventWorkflow {
     final event = _event(ref);
     final nameProblem = validateEventName(propertyName);
     if (nameProblem != null) {
-      throw JourneyException('Invalid property name: $nameProblem.');
+      throw PathwiseException('Invalid property name: $nameProblem.');
     }
 
     final existing = event.properties[propertyName];
     if (existing == null && edit.type == null) {
-      throw JourneyException(
+      throw PathwiseException(
           'Property "$propertyName" does not exist on "${event.name}". Create it with --type '
           '(${propertyTypes.join(', ')}).');
     }
     if (edit.type != null && !propertyTypes.contains(edit.type)) {
-      throw JourneyException(
+      throw PathwiseException(
           'Invalid type "${edit.type}". Use one of: ${propertyTypes.join(', ')}.');
     }
     if (edit.binding != null) {
       final problem = validateBinding(edit.binding!);
-      if (problem != null) throw JourneyException('Invalid binding: $problem.');
+      if (problem != null) throw PathwiseException('Invalid binding: $problem.');
     }
 
     final schema = existing ?? PropertySchema();
@@ -239,7 +239,7 @@ class EventWorkflow {
     // Validate before changing anything.
     final problems = constraints.problems(type);
     if (problems.isNotEmpty) {
-      throw JourneyException(
+      throw PathwiseException(
           'Invalid constraints for "$propertyName": ${problems.join('; ')}.');
     }
 
@@ -255,7 +255,7 @@ class EventWorkflow {
   void removeProperty(String ref, String propertyName) {
     final event = _event(ref);
     if (!event.properties.containsKey(propertyName)) {
-      throw JourneyException(
+      throw PathwiseException(
           'Event "${event.name}" has no property "$propertyName".');
     }
     event.properties.remove(propertyName);
@@ -298,7 +298,7 @@ class EventWorkflow {
         if (raw == 'true') return true;
         if (raw == 'false') return false;
     }
-    throw JourneyException('Allowed value "$raw" is not a valid $type.');
+    throw PathwiseException('Allowed value "$raw" is not a valid $type.');
   }
 
   /// A changed event must be approved again.

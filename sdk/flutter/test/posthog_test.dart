@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journey_sdk/journey_sdk.dart';
-import 'package:journey_sdk/src/destinations/posthog_mapping.dart';
-import 'package:journey_sdk/src/identity/identity_store.dart';
-import 'package:journey_sdk/src/session/session.dart';
+import 'package:pathwise/pathwise.dart';
+import 'package:pathwise/src/destinations/posthog_mapping.dart';
+import 'package:pathwise/src/identity/identity_store.dart';
+import 'package:pathwise/src/session/session.dart';
 import 'package:path/path.dart' as p;
 
 import 'support.dart';
@@ -34,9 +34,9 @@ class FakePostHog {
   List<String> get names => [for (final e in events) e['event'] as String];
 }
 
-JourneyEvent event(JourneyEventType type, String name,
+PathwiseEvent event(PathwiseEventType type, String name,
         {Map<String, Object?>? properties, NavigationInfo? navigation}) =>
-    JourneyEvent(
+    PathwiseEvent(
       eventId: '3f2b8c1e-5a0d-4e7e-9d11-0c8f6a2b7d44',
       type: type,
       name: name,
@@ -54,24 +54,24 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('mapping to PostHog events', () {
-    Map<String, Object?>? map(JourneyEvent e, {String? screen}) =>
+    Map<String, Object?>? map(PathwiseEvent e, {String? screen}) =>
         toPostHogEvent(e,
             distinctId: 'anon-1', screenName: screen, os: 'macOS');
 
     test('a screen view is \$screen with \$screen_name', () {
-      final m = map(event(JourneyEventType.screenView, 'cart',
+      final m = map(event(PathwiseEventType.screenView, 'cart',
           navigation: const NavigationInfo(
               action: NavigationAction.push, previousRouteName: '/')))!;
       expect(m['event'], r'$screen');
       final props = m['properties'] as Map;
       expect(props[r'$screen_name'], 'cart');
-      expect(props['journey_navigation'], 'push');
-      expect(props['journey_previous_screen'], '/');
+      expect(props['pathwise_navigation'], 'push');
+      expect(props['pathwise_previous_screen'], '/');
     });
 
     test('an action keeps its properties and gets the current screen', () {
       final m = map(
-          event(JourneyEventType.action, 'place_order',
+          event(PathwiseEventType.action, 'place_order',
               properties: {'cart_total': 150.0, 'item_count': 1}),
           screen: 'cart')!;
       expect(m['event'], 'place_order');
@@ -84,18 +84,18 @@ void main() {
       expect(props, containsPair(r'$screen_name', 'cart'));
       expect(props,
           containsPair(r'$session_id', '019a0ccb-408c-728a-9df9-1ef51b742b36'));
-      expect(props, containsPair(r'$lib', 'journey_sdk'));
+      expect(props, containsPair(r'$lib', 'pathwise'));
       expect(props, containsPair(r'$os', 'macOS'));
-      expect(props, containsPair('journey_screen_id', 'cart'));
+      expect(props, containsPair('pathwise_screen_id', 'cart'));
     });
 
     test('session events are not sent; lifecycle uses PostHog names', () {
       expect(
-          map(event(JourneyEventType.sessionStart, 'session_start')), isNull);
-      expect(map(event(JourneyEventType.sessionEnd, 'session_end')), isNull);
-      expect(map(event(JourneyEventType.lifecycle, 'foreground'))!['event'],
+          map(event(PathwiseEventType.sessionStart, 'session_start')), isNull);
+      expect(map(event(PathwiseEventType.sessionEnd, 'session_end')), isNull);
+      expect(map(event(PathwiseEventType.lifecycle, 'foreground'))!['event'],
           'Application Opened');
-      expect(map(event(JourneyEventType.lifecycle, 'background'))!['event'],
+      expect(map(event(PathwiseEventType.lifecycle, 'background'))!['event'],
           'Application Backgrounded');
     });
 
@@ -124,7 +124,7 @@ void main() {
     late FakePostHog server;
     late DateTime now;
     setUp(() {
-      dir = Directory.systemTemp.createTempSync('journey_ph_');
+      dir = Directory.systemTemp.createTempSync('pathwise_ph_');
       server = FakePostHog();
       now = DateTime.utc(2025, 1, 15, 10);
     });
@@ -261,24 +261,24 @@ void main() {
     });
   });
 
-  group('JourneySDK with PostHog', () {
+  group('Pathwise with PostHog', () {
     late Directory dir;
     late FakePostHog server;
     setUp(() {
-      dir = Directory.systemTemp.createTempSync('journey_sdk_ph_');
+      dir = Directory.systemTemp.createTempSync('pathwise_sdk_ph_');
       server = FakePostHog();
     });
     tearDown(() async {
-      await JourneySDK.shutdown();
+      await Pathwise.shutdown();
       dir.deleteSync(recursive: true);
     });
 
     Future<void> start(
             {ConsentMode consent = ConsentMode.optIn,
             String key = 'phc_test'}) =>
-        JourneySDK.initialize(
+        Pathwise.initialize(
           applicationId: 'shop_sample',
-          config: JourneyConfig(debugLogging: false, consent: consent),
+          config: PathwiseConfig(debugLogging: false, consent: consent),
           posthog: PostHogOptions(
               apiKey: key,
               flushInterval: const Duration(hours: 1),
@@ -290,30 +290,30 @@ void main() {
 
     test('opt-in: nothing is recorded or sent before consent', () async {
       await start();
-      expect(JourneySDK.consentDecision, isNull);
-      expect(JourneySDK.isTrackingAllowed, isFalse);
-      JourneySDK.trackAction('place_order');
-      await JourneySDK.flush();
+      expect(Pathwise.consentDecision, isNull);
+      expect(Pathwise.isTrackingAllowed, isFalse);
+      Pathwise.trackAction('place_order');
+      await Pathwise.flush();
       expect(server.bodies, isEmpty);
-      expect(await JourneySDK.storage!.getEvents(), isEmpty);
+      expect(await Pathwise.storage!.getEvents(), isEmpty);
     });
 
     test(
         'after consent, events are sent with an anonymous id; the decision is kept',
         () async {
       await start();
-      await JourneySDK.setConsent(true);
-      JourneySDK.trackAction('place_order', properties: {'item_count': 1});
-      await JourneySDK.flush();
+      await Pathwise.setConsent(true);
+      Pathwise.trackAction('place_order', properties: {'item_count': 1});
+      await Pathwise.flush();
       expect(server.names, ['place_order']);
       final anon = server.events.single['distinct_id'] as String;
       expect(anon, isNotEmpty);
 
-      await JourneySDK.shutdown();
+      await Pathwise.shutdown();
       await start();
-      expect(JourneySDK.consentDecision, isTrue);
-      JourneySDK.trackAction('add_to_cart');
-      await JourneySDK.flush();
+      expect(Pathwise.consentDecision, isTrue);
+      Pathwise.trackAction('add_to_cart');
+      await Pathwise.flush();
       expect(server.events.last['distinct_id'], anon,
           reason: 'the anonymous id survives a restart');
     });
@@ -321,42 +321,42 @@ void main() {
     test('withdrawing consent stops recording and deletes waiting events',
         () async {
       await start();
-      await JourneySDK.setConsent(true);
+      await Pathwise.setConsent(true);
       server.answers.add(const SocketException('offline'));
-      JourneySDK.trackAction('a');
-      await JourneySDK.flush();
-      expect(JourneySDK.posthogDestination!.pending, 1);
-      await JourneySDK.setConsent(false);
-      expect(JourneySDK.posthogDestination!.pending, 0);
-      JourneySDK.trackAction('b');
-      expect(JourneySDK.posthogDestination!.pending, 0);
+      Pathwise.trackAction('a');
+      await Pathwise.flush();
+      expect(Pathwise.posthogDestination!.pending, 1);
+      await Pathwise.setConsent(false);
+      expect(Pathwise.posthogDestination!.pending, 0);
+      Pathwise.trackAction('b');
+      expect(Pathwise.posthogDestination!.pending, 0);
     });
 
     test('opt-out mode records until the user declines', () async {
       await start(consent: ConsentMode.optOut);
-      JourneySDK.trackAction('a');
-      await JourneySDK.flush();
+      Pathwise.trackAction('a');
+      await Pathwise.flush();
       expect(server.names, ['a']);
     });
 
     test('identify links the anonymous id; reset starts a new one', () async {
       await start(consent: ConsentMode.optOut);
-      JourneySDK.trackAction('before_login');
-      await JourneySDK.flush();
+      Pathwise.trackAction('before_login');
+      await Pathwise.flush();
       final anon = server.events.single['distinct_id'];
 
-      await JourneySDK.identify('user_42');
-      JourneySDK.trackAction('after_login');
-      await JourneySDK.flush();
+      await Pathwise.identify('user_42');
+      Pathwise.trackAction('after_login');
+      await Pathwise.flush();
       final identify =
           server.events.firstWhere((e) => e['event'] == r'$identify');
       expect(identify['distinct_id'], 'user_42');
       expect((identify['properties'] as Map)[r'$anon_distinct_id'], anon);
       expect(server.events.last['distinct_id'], 'user_42');
 
-      await JourneySDK.reset();
-      JourneySDK.trackAction('after_logout');
-      await JourneySDK.flush();
+      await Pathwise.reset();
+      Pathwise.trackAction('after_logout');
+      await Pathwise.flush();
       final last = server.events.last['distinct_id'];
       expect(last, isNot('user_42'));
       expect(last, isNot(anon));
@@ -364,20 +364,20 @@ void main() {
 
     test('an email passed to identify is refused', () async {
       await start(consent: ConsentMode.optOut);
-      await JourneySDK.identify('ana@example.com');
-      JourneySDK.trackAction('a');
-      await JourneySDK.flush();
+      await Pathwise.identify('ana@example.com');
+      Pathwise.trackAction('a');
+      await Pathwise.flush();
       expect(server.names, ['a']);
       expect(server.events.single['distinct_id'], isNot('ana@example.com'));
     });
 
     test('an empty key sends nothing and keeps events local', () async {
       await start(consent: ConsentMode.optOut, key: '');
-      expect(JourneySDK.posthogDestination, isNull);
-      JourneySDK.trackAction('a');
-      await JourneySDK.flush();
+      expect(Pathwise.posthogDestination, isNull);
+      Pathwise.trackAction('a');
+      await Pathwise.flush();
       expect(server.bodies, isEmpty);
-      expect(describe(await JourneySDK.storage!.getEvents()),
+      expect(describe(await Pathwise.storage!.getEvents()),
           ['session_start:session_start', 'action:a']);
     });
 
@@ -385,9 +385,9 @@ void main() {
         (tester) async {
       // No state folder: file work cannot finish inside a widget test's
       // fake time, so state stays in memory here.
-      await JourneySDK.initialize(
+      await Pathwise.initialize(
         applicationId: 'shop_sample',
-        config: const JourneyConfig(
+        config: const PathwiseConfig(
             debugLogging: false, consent: ConsentMode.optOut),
         posthog: PostHogOptions(
             apiKey: 'phc_test',
@@ -397,12 +397,12 @@ void main() {
         manifestLoader: noManifest,
       );
       await tester.pumpWidget(MaterialApp(
-        navigatorObservers: [JourneySDK.navigatorObserver],
+        navigatorObservers: [Pathwise.navigatorObserver],
         home: const SizedBox(),
       ));
-      await JourneySDK.flush();
+      await Pathwise.flush();
       expect(server.names, [r'$screen']);
-      await JourneySDK.shutdown();
+      await Pathwise.shutdown();
     });
   });
 }

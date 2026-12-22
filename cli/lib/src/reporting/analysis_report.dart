@@ -15,13 +15,13 @@ Map<String, dynamic> buildAnalysisReport(
     {
       'report_version': '1.0',
       'generated_at': generatedAt.toUtc().toIso8601String(),
-      'generator': {'name': 'journey_cli', 'version': journeyCliVersion},
+      'generator': {'name': 'pathwise_cli', 'version': pathwiseCliVersion},
       'application': {'id': applicationId, 'framework': 'flutter'},
       'project': {'source_dir': sourceDir, 'analysis_mode': 'syntactic'},
       ...result.toJson(),
     };
 
-/// Human-readable summary printed after `journey analyze`.
+/// Human-readable summary printed after `pathwise analyze`.
 void writeAnalysisSummary(
   AnalysisResult result,
   StringSink out, {

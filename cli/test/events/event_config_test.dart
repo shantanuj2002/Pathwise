@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:test/test.dart';
 
 Map<String, dynamic> _suggestionJson() => {
@@ -179,7 +179,7 @@ void main() {
       test('rejects $why', () {
         expect(
           () => _parse(event),
-          throwsA(isA<JourneyException>()
+          throwsA(isA<PathwiseException>()
               .having((e) => e.message, 'message', contains(message))),
         );
       });
@@ -234,7 +234,7 @@ void main() {
           'schema_version': '1.0',
           'events': [a, b]
         }, origin: 'x'),
-        throwsA(isA<JourneyException>()
+        throwsA(isA<PathwiseException>()
             .having((e) => e.message, 'm', contains('duplicate event name'))),
       );
       final c = _eventJson((e) => (e['definition'] as Map)['name'] = 'other');
@@ -243,7 +243,7 @@ void main() {
           'schema_version': '1.0',
           'events': [a, c]
         }, origin: 'x'),
-        throwsA(isA<JourneyException>()
+        throwsA(isA<PathwiseException>()
             .having((e) => e.message, 'm', contains('duplicate key'))),
       );
     });
@@ -253,18 +253,18 @@ void main() {
       expect(
           () => EventConfig.fromJson({'schema_version': '2.0', 'events': []},
               origin: 'x'),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
       expect(
           () => EventConfig.fromJson(
               {'schema_version': '1.0', 'events': [], 'x': 1},
               origin: 'x'),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
     });
 
     test('error messages name the file and the event index', () {
       expect(
         () => _parse(_eventJson((e) => e['decision'] = 'maybe')),
-        throwsA(isA<JourneyException>()
+        throwsA(isA<PathwiseException>()
             .having((e) => e.message, 'm', contains('events[0]'))),
       );
     });

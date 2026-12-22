@@ -12,10 +12,10 @@ abstract class ManifestLoader {
 }
 
 /// Reads a manifest bundled as a Flutter asset. Add the file to `assets:` in
-/// `pubspec.yaml` (the default path is `.journey/manifest.json`).
+/// `pubspec.yaml` (the default path is `.pathwise/manifest.json`).
 class AssetManifestLoader implements ManifestLoader {
   const AssetManifestLoader(
-      {this.assetPath = '.journey/manifest.json', this.bundle});
+      {this.assetPath = '.pathwise/manifest.json', this.bundle});
 
   final String assetPath;
   final AssetBundle? bundle;

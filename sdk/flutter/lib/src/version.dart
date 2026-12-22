@@ -1,2 +1,2 @@
 /// Version written into `sdk_version` on every event.
-const String journeySdkVersion = '0.1.0';
+const String pathwiseSdkVersion = '0.1.0';

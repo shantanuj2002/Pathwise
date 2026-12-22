@@ -142,7 +142,7 @@ class McpServer {
     } on McpProtocolError catch (e) {
       return _error(id, e.code, e.message);
     } on Object catch (e, st) {
-      _log?.writeln('journey mcp: internal error in $method: $e\n$st');
+      _log?.writeln('pathwise mcp: internal error in $method: $e\n$st');
       return _error(id, -32603, 'Internal error: $e');
     }
   }
@@ -201,7 +201,7 @@ class McpServer {
               'Invalid arguments for ${tool.name}:\n- ${problems.join('\n- ')}')
           .toJson();
     }
-    _log?.writeln('journey mcp: ${tool.name} ${jsonEncode(args)}');
+    _log?.writeln('pathwise mcp: ${tool.name} ${jsonEncode(args)}');
     try {
       return (await tool.handler(args)).toJson();
     } on Object catch (e) {

@@ -241,7 +241,7 @@ class InteractionFinding {
   final bool containsNavigation;
   final List<String> navigationIds;
 
-  /// `JourneySDK.trackAction` calls inside the inspected callback body.
+  /// `Pathwise.trackAction` calls inside the inspected callback body.
   final List<String> trackingCallIds;
   final String? label;
   final String? dynamicComponentId;
@@ -444,7 +444,7 @@ class DynamicComponentFinding {
       };
 }
 
-/// An explicit `JourneySDK.trackAction(...)` call already present in source.
+/// An explicit `Pathwise.trackAction(...)` call already present in source.
 class TrackingCallFinding {
   const TrackingCallFinding({
     required this.id,

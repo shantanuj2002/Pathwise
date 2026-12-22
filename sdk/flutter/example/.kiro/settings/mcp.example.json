@@ -1,11 +1,11 @@
 {
   "mcpServers": {
-    "journey-intelligence": {
-      "command": "/Users/karansamant/Downloads/JourneyIntellegence/cli/build/journey",
+    "pathwise": {
+      "command": "<path to Pathwise>/cli/build/pathwise",
       "args": [
         "mcp",
         "--project-path",
-        "/Users/karansamant/Downloads/JourneyIntellegence/sdk/flutter/example"
+        "<path to Pathwise>/sdk/flutter/example"
       ],
       "disabled": false,
       "autoApprove": [

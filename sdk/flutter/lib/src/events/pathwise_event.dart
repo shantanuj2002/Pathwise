@@ -1,19 +1,19 @@
 import 'package:flutter/foundation.dart';
 
 /// Event types of schema 1.0 (`shared/event-schema/event.schema.json`).
-enum JourneyEventType {
+enum PathwiseEventType {
   sessionStart('session_start'),
   sessionEnd('session_end'),
   screenView('screen_view'),
   action('action'),
   lifecycle('lifecycle');
 
-  const JourneyEventType(this.wire);
+  const PathwiseEventType(this.wire);
 
   /// Value written to the `type` field.
   final String wire;
 
-  static JourneyEventType? fromWire(String value) {
+  static PathwiseEventType? fromWire(String value) {
     for (final t in values) {
       if (t.wire == value) return t;
     }
@@ -51,8 +51,8 @@ class NavigationInfo {
 
 /// One runtime event. Serialization only; knows nothing about storage.
 @immutable
-class JourneyEvent {
-  const JourneyEvent({
+class PathwiseEvent {
+  const PathwiseEvent({
     required this.eventId,
     required this.type,
     required this.name,
@@ -73,7 +73,7 @@ class JourneyEvent {
 
   final String schemaVersion;
   final String eventId;
-  final JourneyEventType type;
+  final PathwiseEventType type;
   final String name;
   final String sessionId;
   final int sequence;
@@ -106,7 +106,7 @@ class JourneyEvent {
       'manifest_version': manifestVersion,
     };
     final screenScoped =
-        type == JourneyEventType.screenView || type == JourneyEventType.action;
+        type == PathwiseEventType.screenView || type == PathwiseEventType.action;
     if (screenScoped || screenId != null) json['screen_id'] = screenId;
     if (screenScoped || routeName != null) json['route_name'] = routeName;
     if (navigation != null) json['navigation'] = navigation!.toJson();
@@ -118,18 +118,18 @@ class JourneyEvent {
   }
 
   /// Throws [FormatException] for a document that is not a 1.x event.
-  static JourneyEvent fromJson(Map<String, Object?> json) {
+  static PathwiseEvent fromJson(Map<String, Object?> json) {
     final version = json['schema_version'];
     if (version is! String || !version.startsWith('1.')) {
       throw FormatException('Unsupported event schema_version: $version');
     }
-    final type = JourneyEventType.fromWire(json['type'] as String? ?? '');
+    final type = PathwiseEventType.fromWire(json['type'] as String? ?? '');
     if (type == null) {
       throw FormatException('Unknown event type: ${json['type']}');
     }
     final navigation = json['navigation'];
     final properties = json['properties'];
-    return JourneyEvent(
+    return PathwiseEvent(
       schemaVersion: version,
       eventId: json['event_id']! as String,
       type: type,
@@ -157,5 +157,5 @@ class JourneyEvent {
   }
 
   @override
-  String toString() => 'JourneyEvent(${type.wire} $name #$sequence)';
+  String toString() => 'PathwiseEvent(${type.wire} $name #$sequence)';
 }

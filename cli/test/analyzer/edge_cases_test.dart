@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:journey_cli/journey_cli.dart';
-import 'package:journey_cli/src/analyzer/discovery/source_discovery.dart';
-import 'package:journey_cli/src/util/glob.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
+import 'package:pathwise_cli/src/analyzer/discovery/source_discovery.dart';
+import 'package:pathwise_cli/src/util/glob.dart';
 import 'package:test/test.dart';
 
 import 'support.dart';
@@ -419,8 +419,8 @@ class A extends StatelessWidget {
         'a.dart': '''
 class A {
   void f(String symbol) {
-    JourneySDK.trackAction('select_' + symbol);
-    JourneySDK.trackAction(symbol, properties: {...extra, 'a': 1});
+    Pathwise.trackAction('select_' + symbol);
+    Pathwise.trackAction(symbol, properties: {...extra, 'a': 1});
   }
 }
 ''',
@@ -514,7 +514,7 @@ ${_widgetImport}class GoodScreen extends StatelessWidget {
       addTearDown(() => cleanup(project));
 
       final found = SourceDiscovery(
-        paths: JourneyPaths(project.path),
+        paths: PathwisePaths(project.path),
         sourceDir: 'lib',
         exclude: ['lib/l10n/**'],
       ).discover();
@@ -530,9 +530,9 @@ ${_widgetImport}class GoodScreen extends StatelessWidget {
 
       expect(
         () => SourceDiscovery(
-                paths: JourneyPaths(project.path), sourceDir: '../..')
+                paths: PathwisePaths(project.path), sourceDir: '../..')
             .discover(),
-        throwsA(isA<JourneyException>()),
+        throwsA(isA<PathwiseException>()),
       );
     });
 
@@ -542,9 +542,9 @@ ${_widgetImport}class GoodScreen extends StatelessWidget {
 
       expect(
         () =>
-            SourceDiscovery(paths: JourneyPaths(project.path), sourceDir: 'lib')
+            SourceDiscovery(paths: PathwisePaths(project.path), sourceDir: 'lib')
                 .discover(),
-        throwsA(isA<JourneyException>()),
+        throwsA(isA<PathwiseException>()),
       );
     });
 
@@ -556,7 +556,7 @@ ${_widgetImport}class GoodScreen extends StatelessWidget {
       Link('${project.path}/lib/link').createSync(outside.path);
 
       final found =
-          SourceDiscovery(paths: JourneyPaths(project.path), sourceDir: 'lib')
+          SourceDiscovery(paths: PathwisePaths(project.path), sourceDir: 'lib')
               .discover();
 
       expect(found.files.map((f) => f.relativePath), ['lib/a.dart']);
@@ -591,7 +591,7 @@ void trackingLinkTests() {
         'a.dart': '''
 class A extends StatelessWidget {
   void _log() {
-    JourneySDK.trackAction('saved', properties: {'id': item.id});
+    Pathwise.trackAction('saved', properties: {'id': item.id});
   }
   Widget build(BuildContext context) => TextButton(onPressed: _log, child: Text('Save'));
 }
@@ -609,7 +609,7 @@ class A extends StatelessWidget {
         'a.dart': '''
 class A {
   void init() {
-    JourneySDK.trackAction('opened');
+    Pathwise.trackAction('opened');
   }
 }
 ''',
@@ -627,7 +627,7 @@ class A extends StatelessWidget {
     return ElevatedButton(
       onPressed: () {
         showDialog(builder: (_) => TextButton(
-          onPressed: () => JourneySDK.trackAction('inner'),
+          onPressed: () => Pathwise.trackAction('inner'),
           child: Text('Inner'),
         ));
       },

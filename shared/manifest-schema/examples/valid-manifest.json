@@ -5,7 +5,7 @@
   "generated_at": "2025-01-15T10:00:00Z",
   "approved_at": "2025-01-15T10:05:00Z",
   "generator": {
-    "name": "journey_cli",
+    "name": "pathwise_cli",
     "version": "0.1.0"
   },
   "application": {

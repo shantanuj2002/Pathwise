@@ -1,7 +1,7 @@
-import '../events/journey_event.dart';
+import '../events/pathwise_event.dart';
 import '../version.dart';
 
-/// Turns a [JourneyEvent] into a PostHog event, or returns null for events
+/// Turns a [PathwiseEvent] into a PostHog event, or returns null for events
 /// PostHog does not need (`session_start`, `session_end`: PostHog builds
 /// sessions from `$session_id`).
 ///
@@ -14,7 +14,7 @@ import '../version.dart';
 /// - The event id becomes PostHog's `uuid`, so a retried upload is not
 ///   counted twice.
 Map<String, Object?>? toPostHogEvent(
-  JourneyEvent event, {
+  PathwiseEvent event, {
   required String distinctId,
   required String? screenName,
   required String os,
@@ -22,23 +22,23 @@ Map<String, Object?>? toPostHogEvent(
   final String name;
   final properties = <String, Object?>{};
   switch (event.type) {
-    case JourneyEventType.sessionStart:
-    case JourneyEventType.sessionEnd:
+    case PathwiseEventType.sessionStart:
+    case PathwiseEventType.sessionEnd:
       return null;
-    case JourneyEventType.screenView:
+    case PathwiseEventType.screenView:
       name = r'$screen';
       properties[r'$screen_name'] = event.name;
       final nav = event.navigation;
       if (nav != null) {
-        properties['journey_navigation'] = nav.action.name;
+        properties['pathwise_navigation'] = nav.action.name;
         final previous = nav.previousScreenId ?? nav.previousRouteName;
-        if (previous != null) properties['journey_previous_screen'] = previous;
+        if (previous != null) properties['pathwise_previous_screen'] = previous;
       }
-    case JourneyEventType.action:
+    case PathwiseEventType.action:
       name = event.name;
       properties.addAll(event.properties ?? const {});
       if (screenName != null) properties[r'$screen_name'] = screenName;
-    case JourneyEventType.lifecycle:
+    case PathwiseEventType.lifecycle:
       if (event.name == 'foreground') {
         name = 'Application Opened';
         properties['from_background'] = true;
@@ -48,20 +48,20 @@ Map<String, Object?>? toPostHogEvent(
   }
   properties.addAll({
     r'$session_id': event.sessionId,
-    r'$lib': 'journey_sdk',
-    r'$lib_version': journeySdkVersion,
+    r'$lib': 'pathwise',
+    r'$lib_version': pathwiseSdkVersion,
     r'$os': os,
-    'journey_application_id': event.applicationId,
-    'journey_sequence': event.sequence,
-    if (event.screenId != null) 'journey_screen_id': event.screenId,
+    'pathwise_application_id': event.applicationId,
+    'pathwise_sequence': event.sequence,
+    if (event.screenId != null) 'pathwise_screen_id': event.screenId,
     if (event.manifestVersion != null)
-      'journey_manifest_version': event.manifestVersion,
+      'pathwise_manifest_version': event.manifestVersion,
   });
   return {
     'event': name,
     'distinct_id': distinctId,
     'uuid': event.eventId,
-    'timestamp': JourneyEvent.formatTimestamp(event.timestamp),
+    'timestamp': PathwiseEvent.formatTimestamp(event.timestamp),
     'properties': properties,
   };
 }
@@ -78,11 +78,11 @@ Map<String, Object?> postHogIdentifyEvent({
       'event': r'$identify',
       'distinct_id': userId,
       'uuid': uuid,
-      'timestamp': JourneyEvent.formatTimestamp(timestamp),
+      'timestamp': PathwiseEvent.formatTimestamp(timestamp),
       'properties': {
         r'$anon_distinct_id': anonymousId,
-        r'$lib': 'journey_sdk',
-        r'$lib_version': journeySdkVersion,
+        r'$lib': 'pathwise',
+        r'$lib_version': pathwiseSdkVersion,
       },
     };
 

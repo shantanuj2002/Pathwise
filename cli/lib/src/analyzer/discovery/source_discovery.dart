@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import '../../project/journey_paths.dart';
+import '../../project/pathwise_paths.dart';
 import '../../util/glob.dart';
 import '../../util/json_files.dart';
 
@@ -32,7 +32,7 @@ class SourceDiscovery {
       List<String> exclude = const []})
       : _exclude = [for (final pattern in exclude) Glob(pattern)];
 
-  final JourneyPaths paths;
+  final PathwisePaths paths;
   final String sourceDir;
   final List<Glob> _exclude;
 
@@ -50,13 +50,13 @@ class SourceDiscovery {
   DiscoveryResult discover() {
     final root = p.normalize(p.join(paths.projectRoot, sourceDir));
     if (!p.isWithin(paths.projectRoot, root) && root != paths.projectRoot) {
-      throw JourneyException(
-          'Source directory "$sourceDir" resolves outside the project. Check .journey/config.json.');
+      throw PathwiseException(
+          'Source directory "$sourceDir" resolves outside the project. Check .pathwise/config.json.');
     }
     final dir = Directory(root);
     if (!dir.existsSync()) {
-      throw JourneyException(
-          'Source directory not found: ${paths.relative(root)}. Check "project.source_dir" in .journey/config.json.');
+      throw PathwiseException(
+          'Source directory not found: ${paths.relative(root)}. Check "project.source_dir" in .pathwise/config.json.');
     }
 
     final files = <SourceFile>[];

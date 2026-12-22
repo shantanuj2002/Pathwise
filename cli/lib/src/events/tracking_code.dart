@@ -28,10 +28,10 @@ class TrackingRecommendation {
   final List<String> notes;
 }
 
-/// Import that makes `JourneySDK` available in app code.
-const sdkImport = "import 'package:journey_sdk/journey_sdk.dart';";
+/// Import that makes `Pathwise` available in app code.
+const sdkImport = "import 'package:pathwise/pathwise.dart';";
 
-/// Builds the suggested `JourneySDK.trackAction(...)` call.
+/// Builds the suggested `Pathwise.trackAction(...)` call.
 ///
 /// Names, property names and bindings are validated when stored, so they are
 /// safe to print inside the call. The generator only formats.
@@ -42,10 +42,10 @@ class TrackingCodeGenerator {
 
     final code = StringBuffer();
     if (event.properties.isEmpty) {
-      code.write("JourneySDK.trackAction('${event.name}');");
+      code.write("Pathwise.trackAction('${event.name}');");
     } else {
       code
-        ..writeln('JourneySDK.trackAction(')
+        ..writeln('Pathwise.trackAction(')
         ..writeln("  '${event.name}',")
         ..writeln('  properties: {');
       for (final entry in event.properties.entries) {
@@ -103,7 +103,7 @@ class TrackingCodeGenerator {
       explanation:
           'NavigatorObserver only sees route changes. It cannot tell which widget was tapped or '
           'which values it displays, so this event needs an explicit call $where. '
-          'Journey Intelligence does not edit your source; add the call yourself.',
+          'Pathwise does not edit your source; add the call yourself.',
       notes: notes,
     );
   }

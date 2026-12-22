@@ -16,7 +16,7 @@ enum EventKind {
 
 /// Where a suggestion came from.
 enum EventOrigin {
-  /// An existing `JourneySDK.trackAction('literal')` call in source.
+  /// An existing `Pathwise.trackAction('literal')` call in source.
   trackingCall('tracking_call'),
 
   /// A UI callback with no tracking call yet.

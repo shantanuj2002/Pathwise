@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 
 import 'support.dart';
 
@@ -46,7 +46,7 @@ class ProductDetailScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () =>
-                JourneySDK.trackAction('add_to_cart', properties: {'id': 'p1'}),
+                Pathwise.trackAction('add_to_cart', properties: {'id': 'p1'}),
             child: const Text('add'),
           ),
           TextButton(
@@ -60,7 +60,7 @@ class ProductDetailScreen extends StatelessWidget {
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              JourneySDK.trackAction('left_product');
+              Pathwise.trackAction('left_product');
             },
             child: const Text('back and track'),
           ),
@@ -89,7 +89,7 @@ class CartScreen extends StatelessWidget {
 }
 
 Widget app() => MaterialApp(
-      navigatorObservers: [JourneySDK.navigatorObserver],
+      navigatorObservers: [Pathwise.navigatorObserver],
       routes: {
         '/': (_) => const HomeScreen(),
         '/cart': (_) => const CartScreen(),
@@ -101,7 +101,7 @@ void main() {
 
   Future<void> start(WidgetTester tester, {Manifest? manifest}) async {
     storage = MemoryStorage();
-    await JourneySDK.initialize(
+    await Pathwise.initialize(
       applicationId: 'shop_sample',
       config: quietConfig,
       storage: storage,
@@ -110,10 +110,10 @@ void main() {
     await tester.pumpWidget(app());
   }
 
-  Future<List<JourneyEvent>> screenViews() async {
-    await JourneySDK.flush();
+  Future<List<PathwiseEvent>> screenViews() async {
+    await Pathwise.flush();
     return storage.saved
-        .where((e) => e.type == JourneyEventType.screenView)
+        .where((e) => e.type == PathwiseEventType.screenView)
         .toList();
   }
 
@@ -136,7 +136,7 @@ void main() {
     expect(views[1].routeName, isNull);
     expect(views.every((e) => e.screenId == null), isTrue,
         reason: 'no manifest loaded');
-    await JourneySDK.shutdown();
+    await Pathwise.shutdown();
   });
 
   testWidgets('bottom sheets and dialogs are not screens', (tester) async {
@@ -145,7 +145,7 @@ void main() {
     await tap(tester, 'close sheet');
 
     expect((await screenViews()).map((e) => e.name), ['home']);
-    await JourneySDK.shutdown();
+    await Pathwise.shutdown();
   });
 
   testWidgets(
@@ -159,7 +159,7 @@ void main() {
     final views = await screenViews();
     expect(views.map((e) => '${e.name}:${e.navigation!.action.name}'),
         ['home:push', 'product_detail:push', 'cart:replace', 'home:pop']);
-    await JourneySDK.shutdown();
+    await Pathwise.shutdown();
   });
 
   testWidgets(
@@ -168,7 +168,7 @@ void main() {
     await start(tester);
     await tap(tester, 'open');
     await tap(tester, 'add');
-    await JourneySDK.flush();
+    await Pathwise.flush();
 
     expect(describe(storage.saved), [
       'session_start:session_start',
@@ -178,7 +178,7 @@ void main() {
     ]);
     expect([for (final e in storage.saved) e.sequence], [1, 2, 3, 4]);
     expect(storage.saved.last.properties, {'id': 'p1'});
-    await JourneySDK.shutdown();
+    await Pathwise.shutdown();
   });
 
   testWidgets('with a manifest, screens get manifest ids by route and by class',
@@ -208,7 +208,7 @@ void main() {
         ['home/home', 'product/product', 'home/home', 'basket/basket']);
     expect(views[2].navigation!.previousScreenId, 'product');
     expect(views.every((e) => e.manifestVersion == 4), isTrue);
-    await JourneySDK.shutdown();
+    await Pathwise.shutdown();
   });
 
   testWidgets(
@@ -223,7 +223,7 @@ void main() {
     expect(views.map((e) => '${e.name}:${e.navigation!.action.name}'),
         ['home:push', 'product_detail:push', 'cart:push', 'home:pop']);
     expect(views.last.navigation!.previousRouteName, isNull);
-    await JourneySDK.shutdown();
+    await Pathwise.shutdown();
   });
 
   testWidgets(
@@ -232,7 +232,7 @@ void main() {
     await start(tester);
     await tap(tester, 'open');
     await tap(tester, 'back and track');
-    await JourneySDK.flush();
+    await Pathwise.flush();
 
     expect(describe(storage.saved).skip(1), [
       'screen_view:home',
@@ -240,7 +240,7 @@ void main() {
       'screen_view:home',
       'action:left_product',
     ]);
-    await JourneySDK.shutdown();
+    await Pathwise.shutdown();
   });
 
   testWidgets(
@@ -253,6 +253,6 @@ void main() {
     final views = await screenViews();
     expect(views.map((e) => '${e.name}:${e.navigation!.action.name}'),
         ['home:push', 'product_detail:push', 'cart:push']);
-    await JourneySDK.shutdown();
+    await Pathwise.shutdown();
   });
 }

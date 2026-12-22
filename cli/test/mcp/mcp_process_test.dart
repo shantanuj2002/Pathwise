@@ -7,7 +7,7 @@ import 'package:test/test.dart';
 
 import '../analyzer/support.dart';
 
-/// Starts `journey mcp` as a real subprocess, as Kiro or Claude Code would,
+/// Starts `pathwise mcp` as a real subprocess, as Kiro or Claude Code would,
 /// and checks that stdout carries only protocol messages.
 void main() {
   test('stdio session: initialize, list tools, call a tool, exit on EOF',
@@ -15,14 +15,14 @@ void main() {
     final project = copyDirectory(
       Directory(fixturePath),
       Directory(p.join(
-          Directory.systemTemp.createTempSync('journey_mcp_proc_').path,
+          Directory.systemTemp.createTempSync('pathwise_mcp_proc_').path,
           'app')),
     );
     addTearDown(() => cleanup(project));
 
     final process = await Process.start(
       Platform.resolvedExecutable,
-      ['run', p.join('bin', 'journey.dart'), 'mcp'],
+      ['run', p.join('bin', 'pathwise.dart'), 'mcp'],
       workingDirectory: Directory.current.path,
     );
     final lines = process.stdout
@@ -78,6 +78,6 @@ void main() {
     await sub.cancel();
     expect(code, 0);
     expect(extra, isEmpty, reason: 'stdout must carry protocol messages only');
-    expect(stderrText.toString(), contains('journey mcp: setup_project'));
+    expect(stderrText.toString(), contains('pathwise mcp: setup_project'));
   }, timeout: const Timeout(Duration(minutes: 3)));
 }

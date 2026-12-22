@@ -15,7 +15,7 @@ const maxEventNameLength = 64;
 /// Pure: reads findings only, never source files, so the same analysis always
 /// yields the same suggestions. Rules:
 ///
-/// - Every `JourneySDK.trackAction('literal')` call becomes a suggestion named
+/// - Every `Pathwise.trackAction('literal')` call becomes a suggestion named
 ///   after its literal (calls with the same name are one event).
 /// - An interaction becomes a suggestion when it has no tracking call yet and
 ///   either sits inside a dynamic component, or does not open another screen

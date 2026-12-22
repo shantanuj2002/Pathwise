@@ -1,4 +1,4 @@
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:test/test.dart';
 
 import '../analyzer/support.dart';
@@ -264,7 +264,7 @@ Column(children: [
   void _buy() {
     pay();
     showSnackBar(SnackBarAction(label: 'Undo', onPressed: () {
-      JourneySDK.trackAction('undo_purchase');
+      Pathwise.trackAction('undo_purchase');
     }));
   }'''),
       });
@@ -296,7 +296,7 @@ Row(children: [
 ])''';
       final before = suggest(screen(buttons));
       final after = suggest(screen(buttons.replaceFirst(
-          'less();', "JourneySDK.trackAction('decrease_quantity'); less();")));
+          'less();', "Pathwise.trackAction('decrease_quantity'); less();")));
       final addBefore = before.singleWhere((s) => s.name == 'shop_add_press');
       final addAfter = after.singleWhere((s) => s.name == 'shop_add_press');
       expect(addAfter.key, addBefore.key);

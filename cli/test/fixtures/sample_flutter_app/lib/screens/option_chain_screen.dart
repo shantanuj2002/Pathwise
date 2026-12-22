@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 
 import '../widgets/option_tile.dart';
 import 'order_screen.dart';
@@ -30,7 +30,7 @@ class _OptionChainScreenState extends State<OptionChainScreen> {
                 final option = options[index];
                 return GestureDetector(
                   onTap: () {
-                    JourneySDK.trackAction(
+                    Pathwise.trackAction(
                       'select_option_strike',
                       properties: {
                         'underlying': option.symbol,

@@ -1,6 +1,6 @@
 {
-  "title": "Journey Intelligence Manifest",
-  "description": "Static description of a Flutter application's screens, routes, navigation and trackable events, produced by `journey analyze`. Contains no runtime data. JSON Schema draft 2020-12 (see docs/manifest-spec.md).",
+  "title": "Pathwise Manifest",
+  "description": "Static description of a Flutter application's screens, routes, navigation and trackable events, produced by `pathwise analyze`. Contains no runtime data. JSON Schema draft 2020-12 (see docs/manifest-spec.md).",
   "type": "object",
   "required": [
     "schema_version",
@@ -25,7 +25,7 @@
       "pattern": "^1\\.\\d+$"
     },
     "manifest_version": {
-      "description": "Content revision. Assigned by `journey approve` as previous approved version + 1. A pending manifest carries the proposed number. Runtime events record this value.",
+      "description": "Content revision. Assigned by `pathwise approve` as previous approved version + 1. A pending manifest carries the proposed number. Runtime events record this value.",
       "type": "integer",
       "minimum": 1
     },
@@ -119,7 +119,7 @@
       }
     },
     "extensions": {
-      "description": "Free-form space for tools built on top of the manifest. Ignored by Journey Intelligence.",
+      "description": "Free-form space for tools built on top of the manifest. Ignored by Pathwise.",
       "type": "object"
     }
   },
@@ -417,7 +417,7 @@
           ]
         },
         "origin": {
-          "description": "'discovered': found in source (e.g. a JourneySDK.trackAction call). 'derived': generated from a manifest entity such as a screen.",
+          "description": "'discovered': found in source (e.g. a Pathwise.trackAction call). 'derived': generated from a manifest entity such as a screen.",
           "enum": [
             "discovered",
             "derived"

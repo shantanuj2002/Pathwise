@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -17,7 +17,7 @@ void main() {
     work = copyDirectory(
         Directory(fixturePath),
         Directory(p.join(
-            Directory.systemTemp.createTempSync('journey_wf_').path, 'app')));
+            Directory.systemTemp.createTempSync('pathwise_wf_').path, 'app')));
     analysis = analyzeProject(work);
   });
   tearDownAll(() => cleanup(work));
@@ -142,7 +142,7 @@ void main() {
 
       expect(
         () => w.approve('select_option_strike', now: _now),
-        throwsA(isA<JourneyException>().having(
+        throwsA(isA<PathwiseException>().having(
           (e) => e.message,
           'message',
           allOf(
@@ -208,7 +208,7 @@ void main() {
       w.approve('profile_save_press', now: _now);
 
       expect(() => w.approve('profile_save_press', now: _now),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
     });
 
     test('a rejected event can be approved again', () {
@@ -231,15 +231,15 @@ void main() {
       event.properties['strike_price']!.constraints.max = -5; // hand edit
 
       expect(() => w.approve('select_option_strike', now: _now),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
     });
 
     test('unknown events produce a helpful error', () {
       final w = EventWorkflow(merge());
       expect(
         () => w.approve('nope', now: _now),
-        throwsA(isA<JourneyException>()
-            .having((e) => e.message, 'm', contains('journey events'))),
+        throwsA(isA<PathwiseException>()
+            .having((e) => e.message, 'm', contains('pathwise events'))),
       );
     });
 
@@ -350,11 +350,11 @@ void main() {
       final w = EventWorkflow(merge());
 
       expect(() => w.rename('profile_save_press', 'Bad Name'),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
       expect(() => w.rename('profile_save_press', 'select_option_strike'),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
       expect(() => w.rename('profile_save_press', 'profile_save_press'),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
 
       w.rename('profile_save_press', 'save_profile');
       expect(w.catalog.config.byName('save_profile'), isNotNull);
@@ -367,7 +367,7 @@ void main() {
       expect(
           () => w.setProperty('profile_save_press', 'user_id',
               const PropertyEdit(binding: 'user.id')),
-          throwsA(isA<JourneyException>()
+          throwsA(isA<PathwiseException>()
               .having((e) => e.message, 'm', contains('--type'))));
     });
 
@@ -378,19 +378,19 @@ void main() {
       expect(
           () => w.setProperty(
               'profile_save_press', 'Bad', const PropertyEdit(type: 'string')),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
       expect(
           () => w.setProperty(
               'profile_save_press', 'x', const PropertyEdit(type: 'text')),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
       expect(
           () => w.setProperty('profile_save_press', 'x',
               const PropertyEdit(type: 'string', binding: 'a.b()')),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
       expect(
           () => w.setProperty('profile_save_press', 'x',
               const PropertyEdit(type: 'string', min: 1)),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
 
       expect(jsonEncode(w.catalog.config.toJson()), before);
     });
@@ -408,7 +408,7 @@ void main() {
       expect(
           () => w.setProperty('profile_save_press', 'level',
               const PropertyEdit(allowedValues: ['x'])),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
     });
 
     test('constraints can be cleared and updated separately', () {
@@ -440,7 +440,7 @@ void main() {
       expect(e.properties.containsKey('underlying'), isFalse);
       expect(e.bindings.containsKey('underlying'), isFalse);
       expect(() => w.removeProperty('select_option_strike', 'underlying'),
-          throwsA(isA<JourneyException>()));
+          throwsA(isA<PathwiseException>()));
     });
   });
 
@@ -458,7 +458,7 @@ void main() {
           .generate(w.catalog.find('select_option_strike')!);
 
       expect(r.code, '''
-JourneySDK.trackAction(
+Pathwise.trackAction(
   'select_option_strike',
   properties: {
     'underlying': option.symbol,
@@ -476,7 +476,7 @@ JourneySDK.trackAction(
       final r = TrackingCodeGenerator()
           .generate(w.catalog.find('profile_save_press')!);
 
-      expect(r.code, "JourneySDK.trackAction('profile_save_press');");
+      expect(r.code, "Pathwise.trackAction('profile_save_press');");
     });
 
     test('targets the callback when no call exists yet', () {
@@ -499,7 +499,7 @@ JourneySDK.trackAction(
       expect(r.explanation, contains('does not edit your source'));
       expect(r.notes.join(' '), contains('before any navigation'));
       expect(r.notes.join(' '),
-          contains("import 'package:journey_sdk/journey_sdk.dart';"));
+          contains("import 'package:pathwise/pathwise.dart';"));
     });
 
     test('targets the existing call when there is one', () {
@@ -513,7 +513,7 @@ JourneySDK.trackAction(
       expect(
           r.targetLine,
           lineOf(readFixture('lib/screens/option_chain_screen.dart'),
-              'JourneySDK.trackAction('));
+              'Pathwise.trackAction('));
     });
 
     test('explains binding scope inside a dynamic component', () {

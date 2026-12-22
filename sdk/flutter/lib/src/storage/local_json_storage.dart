@@ -4,17 +4,17 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../events/journey_event.dart';
-import 'journey_event_storage.dart';
+import '../events/pathwise_event.dart';
+import 'pathwise_event_storage.dart';
 
 /// Appends events as JSONL to `events_YYYY-MM-DD.jsonl` (UTC date of the
 /// event) inside one directory. Assumes a single writing process.
 ///
 /// Does not deduplicate on write; readers deduplicate on `event_id`.
-class LocalJsonStorage implements JourneyEventStorage {
-  /// [directory] defaults to `<application documents>/journey/events`.
+class LocalJsonStorage implements PathwiseEventStorage {
+  /// [directory] defaults to `<application documents>/pathwise/events`.
   /// On desktop during development you can pass the project's
-  /// `.journey/data/events` directory instead.
+  /// `.pathwise/data/events` directory instead.
   LocalJsonStorage({Directory? directory}) : _directory = directory;
 
   Directory? _directory;
@@ -26,7 +26,7 @@ class LocalJsonStorage implements JourneyEventStorage {
     final existing = _directory;
     if (existing != null) return existing;
     final docs = await getApplicationDocumentsDirectory();
-    return _directory = Directory(p.join(docs.path, 'journey', 'events'));
+    return _directory = Directory(p.join(docs.path, 'pathwise', 'events'));
   }
 
   static String fileNameFor(DateTime timestamp) {
@@ -36,10 +36,10 @@ class LocalJsonStorage implements JourneyEventStorage {
   }
 
   @override
-  Future<void> saveEvent(JourneyEvent event) => saveEvents([event]);
+  Future<void> saveEvent(PathwiseEvent event) => saveEvents([event]);
 
   /// Writes several events, opening each day file once.
-  Future<void> saveEvents(List<JourneyEvent> events) async {
+  Future<void> saveEvents(List<PathwiseEvent> events) async {
     if (events.isEmpty) return;
     final dir = await directory();
     await dir.create(recursive: true);
@@ -58,7 +58,7 @@ class LocalJsonStorage implements JourneyEventStorage {
   }
 
   @override
-  Future<List<JourneyEvent>> getEvents() async {
+  Future<List<PathwiseEvent>> getEvents() async {
     final dir = await directory();
     if (!await dir.exists()) return [];
     final files = await dir
@@ -67,14 +67,14 @@ class LocalJsonStorage implements JourneyEventStorage {
         .cast<File>()
         .toList();
     files.sort((a, b) => p.basename(a.path).compareTo(p.basename(b.path)));
-    final events = <JourneyEvent>[];
+    final events = <PathwiseEvent>[];
     for (final file in files) {
       for (final line in await file.readAsLines()) {
         if (line.trim().isEmpty) continue;
         try {
           final json = jsonDecode(line);
           if (json is Map) {
-            events.add(JourneyEvent.fromJson(json.cast<String, Object?>()));
+            events.add(PathwiseEvent.fromJson(json.cast<String, Object?>()));
           }
         } on Object {
           // A crash can leave a partial last line. Skip it.

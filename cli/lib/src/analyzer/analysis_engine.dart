@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:yaml/yaml.dart';
-import '../project/journey_paths.dart';
+import '../project/pathwise_paths.dart';
 import 'discovery/source_discovery.dart';
 import 'model/analysis_result.dart';
 import 'model/findings.dart';
@@ -23,7 +23,7 @@ class AnalysisEngine {
     this.exclude = const [],
   });
 
-  final JourneyPaths paths;
+  final PathwisePaths paths;
   final String sourceDir;
   final List<String> exclude;
 

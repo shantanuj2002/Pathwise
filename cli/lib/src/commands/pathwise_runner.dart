@@ -10,15 +10,15 @@ import 'mcp_command.dart';
 import 'setup_command.dart';
 import 'status_command.dart';
 
-/// Entry point for the `journey` CLI. Returns the process exit code.
+/// Entry point for the `pathwise` CLI. Returns the process exit code.
 ///
 /// [out] and [err] default to stdout/stderr, and [clock] to the system time;
 /// tests replace them.
-class JourneyRunner extends CommandRunner<int> {
-  JourneyRunner({StringSink? out, StringSink? err, DateTime Function()? clock})
+class PathwiseRunner extends CommandRunner<int> {
+  PathwiseRunner({StringSink? out, StringSink? err, DateTime Function()? clock})
       : _err = err ?? stderr,
-        super('journey',
-            'Local-first application intelligence and journey tracking for Flutter.') {
+        super('pathwise',
+            'Product analytics for Flutter apps, set up by your AI assistant.') {
     final sink = out ?? stdout;
     addCommand(InitCommand(out: sink));
     addCommand(AnalyzeCommand(out: sink, clock: clock));
@@ -37,13 +37,13 @@ class JourneyRunner extends CommandRunner<int> {
     } on UsageException catch (e) {
       _err.writeln(e);
       return 64;
-    } on JourneyException catch (e) {
+    } on PathwiseException catch (e) {
       _err.writeln('Error: ${e.message}');
       return 1;
     }
   }
 
-  /// `journey events [options]` means `journey events list [options]`.
+  /// `pathwise events [options]` means `pathwise events list [options]`.
   ///
   /// The subcommand is the first token that is neither an option nor the
   /// value of `-p` / `--project-path`. `--status` belongs to `list`, so

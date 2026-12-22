@@ -1,8 +1,8 @@
 import '../util/json_files.dart';
 
-/// Contents of `.journey/config.json`.
-class JourneyConfig {
-  JourneyConfig({
+/// Contents of `.pathwise/config.json`.
+class PathwiseConfig {
+  PathwiseConfig({
     required this.applicationId,
     required this.applicationName,
     this.sourceDir = 'lib',
@@ -36,12 +36,12 @@ class JourneyConfig {
         },
       };
 
-  /// Parses and validates [json]. Throws [JourneyException] naming [origin]
+  /// Parses and validates [json]. Throws [PathwiseException] naming [origin]
   /// (a file path) on any problem.
-  factory JourneyConfig.fromJson(Map<String, dynamic> json,
+  factory PathwiseConfig.fromJson(Map<String, dynamic> json,
       {required String origin}) {
     Never fail(String problem) =>
-        throw JourneyException('Invalid config $origin: $problem');
+        throw PathwiseException('Invalid config $origin: $problem');
 
     final version = json['schema_version'];
     if (version is! String || !RegExp(r'^1\.\d+$').hasMatch(version)) {
@@ -73,7 +73,7 @@ class JourneyConfig {
       fail('"project.exclude" must be a list of strings');
     }
 
-    return JourneyConfig(
+    return PathwiseConfig(
       schemaVersion: version,
       applicationId: id,
       applicationName: name,

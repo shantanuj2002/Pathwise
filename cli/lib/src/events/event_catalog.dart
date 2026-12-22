@@ -9,7 +9,7 @@ import 'suggestion_builder.dart';
 ///
 /// The stored [EventDecision] says what the developer decided. For approved
 /// events the status is refined from the source: [integrationRequired] until a
-/// `JourneySDK.trackAction('<name>')` call exists, then [integrated]. Only the
+/// `Pathwise.trackAction('<name>')` call exists, then [integrated]. Only the
 /// decision is persisted; integration state is always recomputed.
 enum EventStatus {
   suggested('suggested'),

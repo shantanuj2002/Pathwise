@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -21,7 +21,7 @@ void main() {
   late StringBuffer err;
 
   setUp(() {
-    tmp = Directory.systemTemp.createTempSync('journey_cli_test_');
+    tmp = Directory.systemTemp.createTempSync('pathwise_cli_test_');
     out = StringBuffer();
     err = StringBuffer();
   });
@@ -29,7 +29,7 @@ void main() {
   tearDown(() => tmp.deleteSync(recursive: true));
 
   Future<int> run(List<String> args) =>
-      JourneyRunner(out: out, err: err).run(args);
+      PathwiseRunner(out: out, err: err).run(args);
 
   Directory makeProject({String pubspec = _flutterPubspec}) {
     final dir = Directory(p.join(tmp.path, 'app'))..createSync();
@@ -40,20 +40,20 @@ void main() {
     return dir;
   }
 
-  Map<String, String> snapshotOutsideJourney(Directory project) => {
+  Map<String, String> snapshotOutsidePathwise(Directory project) => {
         for (final f in project.listSync(recursive: true).whereType<File>())
-          if (!p.isWithin(p.join(project.path, '.journey'), f.path))
+          if (!p.isWithin(p.join(project.path, '.pathwise'), f.path))
             f.path: f.readAsStringSync(),
       };
 
-  group('journey init', () {
-    test('creates the .journey layout and config', () async {
+  group('pathwise init', () {
+    test('creates the .pathwise layout and config', () async {
       final project = makeProject();
 
       final code = await run(['init', '--project-path', project.path]);
 
       expect(code, 0, reason: err.toString());
-      final j = p.join(project.path, '.journey');
+      final j = p.join(project.path, '.pathwise');
       for (final d in [
         'data/events',
         'data/sessions',
@@ -80,25 +80,25 @@ void main() {
       final project = makeProject();
       await run(['init', '-p', project.path]);
 
-      final j = p.join(project.path, '.journey');
+      final j = p.join(project.path, '.pathwise');
       expect(File(p.join(j, 'manifest.json')).existsSync(), isFalse);
       expect(File(p.join(j, 'manifest.pending.json')).existsSync(), isFalse);
     });
 
-    test('does not modify any file outside .journey/', () async {
+    test('does not modify any file outside .pathwise/', () async {
       final project = makeProject();
-      final before = snapshotOutsideJourney(project);
+      final before = snapshotOutsidePathwise(project);
 
       await run(['init', '-p', project.path]);
 
-      expect(snapshotOutsideJourney(project), before);
+      expect(snapshotOutsidePathwise(project), before);
     });
 
     test('is idempotent and keeps an edited config', () async {
       final project = makeProject();
       await run(['init', '-p', project.path]);
 
-      final configFile = File(p.join(project.path, '.journey', 'config.json'));
+      final configFile = File(p.join(project.path, '.pathwise', 'config.json'));
       final edited =
           jsonDecode(configFile.readAsStringSync()) as Map<String, dynamic>;
       (edited['application'] as Map)['name'] = 'My App';
@@ -118,22 +118,22 @@ void main() {
     test('recreates deleted directories without touching config', () async {
       final project = makeProject();
       await run(['init', '-p', project.path]);
-      Directory(p.join(project.path, '.journey', 'reports')).deleteSync();
+      Directory(p.join(project.path, '.pathwise', 'reports')).deleteSync();
 
       out.clear();
       await run(['init', '-p', project.path]);
 
       expect(
-          Directory(p.join(project.path, '.journey', 'reports')).existsSync(),
+          Directory(p.join(project.path, '.pathwise', 'reports')).existsSync(),
           isTrue);
-      expect(out.toString(), contains('created .journey/reports/'));
+      expect(out.toString(), contains('created .pathwise/reports/'));
       expect(out.toString(), isNot(contains('config.json')));
     });
 
     test('--force overwrites config', () async {
       final project = makeProject();
       await run(['init', '-p', project.path]);
-      final configFile = File(p.join(project.path, '.journey', 'config.json'));
+      final configFile = File(p.join(project.path, '.pathwise', 'config.json'));
       configFile.writeAsStringSync('{"broken": true}');
 
       final code = await run(['init', '-p', project.path, '--force']);
@@ -147,7 +147,7 @@ void main() {
     test('fails with a clear message on an invalid existing config', () async {
       final project = makeProject();
       await run(['init', '-p', project.path]);
-      File(p.join(project.path, '.journey', 'config.json'))
+      File(p.join(project.path, '.pathwise', 'config.json'))
           .writeAsStringSync('{"broken": true}');
 
       final code = await run(['init', '-p', project.path]);
@@ -163,7 +163,7 @@ void main() {
 
       expect(code, 1);
       expect(err.toString(), contains('No pubspec.yaml'));
-      expect(Directory(p.join(empty.path, '.journey')).existsSync(), isFalse);
+      expect(Directory(p.join(empty.path, '.pathwise')).existsSync(), isFalse);
     });
 
     test('rejects a Dart project that is not Flutter', () async {
@@ -174,7 +174,7 @@ void main() {
 
       expect(code, 1);
       expect(err.toString(), contains('Flutter'));
-      expect(Directory(p.join(project.path, '.journey')).existsSync(), isFalse);
+      expect(Directory(p.join(project.path, '.pathwise')).existsSync(), isFalse);
     });
 
     test('rejects a missing project path', () async {
@@ -185,7 +185,7 @@ void main() {
     });
   });
 
-  group('journey status', () {
+  group('pathwise status', () {
     test('reports an uninitialized project', () async {
       final project = makeProject();
 
@@ -198,9 +198,9 @@ void main() {
     test('reports artifacts after init', () async {
       final project = makeProject();
       await run(['init', '-p', project.path]);
-      File(p.join(project.path, '.journey', 'manifest.json'))
+      File(p.join(project.path, '.pathwise', 'manifest.json'))
           .writeAsStringSync('{"manifest_version": 3}');
-      File(p.join(project.path, '.journey', 'data', 'events',
+      File(p.join(project.path, '.pathwise', 'data', 'events',
               'events_2025-01-15.jsonl'))
           .writeAsStringSync('');
       out.clear();

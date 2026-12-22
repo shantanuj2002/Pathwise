@@ -2,10 +2,10 @@
 inclusion: manual
 ---
 
-# Journey Intelligence: analytics events
+# Pathwise: analytics events
 
-Use the `journey-intelligence` MCP tools for everything about analytics events in
-this app. Do not run `journey` shell commands. Always pass `project_path` as the
+Use the `pathwise` MCP tools for everything about analytics events in
+this app. Do not run `pathwise` shell commands. Always pass `project_path` as the
 absolute path of this workspace.
 
 Start with the `add_analytics` prompt workflow: `setup_project`, `list_open_items`,

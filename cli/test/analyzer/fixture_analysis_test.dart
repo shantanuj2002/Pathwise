@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -23,7 +23,7 @@ void main() {
     work = copyDirectory(
         Directory(fixturePath),
         Directory(p.join(
-            Directory.systemTemp.createTempSync('journey_fx_').path, 'app')));
+            Directory.systemTemp.createTempSync('pathwise_fx_').path, 'app')));
     result = analyzeProject(work);
   });
 

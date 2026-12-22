@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 
 import 'support.dart';
 
@@ -12,10 +12,10 @@ void main() {
   late MemoryStorage storage;
   late DateTime now;
 
-  Future<void> start({JourneyConfig config = quietConfig}) async {
+  Future<void> start({PathwiseConfig config = quietConfig}) async {
     storage = MemoryStorage();
     now = DateTime.utc(2025, 1, 15, 10);
-    await JourneySDK.initialize(
+    await Pathwise.initialize(
       applicationId: 'shop_sample',
       config: config,
       storage: storage,
@@ -24,7 +24,7 @@ void main() {
     );
   }
 
-  tearDown(JourneySDK.shutdown);
+  tearDown(Pathwise.shutdown);
 
   void lifecycle(List<AppLifecycleState> states) {
     for (final s in states) {
@@ -44,21 +44,21 @@ void main() {
   ];
 
   test('trackAction before initialize does nothing and does not throw', () {
-    expect(() => JourneySDK.trackAction('tap'), returnsNormally);
-    expect(JourneySDK.isInitialized, isFalse);
+    expect(() => Pathwise.trackAction('tap'), returnsNormally);
+    expect(Pathwise.isInitialized, isFalse);
   });
 
   test('initialize starts a session; sequence counts every event', () async {
     await start();
-    JourneySDK.trackAction('a');
-    JourneySDK.trackAction('b');
-    await JourneySDK.flush();
+    Pathwise.trackAction('a');
+    Pathwise.trackAction('b');
+    await Pathwise.flush();
 
     expect(describe(storage.saved),
         ['session_start:session_start', 'action:a', 'action:b']);
     expect([for (final e in storage.saved) e.sequence], [1, 2, 3]);
     expect(storage.saved.map((e) => e.sessionId).toSet(), hasLength(1));
-    expect(storage.saved.first.sdkVersion, journeySdkVersion);
+    expect(storage.saved.first.sdkVersion, pathwiseSdkVersion);
     expect(
         storage.saved.every((e) =>
             e.applicationId == 'shop_sample' && e.manifestVersion == null),
@@ -68,7 +68,7 @@ void main() {
   test('properties keep primitives, record enums by name and drop the rest',
       () async {
     await start();
-    JourneySDK.trackAction('place_order', properties: {
+    Pathwise.trackAction('place_order', properties: {
       'total': 89.5,
       'items': 2,
       'gift': false,
@@ -79,7 +79,7 @@ void main() {
       'list': [1, 2],
       'bad_number': double.nan,
     });
-    await JourneySDK.flush();
+    await Pathwise.flush();
 
     expect(storage.saved.last.properties, {
       'total': 89.5,
@@ -98,7 +98,7 @@ void main() {
     lifecycle(toBackground);
     now = now.add(const Duration(minutes: 5));
     lifecycle(toForeground);
-    await JourneySDK.flush();
+    await Pathwise.flush();
 
     expect(describe(storage.saved), [
       'session_start:session_start',
@@ -115,8 +115,8 @@ void main() {
     lifecycle(toBackground);
     now = now.add(const Duration(minutes: 31));
     lifecycle(toForeground);
-    JourneySDK.trackAction('after');
-    await JourneySDK.flush();
+    Pathwise.trackAction('after');
+    await Pathwise.flush();
 
     expect(describe(storage.saved), [
       'session_start:session_start',
@@ -138,8 +138,8 @@ void main() {
 
   test('endSession closes the session and opens a new one', () async {
     await start();
-    await JourneySDK.endSession();
-    await JourneySDK.flush();
+    await Pathwise.endSession();
+    await Pathwise.flush();
 
     expect(describe(storage.saved), [
       'session_start:session_start',
@@ -154,18 +154,18 @@ void main() {
       () async {
     final errors = <Object>[];
     await start(
-        config: JourneyConfig(
+        config: PathwiseConfig(
             consent: ConsentMode.optOut,
             debugLogging: false,
             onError: (e, _) => errors.add(e)));
     storage.failing = true;
-    JourneySDK.trackAction('kept');
-    await JourneySDK.flush();
+    Pathwise.trackAction('kept');
+    await Pathwise.flush();
     expect(storage.saved, isEmpty);
     expect(errors, isNotEmpty);
 
     storage.failing = false;
-    await JourneySDK.flush();
+    await Pathwise.flush();
     expect(describe(storage.saved),
         ['session_start:session_start', 'action:kept']);
   });
@@ -175,7 +175,7 @@ void main() {
       () async {
     final errors = <Object>[];
     await start(
-      config: JourneyConfig(
+      config: PathwiseConfig(
         consent: ConsentMode.optOut,
         debugLogging: false,
         batchSize: 2,
@@ -185,11 +185,11 @@ void main() {
     );
     storage.failing = true;
     for (var i = 0; i < 6; i++) {
-      JourneySDK.trackAction('a$i');
+      Pathwise.trackAction('a$i');
     }
-    await JourneySDK.flush();
+    await Pathwise.flush();
     storage.failing = false;
-    await JourneySDK.flush();
+    await Pathwise.flush();
 
     expect(storage.saved.map((e) => e.name), ['a3', 'a4', 'a5']);
     expect(errors.whereType<StateError>(), isNotEmpty);
@@ -197,29 +197,29 @@ void main() {
 
   test('an error handler that throws does not reach the app', () async {
     await start(
-        config: JourneyConfig(
+        config: PathwiseConfig(
             consent: ConsentMode.optOut,
             debugLogging: false,
             onError: (_, __) => throw StateError('x')));
     storage.failing = true;
-    JourneySDK.trackAction('a');
-    await expectLater(JourneySDK.flush(), completes);
+    Pathwise.trackAction('a');
+    await expectLater(Pathwise.flush(), completes);
   });
 
   test('a manifest that fails to load is reported and tracking continues',
       () async {
     final errors = <Object>[];
-    await JourneySDK.initialize(
+    await Pathwise.initialize(
       applicationId: 'shop_sample',
-      config: JourneyConfig(
+      config: PathwiseConfig(
           consent: ConsentMode.optOut,
           debugLogging: false,
           onError: (e, _) => errors.add(e)),
       storage: storage = MemoryStorage(),
       manifestLoader: _ThrowingLoader(),
     );
-    JourneySDK.trackAction('still_tracked');
-    await JourneySDK.flush();
+    Pathwise.trackAction('still_tracked');
+    await Pathwise.flush();
 
     expect(errors, hasLength(1));
     expect(describe(storage.saved),

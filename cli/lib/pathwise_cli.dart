@@ -1,9 +1,9 @@
-export 'src/commands/journey_runner.dart' show JourneyRunner;
+export 'src/commands/pathwise_runner.dart' show PathwiseRunner;
 export 'src/project/flutter_project.dart';
-export 'src/project/journey_config.dart';
-export 'src/project/journey_paths.dart';
+export 'src/project/pathwise_config.dart';
+export 'src/project/pathwise_paths.dart';
 export 'src/project/project_initializer.dart';
-export 'src/util/json_files.dart' show JourneyException;
+export 'src/util/json_files.dart' show PathwiseException;
 export 'src/analyzer/analysis_engine.dart' show AnalysisEngine;
 export 'src/analyzer/model/analysis_result.dart';
 export 'src/analyzer/model/common.dart';

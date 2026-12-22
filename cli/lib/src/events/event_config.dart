@@ -197,9 +197,9 @@ class ConfiguredEvent {
         'detected': detected.toJson(),
       };
 
-  /// Strict parse of a stored entry. Throws [JourneyException] naming [where].
+  /// Strict parse of a stored entry. Throws [PathwiseException] naming [where].
   factory ConfiguredEvent.fromJson(Object? json, String where) {
-    Never fail(String problem) => throw JourneyException('$where: $problem');
+    Never fail(String problem) => throw PathwiseException('$where: $problem');
 
     if (json is! Map) fail('expected an object');
     const known = {
@@ -359,7 +359,7 @@ String? validateEventName(Object? name) {
   return null;
 }
 
-/// Contents of `.journey/event-config.json`: the developer's decisions.
+/// Contents of `.pathwise/event-config.json`: the developer's decisions.
 class EventConfig {
   EventConfig({List<ConfiguredEvent>? events}) : events = events ?? [];
 
@@ -386,11 +386,11 @@ class EventConfig {
         'events': [for (final e in events) e.toJson()],
       };
 
-  /// Strict parse. Throws [JourneyException] naming [origin].
+  /// Strict parse. Throws [PathwiseException] naming [origin].
   factory EventConfig.fromJson(Map<String, dynamic> json,
       {required String origin}) {
     Never fail(String problem) =>
-        throw JourneyException('Invalid event config $origin: $problem');
+        throw PathwiseException('Invalid event config $origin: $problem');
 
     for (final k in json.keys) {
       if (k != 'schema_version' && k != 'events') fail('unknown field "$k"');

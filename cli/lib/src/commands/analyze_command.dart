@@ -3,8 +3,8 @@ import '../reporting/analysis_report.dart';
 import '../util/json_files.dart';
 import 'project_command.dart';
 
-/// `journey analyze`: statically analyzes the project and writes
-/// `.journey/analysis-report.json`. Does not create or change any manifest.
+/// `pathwise analyze`: statically analyzes the project and writes
+/// `.pathwise/analysis-report.json`. Does not create or change any manifest.
 class AnalyzeCommand extends ProjectCommand {
   AnalyzeCommand({required super.out, DateTime Function()? clock})
       : _clock = clock ?? DateTime.now;
@@ -16,7 +16,7 @@ class AnalyzeCommand extends ProjectCommand {
 
   @override
   String get description =>
-      'Analyze the Flutter source and write .journey/analysis-report.json.';
+      'Analyze the Flutter source and write .pathwise/analysis-report.json.';
 
   @override
   Future<int> run() async {

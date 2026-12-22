@@ -1,5 +1,5 @@
 name: sample_app
-description: Fixture app for Journey Intelligence analyzer tests.
+description: Fixture app for Pathwise analyzer tests.
 environment:
   sdk: ^3.5.0
 dependencies:

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 
 import '../models/product.dart';
 import '../state/cart.dart';
@@ -27,7 +27,7 @@ class CartScreen extends StatelessWidget {
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () {
-                  JourneySDK.trackAction(
+                  Pathwise.trackAction(
                     'place_order',
                     properties: {
                       'cart_total': cart.total,
@@ -73,7 +73,7 @@ class CartScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () {
-              JourneySDK.trackAction(
+              Pathwise.trackAction(
                 'confirm_remove_cart_item',
                 properties: {
                   'product_id': item.product.id,
@@ -119,7 +119,7 @@ class CartScreen extends StatelessWidget {
                     key: ValueKey('${item.product.id}-${item.size}'),
                     direction: DismissDirection.endToStart,
                     onDismissed: (_) {
-                      JourneySDK.trackAction(
+                      Pathwise.trackAction(
                         'swipe_remove_cart_item',
                         properties: {
                           'product_id': item.product.id,
@@ -138,7 +138,7 @@ class CartScreen extends StatelessWidget {
                         'Size ${item.size} · \$${item.total.toStringAsFixed(2)}',
                       ),
                       onTap: () {
-                        JourneySDK.trackAction(
+                        Pathwise.trackAction(
                           'open_cart_item',
                           properties: {
                             'product_id': item.product.id,
@@ -163,7 +163,7 @@ class CartScreen extends StatelessWidget {
                           IconButton(
                             icon: const Icon(Icons.remove),
                             onPressed: () {
-                              JourneySDK.trackAction(
+                              Pathwise.trackAction(
                                 'decrease_cart_item_quantity',
                                 properties: {
                                   'product_id': item.product.id,
@@ -180,7 +180,7 @@ class CartScreen extends StatelessWidget {
                           IconButton(
                             icon: const Icon(Icons.add),
                             onPressed: () {
-                              JourneySDK.trackAction(
+                              Pathwise.trackAction(
                                 'increase_cart_item_quantity',
                                 properties: {
                                   'product_id': item.product.id,
@@ -206,7 +206,7 @@ class CartScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   child: ElevatedButton(
                     onPressed: () {
-                      JourneySDK.trackAction(
+                      Pathwise.trackAction(
                         'start_checkout',
                         properties: {
                           'cart_total': cart.total,

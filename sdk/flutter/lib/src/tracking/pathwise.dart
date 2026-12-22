@@ -6,16 +6,16 @@ import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../configuration/journey_config.dart';
+import '../configuration/pathwise_config.dart';
 import '../destinations/posthog_destination.dart';
 import '../destinations/posthog_mapping.dart';
 import '../destinations/posthog_options.dart';
-import '../events/journey_event.dart';
+import '../events/pathwise_event.dart';
 import '../identity/identity_store.dart';
-import '../navigation/journey_navigator_observer.dart';
+import '../navigation/pathwise_navigator_observer.dart';
 import '../navigation/screen_resolver.dart';
 import '../session/session.dart';
-import '../storage/journey_event_storage.dart';
+import '../storage/pathwise_event_storage.dart';
 import '../storage/local_json_storage.dart';
 import '../storage/manifest.dart';
 import '../storage/manifest_loader.dart';
@@ -26,9 +26,9 @@ import 'event_queue.dart';
 ///
 /// Nothing here throws into app code. Calls made before [initialize] are
 /// dropped with a debug message.
-abstract final class JourneySDK {
+abstract final class Pathwise {
   static _Tracker? _tracker;
-  static JourneyNavigatorObserver? _observer;
+  static PathwiseNavigatorObserver? _observer;
   static bool _warnedNotInitialized = false;
 
   static bool get isInitialized => _tracker != null;
@@ -36,24 +36,24 @@ abstract final class JourneySDK {
   /// Starts a session and loads the approved manifest.
   ///
   /// - [applicationId] is written on every event and should match
-  ///   `application.id` in `.journey/config.json`.
+  ///   `application.id` in `.pathwise/config.json`.
   /// - [posthog] sends events to PostHog. Without it, or with an empty key,
   ///   events stay on the device.
   /// - [storage] keeps a local copy as JSONL. Defaults to [LocalJsonStorage]
   ///   in the app documents directory; with PostHog configured, only in
   ///   debug builds.
   /// - [stateDirectory] holds the anonymous id, the consent decision and
-  ///   events waiting to upload. Defaults to `<application support>/journey`.
-  /// - [manifestLoader] defaults to the `.journey/manifest.json` asset. A
+  ///   events waiting to upload. Defaults to `<application support>/pathwise`.
+  /// - [manifestLoader] defaults to the `.pathwise/manifest.json` asset. A
   ///   missing manifest is fine.
   ///
-  /// With [JourneyConfig.consent] set to [ConsentMode.optIn] (the default),
+  /// With [PathwiseConfig.consent] set to [ConsentMode.optIn] (the default),
   /// nothing is recorded or sent until [setConsent] is called with `true`.
   static Future<void> initialize({
     required String applicationId,
-    JourneyConfig config = const JourneyConfig(),
+    PathwiseConfig config = const PathwiseConfig(),
     PostHogOptions? posthog,
-    JourneyEventStorage? storage,
+    PathwiseEventStorage? storage,
     Directory? stateDirectory,
     ManifestLoader? manifestLoader,
     DateTime Function()? clock,
@@ -96,13 +96,13 @@ abstract final class JourneySDK {
     await tracker.describe(posthog);
   }
 
-  static Future<Directory?> _defaultStateDirectory(JourneyConfig config) async {
+  static Future<Directory?> _defaultStateDirectory(PathwiseConfig config) async {
     // Under `flutter test` the platform folder lookup can block a widget
     // test; keep state in memory there.
     if (Platform.environment.containsKey('FLUTTER_TEST')) return null;
     try {
       final support = await getApplicationSupportDirectory();
-      return Directory(p.join(support.path, 'journey'));
+      return Directory(p.join(support.path, 'pathwise'));
     } on Object {
       _log(config,
           'No application support folder; the anonymous id and consent last for this run only.');
@@ -115,8 +115,8 @@ abstract final class JourneySDK {
   static NavigatorObserver get navigatorObserver =>
       _observer ??= createNavigatorObserver();
 
-  static JourneyNavigatorObserver createNavigatorObserver() {
-    final observer = JourneyNavigatorObserver(
+  static PathwiseNavigatorObserver createNavigatorObserver() {
+    final observer = PathwiseNavigatorObserver(
       manifest: () => _tracker?.manifest,
       resolver: ScreenResolver(
           inferFromBuilder: _tracker?.config.inferScreenFromBuilder ?? true),
@@ -129,7 +129,7 @@ abstract final class JourneySDK {
 
   /// Every observer created (one per Navigator), so a pending screen view
   /// is reported before the next event.
-  static final List<JourneyNavigatorObserver> _observers = [];
+  static final List<PathwiseNavigatorObserver> _observers = [];
 
   static void _flushNavigation() {
     for (final o in _observers) {
@@ -147,7 +147,7 @@ abstract final class JourneySDK {
       if (!_warnedNotInitialized && kDebugMode) {
         _warnedNotInitialized = true;
         debugPrint(
-            "[journey] trackAction('$name') before JourneySDK.initialize; "
+            "[pathwise] trackAction('$name') before Pathwise.initialize; "
             'events are dropped until it is called.');
       }
       return;
@@ -193,7 +193,7 @@ abstract final class JourneySDK {
 
   /// The storage in use, for reading events back (for example in a debug
   /// screen or a test).
-  static JourneyEventStorage? get storage => _tracker?.storage;
+  static PathwiseEventStorage? get storage => _tracker?.storage;
 
   /// The PostHog destination, when configured. For tests and debug screens.
   @visibleForTesting
@@ -211,20 +211,20 @@ abstract final class JourneySDK {
     await tracker?.dispose();
   }
 
-  static void _log(JourneyConfig config, String message) {
-    if (config.debugLogging) debugPrint('[journey] $message');
+  static void _log(PathwiseConfig config, String message) {
+    if (config.debugLogging) debugPrint('[pathwise] $message');
   }
 }
 
 /// Keeps no local copy (PostHog configured, release build).
-class _NoLocalCopy implements JourneyEventStorage {
+class _NoLocalCopy implements PathwiseEventStorage {
   const _NoLocalCopy();
 
   @override
-  Future<void> saveEvent(JourneyEvent event) async {}
+  Future<void> saveEvent(PathwiseEvent event) async {}
 
   @override
-  Future<List<JourneyEvent>> getEvents() async => const [];
+  Future<List<PathwiseEvent>> getEvents() async => const [];
 
   @override
   Future<void> clearEvents() async {}
@@ -248,8 +248,8 @@ class _Tracker with WidgetsBindingObserver {
   }
 
   final String applicationId;
-  final JourneyConfig config;
-  final JourneyEventStorage storage;
+  final PathwiseConfig config;
+  final PathwiseEventStorage storage;
   final IdentityStore identity;
   final SessionManager sessions;
   PostHogDestination? posthog;
@@ -309,7 +309,7 @@ class _Tracker with WidgetsBindingObserver {
       log(identity.consent == false
           ? 'The user declined analytics: nothing is recorded or sent.'
           : 'Waiting for consent: nothing is recorded or sent until '
-              'JourneySDK.setConsent(true).');
+              'Pathwise.setConsent(true).');
     }
   }
 
@@ -322,13 +322,13 @@ class _Tracker with WidgetsBindingObserver {
 
   void _beginSession() {
     sessions.start();
-    _emit(JourneyEventType.sessionStart, 'session_start');
+    _emit(PathwiseEventType.sessionStart, 'session_start');
   }
 
   /// Ends the session with a `session_end` at [endedAt] (now when null)
   /// and starts a new one.
   void restartSession(DateTime? endedAt) {
-    _emit(JourneyEventType.sessionEnd, 'session_end', timestamp: endedAt);
+    _emit(PathwiseEventType.sessionEnd, 'session_end', timestamp: endedAt);
     _beginSession();
   }
 
@@ -341,10 +341,10 @@ class _Tracker with WidgetsBindingObserver {
       // The session began without being recorded; start it properly, from
       // the screen the user is on.
       sessions.start();
-      _emit(JourneyEventType.sessionStart, 'session_start');
+      _emit(PathwiseEventType.sessionStart, 'session_start');
       final screen = currentScreen;
       if (screen != null) {
-        _emit(JourneyEventType.screenView, screen.name,
+        _emit(PathwiseEventType.screenView, screen.name,
             navigation: const NavigationInfo(action: NavigationAction.push),
             logSuffix: '(after consent)');
       }
@@ -390,7 +390,7 @@ class _Tracker with WidgetsBindingObserver {
       ResolvedScreen? previous) {
     currentScreen = screen;
     _emit(
-      JourneyEventType.screenView,
+      PathwiseEventType.screenView,
       screen.name,
       navigation: NavigationInfo(
         action: action,
@@ -409,7 +409,7 @@ class _Tracker with WidgetsBindingObserver {
       return;
     }
     flushNavigation(); // A screen change just before this tap comes first.
-    _emit(JourneyEventType.action, name,
+    _emit(PathwiseEventType.action, name,
         properties: _sanitize(name, properties));
   }
 
@@ -436,7 +436,7 @@ class _Tracker with WidgetsBindingObserver {
   }
 
   void _emit(
-    JourneyEventType type,
+    PathwiseEventType type,
     String name, {
     DateTime? timestamp,
     NavigationInfo? navigation,
@@ -445,15 +445,15 @@ class _Tracker with WidgetsBindingObserver {
   }) {
     final screen = currentScreen;
     if (!allowed) {
-      if (config.debugLogging && type == JourneyEventType.action) {
+      if (config.debugLogging && type == PathwiseEventType.action) {
         log('(not recorded, no consent) action $name');
       }
       return;
     }
     final session = sessions.current!;
     final screenScoped =
-        type == JourneyEventType.screenView || type == JourneyEventType.action;
-    final event = JourneyEvent(
+        type == PathwiseEventType.screenView || type == PathwiseEventType.action;
+    final event = PathwiseEvent(
       eventId: generateUuidV4(),
       type: type,
       name: name,
@@ -467,7 +467,7 @@ class _Tracker with WidgetsBindingObserver {
       navigation: navigation,
       properties: properties,
       sdkVersion:
-          type == JourneyEventType.sessionStart ? journeySdkVersion : null,
+          type == PathwiseEventType.sessionStart ? pathwiseSdkVersion : null,
     );
     queue.add(event);
     final remote = posthog;
@@ -475,7 +475,7 @@ class _Tracker with WidgetsBindingObserver {
       final mapped = toPostHogEvent(
         event,
         distinctId: identity.distinctId,
-        screenName: type == JourneyEventType.action ? screen?.name : null,
+        screenName: type == PathwiseEventType.action ? screen?.name : null,
         os: _os,
       );
       if (mapped != null) remote.enqueue(mapped);
@@ -486,7 +486,7 @@ class _Tracker with WidgetsBindingObserver {
         buffer.write(' $properties');
       }
       if (logSuffix != null) buffer.write(' $logSuffix');
-      if (type == JourneyEventType.action && screen != null) {
+      if (type == PathwiseEventType.action && screen != null) {
         buffer.write(' on ${screen.name}');
       }
       log(buffer.toString());
@@ -505,7 +505,7 @@ class _Tracker with WidgetsBindingObserver {
         }
         _inBackground = true;
         sessions.markBackground();
-        _emit(JourneyEventType.lifecycle, 'background');
+        _emit(PathwiseEventType.lifecycle, 'background');
         unawaited(queue.flush());
         unawaited(posthog?.flush());
       case AppLifecycleState.resumed:
@@ -513,7 +513,7 @@ class _Tracker with WidgetsBindingObserver {
         _inBackground = false;
         final expiredAt = sessions.markForeground();
         if (expiredAt != null) restartSession(expiredAt);
-        _emit(JourneyEventType.lifecycle, 'foreground');
+        _emit(PathwiseEventType.lifecycle, 'foreground');
       case AppLifecycleState.inactive:
       case AppLifecycleState.hidden:
         break;
@@ -532,6 +532,6 @@ class _Tracker with WidgetsBindingObserver {
   }
 
   void log(String message) {
-    if (config.debugLogging) debugPrint('[journey] $message');
+    if (config.debugLogging) debugPrint('[pathwise] $message');
   }
 }

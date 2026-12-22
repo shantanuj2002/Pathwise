@@ -1,5 +1,5 @@
-name: journey_cli
-description: Local-first CLI that analyzes Flutter source and manages Journey Intelligence manifests and events.
+name: pathwise_cli
+description: Local-first CLI that analyzes Flutter source and manages Pathwise manifests and events.
 version: 0.1.0
 publish_to: none
 
@@ -7,7 +7,7 @@ environment:
   sdk: ^3.5.0
 
 executables:
-  journey:
+  pathwise:
 dependencies:
   analyzer: ^14.5.0
   args: ^2.7.0

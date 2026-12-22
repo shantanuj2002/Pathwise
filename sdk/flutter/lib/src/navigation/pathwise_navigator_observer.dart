@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import '../events/journey_event.dart';
+import '../events/pathwise_event.dart';
 import '../storage/manifest.dart';
 import 'screen_resolver.dart';
 
@@ -20,8 +20,8 @@ typedef ScreenViewCallback = void Function(
 /// closes several screens in one go, and only the screen the user lands on
 /// is a screen view. The report is sent in a microtask, or earlier through
 /// [flushPending] when another event is recorded first.
-class JourneyNavigatorObserver extends NavigatorObserver {
-  JourneyNavigatorObserver({
+class PathwiseNavigatorObserver extends NavigatorObserver {
+  PathwiseNavigatorObserver({
     required this.onScreenView,
     required Manifest? Function() manifest,
     this.resolver = const ScreenResolver(inferFromBuilder: true),

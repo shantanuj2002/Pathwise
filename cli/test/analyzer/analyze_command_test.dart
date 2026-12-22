@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -16,7 +16,7 @@ void main() {
     project = copyDirectory(
       Directory(fixturePath),
       Directory(p.join(
-          Directory.systemTemp.createTempSync('journey_cmd_').path, 'app')),
+          Directory.systemTemp.createTempSync('pathwise_cmd_').path, 'app')),
     );
     out = StringBuffer();
     err = StringBuffer();
@@ -25,19 +25,19 @@ void main() {
   tearDown(() => cleanup(project));
 
   Future<int> run(List<String> args) =>
-      JourneyRunner(out: out, err: err).run(args);
+      PathwiseRunner(out: out, err: err).run(args);
 
   Map<String, dynamic> readReport() =>
-      jsonDecode(File(p.join(project.path, '.journey', 'analysis-report.json'))
+      jsonDecode(File(p.join(project.path, '.pathwise', 'analysis-report.json'))
           .readAsStringSync()) as Map<String, dynamic>;
 
-  group('journey analyze', () {
+  group('pathwise analyze', () {
     test('requires init and says how to fix it', () async {
       final code = await run(['analyze', '-p', project.path]);
 
       expect(code, 1);
-      expect(err.toString(), contains('journey init'));
-      expect(Directory(p.join(project.path, '.journey')).existsSync(), isFalse);
+      expect(err.toString(), contains('pathwise init'));
+      expect(Directory(p.join(project.path, '.pathwise')).existsSync(), isFalse);
     });
 
     test('rejects a project that is not a Flutter project', () async {
@@ -84,12 +84,12 @@ void main() {
       expect(text, contains('Potential screens:    10'));
       expect(text, contains('HomeScreen'));
       expect(text, contains('Unresolved ('));
-      expect(text, contains('.journey/analysis-report.json'));
+      expect(text, contains('.pathwise/analysis-report.json'));
     });
 
     test('uses the injected clock for the timestamp only', () async {
       await run(['init', '-p', project.path]);
-      final runner = JourneyRunner(
+      final runner = PathwiseRunner(
           out: out, err: err, clock: () => DateTime.utc(2025, 1, 15, 10));
 
       await runner.run(['analyze', '-p', project.path]);
@@ -102,7 +102,7 @@ void main() {
       await run(['analyze', '-p', project.path]);
 
       final text =
-          File(p.join(project.path, '.journey', 'analysis-report.json'))
+          File(p.join(project.path, '.pathwise', 'analysis-report.json'))
               .readAsStringSync();
       expect(text, isNot(contains(project.path)));
     });
@@ -119,19 +119,19 @@ void main() {
       expect(File(p.join(project.path, 'pubspec.yaml')).readAsStringSync(),
           pubspecBefore);
       expect(
-          File(p.join(project.path, '.journey', 'manifest.json')).existsSync(),
+          File(p.join(project.path, '.pathwise', 'manifest.json')).existsSync(),
           isFalse);
       expect(
-          File(p.join(project.path, '.journey', 'manifest.pending.json'))
+          File(p.join(project.path, '.pathwise', 'manifest.pending.json'))
               .existsSync(),
           isFalse);
     });
 
-    test('writes nothing outside .journey/', () async {
+    test('writes nothing outside .pathwise/', () async {
       await run(['init', '-p', project.path]);
       Map<String, String> outside() => {
             for (final e in snapshot(project).entries)
-              if (!e.key.startsWith('.journey')) e.key: e.value,
+              if (!e.key.startsWith('.pathwise')) e.key: e.value,
           };
       final before = outside();
 
@@ -149,7 +149,7 @@ void main() {
 
       expect(readReport()..remove('generated_at'), first);
       expect(
-          File(p.join(project.path, '.journey', 'analysis-report.json.tmp'))
+          File(p.join(project.path, '.pathwise', 'analysis-report.json.tmp'))
               .existsSync(),
           isFalse);
     });
@@ -177,7 +177,7 @@ void main() {
 
     test('honors project.source_dir and exclude from config.json', () async {
       await run(['init', '-p', project.path]);
-      final configFile = File(p.join(project.path, '.journey', 'config.json'));
+      final configFile = File(p.join(project.path, '.pathwise', 'config.json'));
       final config =
           jsonDecode(configFile.readAsStringSync()) as Map<String, dynamic>;
       (config['project'] as Map)['exclude'] = ['lib/screens/**'];
@@ -193,7 +193,7 @@ void main() {
 
     test('fails clearly when the configured source dir is missing', () async {
       await run(['init', '-p', project.path]);
-      final configFile = File(p.join(project.path, '.journey', 'config.json'));
+      final configFile = File(p.join(project.path, '.pathwise', 'config.json'));
       final config =
           jsonDecode(configFile.readAsStringSync()) as Map<String, dynamic>;
       (config['project'] as Map)['source_dir'] = 'src';

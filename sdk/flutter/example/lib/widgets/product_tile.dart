@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 
 import '../models/product.dart';
 
@@ -57,7 +57,7 @@ class ProductTile extends StatelessWidget {
                 icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
                 onPressed: () {
                   final favoriteAction = isFavorite ? 'removed' : 'added';
-                  JourneySDK.trackAction(
+                  Pathwise.trackAction(
                     'toggle_favorite_in_list',
                     properties: {
                       'product_id': product.id,

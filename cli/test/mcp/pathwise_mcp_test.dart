@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:journey_cli/src/mcp/journey_mcp.dart';
-import 'package:journey_cli/src/mcp/mcp_server.dart';
+import 'package:pathwise_cli/src/mcp/pathwise_mcp.dart';
+import 'package:pathwise_cli/src/mcp/mcp_server.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -17,9 +17,9 @@ void main() {
     project = copyDirectory(
       Directory(fixturePath),
       Directory(p.join(
-          Directory.systemTemp.createTempSync('journey_mcp_').path, 'app')),
+          Directory.systemTemp.createTempSync('pathwise_mcp_').path, 'app')),
     );
-    server = JourneyMcp(
+    server = PathwiseMcp(
       sdkPath: p.join(project.parent.path, 'sdk', 'flutter'),
       clock: () => DateTime.utc(2025, 1, 15, 10),
     ).build();
@@ -45,7 +45,7 @@ void main() {
   }
 
   Map<String, dynamic> eventConfig() =>
-      jsonDecode(File(p.join(project.path, '.journey', 'event-config.json'))
+      jsonDecode(File(p.join(project.path, '.pathwise', 'event-config.json'))
           .readAsStringSync()) as Map<String, dynamic>;
 
   test('lists the tools in a fixed order, each with a strict schema', () async {
@@ -82,13 +82,13 @@ void main() {
     expect(text, contains('select_option_strike'));
     expect(text, contains('profile_save_press'));
     expect(
-        File(p.join(project.path, '.journey', 'event-config.json'))
+        File(p.join(project.path, '.pathwise', 'event-config.json'))
             .existsSync(),
         isTrue);
   });
 
   test('a folder that is not a Flutter app gets an actionable error', () async {
-    final empty = Directory.systemTemp.createTempSync('journey_mcp_empty_');
+    final empty = Directory.systemTemp.createTempSync('pathwise_mcp_empty_');
     addTearDown(() => empty.deleteSync(recursive: true));
     final response = (await server.handle({
       'jsonrpc': '2.0',
@@ -103,7 +103,7 @@ void main() {
     expect(result['isError'], isTrue);
     expect(((result['content'] as List).single as Map)['text'],
         contains('Pass the absolute path of the Flutter app'));
-    expect(Directory(p.join(empty.path, '.journey')).existsSync(), isFalse);
+    expect(Directory(p.join(empty.path, '.pathwise')).existsSync(), isFalse);
   });
 
   test('get_event includes the source around the trigger', () async {
@@ -151,7 +151,7 @@ void main() {
     expect(text, contains('SDK setup is incomplete'));
 
     (text, _) = await call('get_sdk_setup');
-    expect(text, contains('[ ] pubspec.yaml depends on journey_sdk'));
+    expect(text, contains('[ ] pubspec.yaml depends on pathwise'));
     expect(text, contains('PostHogOptions(apiKey: _posthogKey'));
     expect(text, contains('never ask them to paste the key in chat'));
     expect(text, contains('Are many of your users in Europe?'));
@@ -162,15 +162,15 @@ void main() {
     final pubspec = File(p.join(project.path, 'pubspec.yaml'));
     pubspec.writeAsStringSync(pubspec.readAsStringSync().replaceFirst(
         'dependencies:\n',
-        'dependencies:\n  journey_sdk:\n    path: ../sdk/flutter\n'));
+        'dependencies:\n  pathwise:\n    path: ../sdk/flutter\n'));
     final main = File(p.join(project.path, 'lib', 'main.dart'));
     main.writeAsStringSync('${main.readAsStringSync()}\n'
-        '// JourneySDK.initialize( and JourneySDK.navigatorObserver are set up here.\n');
+        '// Pathwise.initialize( and Pathwise.navigatorObserver are set up here.\n');
     final screen =
         File(p.join(project.path, 'lib', 'screens', 'profile_screen.dart'));
     screen.writeAsStringSync(screen.readAsStringSync().replaceFirst(
         "debugPrint('saved');",
-        "JourneySDK.trackAction('save_profile');\n          debugPrint('saved');"));
+        "Pathwise.trackAction('save_profile');\n          debugPrint('saved');"));
 
     (text, isError) = await call('check_integration');
     expect(isError, isFalse, reason: text);
@@ -179,7 +179,7 @@ void main() {
 
     // PostHog: options, consent, key file and gitignore.
     main.writeAsStringSync('${main.readAsStringSync()}\n'
-        '// PostHogOptions( and JourneySDK.setConsent( are used here.\n');
+        '// PostHogOptions( and Pathwise.setConsent( are used here.\n');
     File(p.join(project.path, 'analytics.env.json')).writeAsStringSync(
         '{"POSTHOG_API_KEY": "phc_test", "POSTHOG_HOST": "https://us.i.posthog.com"}');
     File(p.join(project.path, '.gitignore'))
@@ -234,7 +234,7 @@ void main() {
 
   test('the add_analytics prompt needs no arguments and names the app',
       () async {
-    final withDefault = JourneyMcp(defaultProjectPath: project.path).build();
+    final withDefault = PathwiseMcp(defaultProjectPath: project.path).build();
     final list = (await withDefault
         .handle({'jsonrpc': '2.0', 'id': 1, 'method': 'prompts/list'}))!;
     final prompt = (((list['result'] as Map)['prompts'] as List).single as Map);
@@ -326,7 +326,7 @@ void main() {
     expect(text, contains('*Approved, not in the code yet.*'));
     expect(text, contains('waiting for a decision'));
     expect(
-        File(p.join(project.path, '.journey', 'TRACKING_PLAN.md'))
+        File(p.join(project.path, '.pathwise', 'TRACKING_PLAN.md'))
             .readAsStringSync(),
         text,
         reason: 'the file and the tool agree');
@@ -354,14 +354,14 @@ void main() {
       'names': ['save_profile'],
       'user_confirmed': true,
     });
-    final plan = File(p.join(project.path, '.journey', 'TRACKING_PLAN.md'));
+    final plan = File(p.join(project.path, '.pathwise', 'TRACKING_PLAN.md'));
     expect(plan.readAsStringSync(), contains('not in the code yet'));
 
     final screen =
         File(p.join(project.path, 'lib', 'screens', 'profile_screen.dart'));
     screen.writeAsStringSync(screen.readAsStringSync().replaceFirst(
         "debugPrint('saved');",
-        "JourneySDK.trackAction('save_profile');\n          debugPrint('saved');"));
+        "Pathwise.trackAction('save_profile');\n          debugPrint('saved');"));
     await call('check_integration');
     expect(plan.readAsStringSync(), isNot(contains('not in the code yet')));
   });
@@ -382,7 +382,7 @@ void main() {
     expect(decisions['profile_save_press'], 'rejected');
     expect(decisions['select_item'], 'rejected');
     expect(
-        File(p.join(project.path, '.journey', 'TRACKING_PLAN.md'))
+        File(p.join(project.path, '.pathwise', 'TRACKING_PLAN.md'))
             .readAsStringSync(),
         contains('2 left out on purpose'));
 

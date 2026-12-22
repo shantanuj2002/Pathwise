@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:path/path.dart' as p;
 
 /// Location of the sample Flutter project used as analyzer input.
@@ -33,7 +33,7 @@ Directory copyDirectory(Directory source, Directory destination) {
 /// Creates a temp Flutter project containing [files] (paths relative to the
 /// project root). Caller deletes the returned directory's parent via [cleanup].
 Directory makeProject(Map<String, String> files, {bool withPubspec = true}) {
-  final root = Directory.systemTemp.createTempSync('journey_analyzer_test_');
+  final root = Directory.systemTemp.createTempSync('pathwise_analyzer_test_');
   final project = Directory(p.join(root.path, 'app'))..createSync();
   if (withPubspec) {
     File(p.join(project.path, 'pubspec.yaml'))
@@ -52,7 +52,7 @@ void cleanup(Directory project) => project.parent.deleteSync(recursive: true);
 AnalysisResult analyzeProject(Directory project,
     {String sourceDir = 'lib', List<String> exclude = const []}) {
   return AnalysisEngine(
-    paths: JourneyPaths(project.path),
+    paths: PathwisePaths(project.path),
     sourceDir: sourceDir,
     exclude: exclude,
   ).analyze();

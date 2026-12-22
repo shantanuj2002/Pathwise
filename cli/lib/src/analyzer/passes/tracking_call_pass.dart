@@ -6,7 +6,7 @@ import '../model/common.dart';
 import '../model/findings.dart';
 import 'raw_facts.dart';
 
-/// Finds explicit `JourneySDK.trackAction('name', properties: {...})` calls
+/// Finds explicit `Pathwise.trackAction('name', properties: {...})` calls
 /// already present in source. The event name must be a string literal; names
 /// built from runtime values are reported as unresolved, never expanded.
 class TrackingCallPass extends RecursiveAstVisitor<void> {
@@ -19,7 +19,7 @@ class TrackingCallPass extends RecursiveAstVisitor<void> {
   void visitMethodInvocation(MethodInvocation node) {
     final target = node.target;
     if (target is SimpleIdentifier &&
-        target.name == 'JourneySDK' &&
+        target.name == 'Pathwise' &&
         node.methodName.name == 'trackAction') {
       _record(node);
     }

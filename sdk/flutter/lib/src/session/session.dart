@@ -29,8 +29,8 @@ String generateUuidV7({DateTime? now, Random? random}) {
 
 /// The current anonymous session and its event counter. The id is a UUID
 /// v7, so sessions sort by start time.
-class JourneySession {
-  JourneySession({String? id, DateTime? now})
+class PathwiseSession {
+  PathwiseSession({String? id, DateTime? now})
       : id = id ?? generateUuidV7(now: now);
 
   final String id;
@@ -54,14 +54,14 @@ class SessionManager {
   final Duration timeout;
   final DateTime Function() _clock;
 
-  JourneySession? _current;
+  PathwiseSession? _current;
   DateTime? _backgroundedAt;
 
-  JourneySession? get current => _current;
+  PathwiseSession? get current => _current;
 
   DateTime now() => _clock().toUtc();
 
-  JourneySession start() => _current = JourneySession(now: now());
+  PathwiseSession start() => _current = PathwiseSession(now: now());
 
   void markBackground() => _backgroundedAt ??= now();
 

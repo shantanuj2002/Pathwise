@@ -29,7 +29,7 @@ class EventsShowCommand extends EventsCommandBase {
       'Show an event: source, properties, bindings and, once approved, the suggested tracking code.';
 
   @override
-  String get invocation => 'journey events show <event-name>';
+  String get invocation => 'pathwise events show <event-name>';
 
   @override
   Future<int> run() async {
@@ -38,7 +38,7 @@ class EventsShowCommand extends EventsCommandBase {
     final view = ws.catalog.find(ref);
     if (view == null) {
       throw UsageException(
-          'No event named "$ref". Run `journey events` to list events.', usage);
+          'No event named "$ref". Run `pathwise events` to list events.', usage);
     }
     final recommendation =
         view.isApproved ? TrackingCodeGenerator().generate(view) : null;
@@ -84,7 +84,7 @@ class EventsApproveCommand extends EventsCommandBase {
 
   @override
   String get invocation =>
-      'journey events approve <event-name> [<event-name> ...]';
+      'pathwise events approve <event-name> [<event-name> ...]';
 
   @override
   Future<int> run() async {
@@ -130,10 +130,10 @@ class EventsApproveCommand extends EventsCommandBase {
     }
     if (todo.length == 1) {
       out.writeln(
-          'Add the tracking call to your source: journey events show ${todo.single}');
+          'Add the tracking call to your source: pathwise events show ${todo.single}');
     } else if (todo.isNotEmpty) {
       out.writeln(
-          'Add the tracking calls to your source (journey events show <name>): '
+          'Add the tracking calls to your source (pathwise events show <name>): '
           '${todo.join(', ')}');
     }
     return 0;
@@ -154,7 +154,7 @@ class EventsRejectCommand extends EventsCommandBase {
       'Reject an event so it is no longer proposed for tracking.';
 
   @override
-  String get invocation => 'journey events reject <event-name> [--reason text]';
+  String get invocation => 'pathwise events reject <event-name> [--reason text]';
 
   @override
   Future<int> run() async {
@@ -179,7 +179,7 @@ class EventsRenameCommand extends EventsCommandBase {
       'Rename an event. The event returns to pending review.';
 
   @override
-  String get invocation => 'journey events rename <event-name> <new-name>';
+  String get invocation => 'pathwise events rename <event-name> <new-name>';
 
   @override
   Future<int> run() async {
@@ -229,7 +229,7 @@ class EventsSetPropertyCommand extends EventsCommandBase {
 
   @override
   String get invocation =>
-      'journey events set-property <event-name> <property> [options]';
+      'pathwise events set-property <event-name> <property> [options]';
 
   @override
   Future<int> run() async {
@@ -276,7 +276,7 @@ class EventsSetPropertyCommand extends EventsCommandBase {
         'Updated property "${args[1]}" on "${event.name}". Status: pending_review.');
     final problems = ws.workflow.approvalProblems(event);
     if (problems.isEmpty) {
-      out.writeln('Ready to approve: journey events approve ${event.name}');
+      out.writeln('Ready to approve: pathwise events approve ${event.name}');
     } else {
       for (final p in problems) {
         out.writeln('  still needed: $p');
@@ -297,7 +297,7 @@ class EventsRemovePropertyCommand extends EventsCommandBase {
 
   @override
   String get invocation =>
-      'journey events remove-property <event-name> <property>';
+      'pathwise events remove-property <event-name> <property>';
 
   @override
   Future<int> run() async {
@@ -323,7 +323,7 @@ class EventsDescribeCommand extends EventsCommandBase {
 
   @override
   String get invocation =>
-      'journey events describe <event-name> "When someone places an order"';
+      'pathwise events describe <event-name> "When someone places an order"';
 
   @override
   Future<int> run() async {

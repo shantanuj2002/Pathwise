@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -20,7 +20,7 @@ void main() {
       work = copyDirectory(
           Directory(fixturePath),
           Directory(p.join(
-              Directory.systemTemp.createTempSync('journey_sg_').path, 'app')));
+              Directory.systemTemp.createTempSync('pathwise_sg_').path, 'app')));
       suggestions = EventSuggestionBuilder().build(analyzeProject(work));
     });
     tearDownAll(() => cleanup(work));
@@ -241,8 +241,8 @@ class A extends StatelessWidget {
       final result = suggest({
         'a.dart': '''
 class A {
-  void one() { JourneySDK.trackAction('opened', properties: {'a': x.a}); }
-  void two() { JourneySDK.trackAction('opened', properties: {'a': y.a, 'b': y.b}); }
+  void one() { Pathwise.trackAction('opened', properties: {'a': x.a}); }
+  void two() { Pathwise.trackAction('opened', properties: {'a': y.a, 'b': y.b}); }
 }
 ''',
       });
@@ -259,7 +259,7 @@ class A {
     test('a call with a non-literal name produces no suggestion', () {
       final result = suggest({
         'a.dart': '''
-class A { void f(String n) { JourneySDK.trackAction(n); } }
+class A { void f(String n) { Pathwise.trackAction(n); } }
 ''',
       });
 
@@ -271,7 +271,7 @@ class A { void f(String n) { JourneySDK.trackAction(n); } }
         'a.dart': '''
 class A extends StatelessWidget {
   Widget build(BuildContext context) => TextButton(
-    onPressed: () { JourneySDK.trackAction('saved'); },
+    onPressed: () { Pathwise.trackAction('saved'); },
     child: Text('Save'),
   );
 }
@@ -285,7 +285,7 @@ class A extends StatelessWidget {
     test('a literal that is not a valid event name is sanitized', () {
       final result = suggest({
         'a.dart':
-            "class A { void f() { JourneySDK.trackAction('Select-Strike'); } }\n",
+            "class A { void f() { Pathwise.trackAction('Select-Strike'); } }\n",
       });
 
       expect(result.single.name, 'select_strike');
@@ -296,7 +296,7 @@ class A extends StatelessWidget {
       final result = suggest({
         'a.dart': '''
 class A extends StatelessWidget {
-  void f() { JourneySDK.trackAction('a_go_press'); }
+  void f() { Pathwise.trackAction('a_go_press'); }
   Widget build(BuildContext context) => TextButton(onPressed: () { x(); }, child: Text('Go'));
 }
 ''',

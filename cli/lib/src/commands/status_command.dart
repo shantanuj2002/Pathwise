@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import '../events/event_config.dart';
-import '../project/journey_config.dart';
+import '../project/pathwise_config.dart';
 import '../util/json_files.dart';
 import 'project_command.dart';
 
@@ -15,7 +15,7 @@ class StatusCommand extends ProjectCommand {
 
   @override
   String get description =>
-      'Show Journey Intelligence status for a Flutter project.';
+      'Show Pathwise status for a Flutter project.';
 
   @override
   Future<int> run() async {
@@ -25,11 +25,11 @@ class StatusCommand extends ProjectCommand {
     if (!paths.configFile.existsSync()) {
       out.writeln('Project:     ${paths.projectRoot}');
       out.writeln('Initialized: no');
-      out.writeln('Run: journey init --project-path ${paths.projectRoot}');
+      out.writeln('Run: pathwise init --project-path ${paths.projectRoot}');
       return 0;
     }
 
-    final config = JourneyConfig.fromJson(readJsonObject(paths.configFile),
+    final config = PathwiseConfig.fromJson(readJsonObject(paths.configFile),
         origin: paths.config);
 
     out.writeln('Project:     ${paths.projectRoot}');
@@ -52,7 +52,7 @@ class StatusCommand extends ProjectCommand {
     try {
       final version = readJsonObject(file)['manifest_version'];
       return version == null ? 'present' : 'version $version';
-    } on JourneyException {
+    } on PathwiseException {
       return 'present (unreadable)';
     }
   }
@@ -80,8 +80,8 @@ class StatusCommand extends ProjectCommand {
       if (counts.isEmpty) return '0 events';
       final parts = [for (final e in counts.entries) '${e.value} ${e.key}'];
       return '${config.events.length} events (${parts.join(', ')})';
-    } on JourneyException {
-      return 'present (invalid; see `journey events`)';
+    } on PathwiseException {
+      return 'present (invalid; see `pathwise events`)';
     }
   }
 }

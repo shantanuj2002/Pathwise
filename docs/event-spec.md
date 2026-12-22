@@ -28,9 +28,9 @@ Event serialization lives in `sdk/flutter/lib/src/events/` and does not depend o
 | `type` | `name` | Emitted when |
 | --- | --- | --- |
 | `session_start` | `session_start` | SDK initializes, or app resumes after the session timeout |
-| `session_end` | `session_end` | App is backgrounded longer than the timeout (emitted on the next resume, timestamped at the time of backgrounding), or `JourneySDK.endSession()` |
+| `session_end` | `session_end` | App is backgrounded longer than the timeout (emitted on the next resume, timestamped at the time of backgrounding), or `Pathwise.endSession()` |
 | `screen_view` | manifest screen id; else the raw route name; else, without a manifest, an id derived from the widget class a `MaterialPageRoute`/`CupertinoPageRoute` builds (`ProductDetailScreen` gives `product_detail`, the CLI's screen id rule); else `unknown_screen` | The visible page changes: `NavigatorObserver` sees `didPush`, `didPop`, `didReplace` or `didRemove` of a page route. On `pop` and `remove` the event names the screen returned to |
-| `action` | event name | `JourneySDK.trackAction(name, properties: ...)` |
+| `action` | event name | `Pathwise.trackAction(name, properties: ...)` |
 | `lifecycle` | `foreground`, `background` | `AppLifecycleState` changes |
 
 ## What is and is not captured
@@ -38,7 +38,7 @@ Event serialization lives in `sdk/flutter/lib/src/events/` and does not depend o
 - Automatic: route changes seen by the `NavigatorObserver` on the Navigator it is attached to. Nested Navigators need their own observer instance. Dialogs and bottom sheets are `PopupRoute`s; they are not reported as screens unless the app gives them a route name that is mapped in the manifest.
 - `screen_id` is set only when the manifest maps the screen. Without a manifest it is null and the screen is known from the preceding `screen_view` in `sequence` order. Debug builds print every event to the console (`sdk/flutter/README.md`).
 - Not automatic: taps, scrolls, text input, and business values. Use `trackAction`. The observer cannot see which widget was tapped or what data it displayed.
-- `trackAction` names not present in the manifest are still recorded. `journey validate`/`report` flag them as undeclared.
+- `trackAction` names not present in the manifest are still recorded. `pathwise validate`/`report` flag them as undeclared.
 
 ## Sending to PostHog
 
@@ -46,7 +46,7 @@ The SDK maps events to PostHog (see `sdk/flutter/README.md`): `screen_view` to `
 
 ## Properties and privacy
 
-`properties` is flat and primitive-only. The SDK drops nested values and logs a debug warning. The SDK collects no device identifiers or free-text input by itself. It creates a random install id, kept on the device and replaced by `JourneySDK.reset()`. A user id is sent only after `JourneySDK.identify`, and emails or phone numbers are refused. Nothing is recorded before consent in the default opt-in mode. What goes into `properties` is the developer's decision.
+`properties` is flat and primitive-only. The SDK drops nested values and logs a debug warning. The SDK collects no device identifiers or free-text input by itself. It creates a random install id, kept on the device and replaced by `Pathwise.reset()`. A user id is sent only after `Pathwise.identify`, and emails or phone numbers are refused. Nothing is recorded before consent in the default opt-in mode. What goes into `properties` is the developer's decision.
 
 ## Sessions
 

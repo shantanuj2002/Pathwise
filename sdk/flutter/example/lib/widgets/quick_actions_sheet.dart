@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 
 import '../models/product.dart';
 import '../screens/product_detail_screen.dart';
@@ -28,7 +28,7 @@ class QuickActionsSheet extends StatelessWidget {
             title: const Text('Add to cart'),
             enabled: product.inStock,
             onTap: () {
-              JourneySDK.trackAction(
+              Pathwise.trackAction(
                 'quick_add_to_cart',
                 properties: {
                   'product_id': product.id,
@@ -56,7 +56,7 @@ class QuickActionsSheet extends StatelessWidget {
               final favoriteAction = cart.isFavorite(product)
                   ? 'removed'
                   : 'added';
-              JourneySDK.trackAction(
+              Pathwise.trackAction(
                 'quick_toggle_favorite',
                 properties: {
                   'product_id': product.id,

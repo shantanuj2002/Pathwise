@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:journey_cli/journey_cli.dart';
+import 'package:pathwise_cli/pathwise_cli.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -16,7 +16,7 @@ void main() {
     project = copyDirectory(
       Directory(fixturePath),
       Directory(p.join(
-          Directory.systemTemp.createTempSync('journey_ev_').path, 'app')),
+          Directory.systemTemp.createTempSync('pathwise_ev_').path, 'app')),
     );
     out = StringBuffer();
     err = StringBuffer();
@@ -29,14 +29,14 @@ void main() {
   Future<int> run(List<String> args, {bool withProject = true}) {
     out.clear();
     err.clear();
-    return JourneyRunner(out: out, err: err, clock: () => fixedNow).run([
+    return PathwiseRunner(out: out, err: err, clock: () => fixedNow).run([
       ...args,
       if (withProject) ...['-p', project.path]
     ]);
   }
 
   File configFile() =>
-      File(p.join(project.path, '.journey', 'event-config.json'));
+      File(p.join(project.path, '.pathwise', 'event-config.json'));
   Map<String, dynamic> readConfig() =>
       jsonDecode(configFile().readAsStringSync()) as Map<String, dynamic>;
   Map<String, dynamic> eventJson(String name) =>
@@ -78,12 +78,12 @@ void main() {
         ['events', 'remove-property', 'select_option_strike', 'is_weekly']);
   }
 
-  group('journey events (list)', () {
+  group('pathwise events (list)', () {
     test('requires init', () async {
       final code = await run(['events']);
 
       expect(code, 1);
-      expect(err.toString(), contains('journey init'));
+      expect(err.toString(), contains('pathwise init'));
     });
 
     test('lists suggestions without writing anything', () async {
@@ -151,10 +151,10 @@ void main() {
         () async {
       final bare = makeProject({'lib/a.dart': 'class A {}'});
       addTearDown(() => cleanup(bare));
-      await JourneyRunner(out: out, err: err).run(['init', '-p', bare.path]);
+      await PathwiseRunner(out: out, err: err).run(['init', '-p', bare.path]);
       out.clear();
 
-      await JourneyRunner(out: out, err: err).run(['events', '-p', bare.path]);
+      await PathwiseRunner(out: out, err: err).run(['events', '-p', bare.path]);
 
       expect(out.toString(), contains('No event suggestions found'));
     });
@@ -170,7 +170,7 @@ void main() {
     });
   });
 
-  group('journey events review', () {
+  group('pathwise events review', () {
     test('creates the config and marks suggestions as pending_review',
         () async {
       await init();
@@ -185,7 +185,7 @@ void main() {
       expect(text, contains('Events awaiting review (3)'));
       expect(text, contains('needs: property "lot_size" has no binding'));
       expect(
-          text, contains('ready: journey events approve profile_save_press'));
+          text, contains('ready: pathwise events approve profile_save_press'));
     });
 
     test('is repeatable and leaves the file byte-identical', () async {
@@ -213,7 +213,7 @@ void main() {
     test('reports an empty queue', () async {
       final bare = makeProject({'lib/a.dart': 'class A {}'});
       addTearDown(() => cleanup(bare));
-      final runner = JourneyRunner(out: out, err: err);
+      final runner = PathwiseRunner(out: out, err: err);
       await runner.run(['init', '-p', bare.path]);
       out.clear();
 
@@ -223,7 +223,7 @@ void main() {
     });
   });
 
-  group('journey events show', () {
+  group('pathwise events show', () {
     test('prints source, trigger, component and properties', () async {
       await init();
 
@@ -265,7 +265,7 @@ void main() {
     });
   });
 
-  group('journey events approve', () {
+  group('pathwise events approve', () {
     test('several events: all approved together, already approved skipped',
         () async {
       await init();
@@ -317,7 +317,7 @@ void main() {
       expect(e['decision'], 'approved');
       expect((e['definition'] as Map)['description'],
           'When someone saves their profile');
-      final plan = File(p.join(project.path, '.journey', 'TRACKING_PLAN.md'))
+      final plan = File(p.join(project.path, '.pathwise', 'TRACKING_PLAN.md'))
           .readAsStringSync();
       expect(plan, contains('**When someone saves their profile**'));
 
@@ -346,7 +346,7 @@ void main() {
       expect(code, 1);
       expect(err.toString(), contains('Cannot approve "select_option_strike"'));
       expect(err.toString(), contains('"lot_size" has no binding'));
-      expect(err.toString(), contains('journey events set-property'));
+      expect(err.toString(), contains('pathwise events set-property'));
       expect(configFile().readAsStringSync(), before);
     });
 
@@ -371,7 +371,7 @@ void main() {
 
       expect(out.toString(), contains('(integration_required)'));
       expect(
-          out.toString(), contains('journey events show profile_save_press'));
+          out.toString(), contains('pathwise events show profile_save_press'));
     });
 
     test('adding the call keeps one entry, now integrated, with no duplicate',
@@ -385,7 +385,7 @@ void main() {
           File(p.join(project.path, 'lib', 'screens', 'profile_screen.dart'));
       screen.writeAsStringSync(screen.readAsStringSync().replaceFirst(
           "debugPrint('saved');",
-          "JourneySDK.trackAction('save_profile');\n          debugPrint('saved');"));
+          "Pathwise.trackAction('save_profile');\n          debugPrint('saved');"));
 
       expect(await run(['events', 'show', 'save_profile']), 0);
       expect(out.toString(), contains('Status:     integrated'));
@@ -418,7 +418,7 @@ void main() {
           File(p.join(project.path, 'lib', 'screens', 'profile_screen.dart'));
       screen.writeAsStringSync(screen.readAsStringSync().replaceFirst(
           'class ProfileScreen',
-          "void saved() { JourneySDK.trackAction('save_profile'); }\nclass ProfileScreen"));
+          "void saved() { Pathwise.trackAction('save_profile'); }\nclass ProfileScreen"));
 
       await run(['events']);
       expect(out.toString(), isNot(contains('save_profile_2')));
@@ -427,7 +427,7 @@ void main() {
     });
   });
 
-  group('journey events show (approved)', () {
+  group('pathwise events show (approved)', () {
     test('prints the suggested code, target and explanation', () async {
       await init();
       await configureStrike();
@@ -441,7 +441,7 @@ void main() {
           contains(
               'Status:     integrated  (decision: approved at 2025-01-15T10:00:00.000Z)'));
       expect(text, contains('''
-  JourneySDK.trackAction(
+  Pathwise.trackAction(
     'select_option_strike',
     properties: {
       'underlying': option.symbol,
@@ -464,7 +464,7 @@ void main() {
       final text = out.toString();
       final line = lineOf(
           readFixture('lib/screens/profile_screen.dart'), 'onPressed: () {');
-      expect(text, contains("JourneySDK.trackAction('profile_save_press');"));
+      expect(text, contains("Pathwise.trackAction('profile_save_press');"));
       expect(
           text, contains('Target:     lib/screens/profile_screen.dart:$line'));
       expect(text, contains('inside the onPressed callback of the TextButton'));
@@ -488,7 +488,7 @@ void main() {
     });
   });
 
-  group('journey events reject / rename', () {
+  group('pathwise events reject / rename', () {
     test('reject stores the decision, time and reason', () async {
       await init();
 
@@ -556,7 +556,7 @@ void main() {
     });
   });
 
-  group('journey events set-property / remove-property', () {
+  group('pathwise events set-property / remove-property', () {
     test('creates a property with type, binding and constraints', () async {
       await init();
 
@@ -723,11 +723,11 @@ void main() {
   });
 
   group('persistence and safety', () {
-    test('edits survive and writes stay inside .journey/', () async {
+    test('edits survive and writes stay inside .pathwise/', () async {
       await init();
       Map<String, String> outside() => {
             for (final e in snapshot(project).entries)
-              if (!e.key.startsWith('.journey')) e.key: e.value,
+              if (!e.key.startsWith('.pathwise')) e.key: e.value,
           };
       final before = outside();
 
@@ -739,10 +739,10 @@ void main() {
       expect(outside(), before,
           reason: 'source and pubspec are never modified');
       expect(
-          File(p.join(project.path, '.journey', 'manifest.json')).existsSync(),
+          File(p.join(project.path, '.pathwise', 'manifest.json')).existsSync(),
           isFalse);
       expect(
-          File(p.join(project.path, '.journey', 'manifest.pending.json'))
+          File(p.join(project.path, '.pathwise', 'manifest.pending.json'))
               .existsSync(),
           isFalse);
       expect(File('${configFile().path}.tmp').existsSync(), isFalse);

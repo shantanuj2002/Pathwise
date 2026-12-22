@@ -1,6 +1,6 @@
 # Analyzer (Phase 3)
 
-`journey analyze` reads the Dart source of a Flutter project and writes `.journey/analysis-report.json`. It does not build a graph or a manifest, and it never modifies the analyzed project.
+`pathwise analyze` reads the Dart source of a Flutter project and writes `.pathwise/analysis-report.json`. It does not build a graph or a manifest, and it never modifies the analyzed project.
 
 ## Pipeline
 
@@ -76,7 +76,7 @@ These are potential interaction points, not business events.
 Captured: containing screen, builder location, the item class and variable, the fields read from the item (`item_fields`, with `displayed`, `declared_type` and `via` for fields read by a child widget), `itemCount` text, the collection when `itemCount` is `X.length`, the index/item parameter, the first `X[index]` expression, the widget type the builder returns, and the interactions and tracking calls inside the builder.
 
 ### Tracking calls
-`JourneySDK.trackAction('literal_name', properties: {...})` calls already in the source. The event name must be a string literal; otherwise the call is recorded with `event_name: null` and an `event_name` unresolved finding. Property types come from literal values only (`number`, `string`, `boolean`); everything else is `unknown`. The source text of each property value is kept in `property_expressions` (for example `option.symbol`) as a hint only. A call inside an interaction's callback (or in a method the callback references) is linked: `tracking_calls[].interaction_id` and `interactions[].tracking_call_ids`. Event suggestions are built from these findings; see [event-configuration.md](event-configuration.md). No event names are built from runtime values, so a builder produces one reusable template (`select_option_strike`), never `SENSEX_75000`.
+`Pathwise.trackAction('literal_name', properties: {...})` calls already in the source. The event name must be a string literal; otherwise the call is recorded with `event_name: null` and an `event_name` unresolved finding. Property types come from literal values only (`number`, `string`, `boolean`); everything else is `unknown`. The source text of each property value is kept in `property_expressions` (for example `option.symbol`) as a hint only. A call inside an interaction's callback (or in a method the callback references) is linked: `tracking_calls[].interaction_id` and `interactions[].tracking_call_ids`. Event suggestions are built from these findings; see [event-configuration.md](event-configuration.md). No event names are built from runtime values, so a builder produces one reusable template (`select_option_strike`), never `SENSEX_75000`.
 
 ## Report format (`analysis-report.json`, `report_version` 1.0)
 

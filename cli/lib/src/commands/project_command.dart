@@ -1,15 +1,15 @@
 import 'package:args/command_runner.dart';
 
 import '../project/flutter_project.dart';
-import '../project/journey_config.dart';
+import '../project/pathwise_config.dart';
 import '../util/json_files.dart';
 
-/// A Flutter project that has been through `journey init`.
+/// A Flutter project that has been through `pathwise init`.
 class InitializedProject {
   const InitializedProject(this.project, this.config);
 
   final FlutterProject project;
-  final JourneyConfig config;
+  final PathwiseConfig config;
 }
 
 /// Base class for commands that operate on a target Flutter project.
@@ -28,7 +28,7 @@ abstract class ProjectCommand extends Command<int> {
   final StringSink out;
 
   /// The `--project-path` given to this command, else the one given to its
-  /// parent (`journey events -p path show name`), else the default.
+  /// parent (`pathwise events -p path show name`), else the default.
   String get projectPath {
     final own = argResults!;
     if (own.wasParsed('project-path')) return own['project-path'] as String;
@@ -41,23 +41,23 @@ abstract class ProjectCommand extends Command<int> {
     return own['project-path'] as String;
   }
 
-  /// Loads and validates the target project. Throws `JourneyException`.
+  /// Loads and validates the target project. Throws `PathwiseException`.
   FlutterProject loadProject() => FlutterProject.load(projectPath);
 
-  /// Like [loadProject], and also requires `.journey/config.json`.
+  /// Like [loadProject], and also requires `.pathwise/config.json`.
   InitializedProject loadInitialized() => loadInitializedProject(projectPath);
 }
 
-/// Loads the Flutter project at [projectPath] and its `.journey/config.json`.
-/// Throws `JourneyException` when either is missing or invalid.
+/// Loads the Flutter project at [projectPath] and its `.pathwise/config.json`.
+/// Throws `PathwiseException` when either is missing or invalid.
 InitializedProject loadInitializedProject(String projectPath) {
   final project = FlutterProject.load(projectPath);
   final paths = project.paths;
   if (!paths.configFile.existsSync()) {
-    throw JourneyException(
-        'Journey Intelligence is not initialized in ${paths.projectRoot}. Run: journey init --project-path ${paths.projectRoot}');
+    throw PathwiseException(
+        'Pathwise is not initialized in ${paths.projectRoot}. Run: pathwise init --project-path ${paths.projectRoot}');
   }
-  final config = JourneyConfig.fromJson(readJsonObject(paths.configFile),
+  final config = PathwiseConfig.fromJson(readJsonObject(paths.configFile),
       origin: paths.config);
   return InitializedProject(project, config);
 }

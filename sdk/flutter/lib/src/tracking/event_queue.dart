@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import '../events/journey_event.dart';
-import '../storage/journey_event_storage.dart';
+import '../events/pathwise_event.dart';
+import '../storage/pathwise_event_storage.dart';
 import '../storage/local_json_storage.dart';
 
 /// Bounded in-memory queue in front of the storage.
@@ -17,12 +17,12 @@ class EventQueue {
     required this.onError,
   });
 
-  final JourneyEventStorage storage;
+  final PathwiseEventStorage storage;
   final int batchSize;
   final int maxSize;
   final void Function(Object error, StackTrace stackTrace) onError;
 
-  final List<JourneyEvent> _pending = [];
+  final List<PathwiseEvent> _pending = [];
   Future<void> _chain = Future.value();
 
   /// Events dropped because the queue was full.
@@ -33,7 +33,7 @@ class EventQueue {
 
   int get length => _pending.length;
 
-  void add(JourneyEvent event) {
+  void add(PathwiseEvent event) {
     _pending.add(event);
     _enforceCap();
     if (_pending.length >= batchSize) unawaited(flush());
@@ -75,7 +75,7 @@ class EventQueue {
     _pending.removeRange(0, overflow);
     droppedCount += overflow;
     onError(
-      StateError('Journey event queue full: dropped $overflow oldest event(s)'),
+      StateError('Pathwise event queue full: dropped $overflow oldest event(s)'),
       StackTrace.current,
     );
   }

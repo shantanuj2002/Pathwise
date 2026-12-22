@@ -1,15 +1,15 @@
-import '../project/journey_paths.dart';
+import '../project/pathwise_paths.dart';
 import '../util/json_files.dart';
 import 'event_config.dart';
 
-/// Reads and writes `.journey/event-config.json`.
+/// Reads and writes `.pathwise/event-config.json`.
 class EventConfigStore {
   EventConfigStore(this.paths);
 
-  final JourneyPaths paths;
+  final PathwisePaths paths;
 
   /// An empty config when the file does not exist yet. Throws
-  /// [JourneyException] when it exists but is malformed.
+  /// [PathwiseException] when it exists but is malformed.
   EventConfig load() {
     final file = paths.eventConfigFile;
     if (!file.existsSync()) return EventConfig();

@@ -1,8 +1,8 @@
 {
   "report_version": "1.0",
-  "generated_at": "2026-12-21T09:57:36.415981Z",
+  "generated_at": "2026-12-22T10:18:48.563758Z",
   "generator": {
-    "name": "journey_cli",
+    "name": "pathwise_cli",
     "version": "0.1.0"
   },
   "application": {
@@ -19,9 +19,9 @@
     "files_with_problems": 0,
     "screens": 3,
     "routes": 2,
-    "navigation_operations": 25,
+    "navigation_operations": 27,
     "navigation_unresolved": 0,
-    "interactions": 46,
+    "interactions": 48,
     "dynamic_components": 5,
     "tracking_calls": 24,
     "unresolved": 0,
@@ -97,7 +97,7 @@
         },
         {
           "code": "route_destination",
-          "detail": "destination of route /cart in a routes map at lib/main.dart:25:9"
+          "detail": "destination of route /cart in a routes map at lib/main.dart:80:9"
         },
         {
           "code": "name_suffix",
@@ -127,7 +127,7 @@
         },
         {
           "code": "route_destination",
-          "detail": "destination of route / in a routes map at lib/main.dart:24:9"
+          "detail": "destination of route / in a routes map at lib/main.dart:79:9"
         },
         {
           "code": "name_suffix",
@@ -168,7 +168,7 @@
   ],
   "routes": [
     {
-      "id": "route:lib/main.dart:24:9",
+      "id": "route:lib/main.dart:79:9",
       "kind": "named_routes_map",
       "path": "/",
       "name": null,
@@ -178,14 +178,14 @@
       "detection_method": "app_routes_map",
       "location": {
         "file": "lib/main.dart",
-        "line": 24,
+        "line": 79,
         "column": 9
       },
       "confidence": "high",
       "unresolved_id": null
     },
     {
-      "id": "route:lib/main.dart:25:9",
+      "id": "route:lib/main.dart:80:9",
       "kind": "named_routes_map",
       "path": "/cart",
       "name": null,
@@ -195,7 +195,7 @@
       "detection_method": "app_routes_map",
       "location": {
         "file": "lib/main.dart",
-        "line": 25,
+        "line": 80,
         "column": 9
       },
       "confidence": "high",
@@ -203,6 +203,54 @@
     }
   ],
   "navigation": [
+    {
+      "id": "nav:lib/main.dart:57:30",
+      "source_class": "ShopApp",
+      "source_screen": null,
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/main.dart:56:11:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/main.dart",
+        "line": 57,
+        "column": 30
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
+    {
+      "id": "nav:lib/main.dart:61:30",
+      "source_class": "ShopApp",
+      "source_screen": null,
+      "navigation_method": "Navigator.pop",
+      "action": "pop",
+      "destination_screen": null,
+      "destination_route": null,
+      "destination_expression": null,
+      "destination_status": "not_applicable",
+      "resolution_method": null,
+      "condition": null,
+      "interaction_ids": [
+        "interaction:lib/main.dart:60:11:onPressed"
+      ],
+      "detection_method": "navigator_static_call",
+      "location": {
+        "file": "lib/main.dart",
+        "line": 61,
+        "column": 30
+      },
+      "confidence": "high",
+      "unresolved_id": null
+    },
     {
       "id": "nav:lib/screens/cart_screen.dart:39:19",
       "source_class": "CartScreen",
@@ -406,8 +454,7 @@
       "resolution_method": null,
       "condition": null,
       "interaction_ids": [
-        "interaction:lib/screens/home_screen.dart:60:13:onTap",
-        "interaction:lib/screens/home_screen.dart:148:13:onPressed"
+        "interaction:lib/screens/home_screen.dart:60:13:onTap"
       ],
       "detection_method": "navigator_static_call",
       "location": {
@@ -431,8 +478,7 @@
       "resolution_method": null,
       "condition": null,
       "interaction_ids": [
-        "interaction:lib/screens/home_screen.dart:64:13:onTap",
-        "interaction:lib/screens/home_screen.dart:148:13:onPressed"
+        "interaction:lib/screens/home_screen.dart:64:13:onTap"
       ],
       "detection_method": "navigator_static_call",
       "location": {
@@ -456,8 +502,7 @@
       "resolution_method": null,
       "condition": null,
       "interaction_ids": [
-        "interaction:lib/screens/home_screen.dart:68:13:onTap",
-        "interaction:lib/screens/home_screen.dart:148:13:onPressed"
+        "interaction:lib/screens/home_screen.dart:68:13:onTap"
       ],
       "detection_method": "navigator_static_call",
       "location": {
@@ -481,8 +526,7 @@
       "resolution_method": null,
       "condition": null,
       "interaction_ids": [
-        "interaction:lib/screens/home_screen.dart:72:13:onTap",
-        "interaction:lib/screens/home_screen.dart:148:13:onPressed"
+        "interaction:lib/screens/home_screen.dart:72:13:onTap"
       ],
       "detection_method": "navigator_static_call",
       "location": {
@@ -506,8 +550,7 @@
       "resolution_method": null,
       "condition": null,
       "interaction_ids": [
-        "interaction:lib/screens/home_screen.dart:114:21:onPressed",
-        "interaction:lib/screens/home_screen.dart:279:31:onPressed"
+        "interaction:lib/screens/home_screen.dart:114:21:onPressed"
       ],
       "detection_method": "navigator_static_call",
       "location": {
@@ -531,8 +574,7 @@
       "resolution_method": null,
       "condition": null,
       "interaction_ids": [
-        "interaction:lib/screens/home_screen.dart:125:21:onPressed",
-        "interaction:lib/screens/home_screen.dart:279:31:onPressed"
+        "interaction:lib/screens/home_screen.dart:125:21:onPressed"
       ],
       "detection_method": "navigator_static_call",
       "location": {
@@ -604,8 +646,7 @@
       "resolution_method": null,
       "condition": null,
       "interaction_ids": [
-        "interaction:lib/screens/product_detail_screen.dart:37:20:onTap",
-        "interaction:lib/screens/product_detail_screen.dart:183:13:onPressed"
+        "interaction:lib/screens/product_detail_screen.dart:37:20:onTap"
       ],
       "detection_method": "navigator_static_call",
       "location": {
@@ -629,8 +670,7 @@
       "resolution_method": "route_table_path",
       "condition": null,
       "interaction_ids": [
-        "interaction:lib/screens/product_detail_screen.dart:77:19:onPressed",
-        "interaction:lib/screens/product_detail_screen.dart:208:17:onPressed"
+        "interaction:lib/screens/product_detail_screen.dart:77:19:onPressed"
       ],
       "detection_method": "navigator_static_call",
       "location": {
@@ -811,6 +851,76 @@
     }
   ],
   "interactions": [
+    {
+      "id": "interaction:lib/main.dart:56:11:onPressed",
+      "owner_class": "ShopApp",
+      "screen": null,
+      "widget_type": "TextButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/main.dart:57:30"
+      ],
+      "tracking_call_ids": [],
+      "label": "No thanks",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/main.dart",
+        "line": 56,
+        "column": 11
+      },
+      "callback_location": {
+        "file": "lib/main.dart",
+        "line": 57,
+        "column": 13
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
+    {
+      "id": "interaction:lib/main.dart:60:11:onPressed",
+      "owner_class": "ShopApp",
+      "screen": null,
+      "widget_type": "FilledButton",
+      "constructor": null,
+      "callback": "onPressed",
+      "callback_kind": "inline_closure",
+      "callback_reference": null,
+      "callback_analyzed": true,
+      "contains_navigation": true,
+      "navigation_ids": [
+        "nav:lib/main.dart:61:30"
+      ],
+      "tracking_call_ids": [],
+      "label": "Allow",
+      "dynamic_component_id": null,
+      "location": {
+        "file": "lib/main.dart",
+        "line": 60,
+        "column": 11
+      },
+      "callback_location": {
+        "file": "lib/main.dart",
+        "line": 61,
+        "column": 13
+      },
+      "confidence": "high",
+      "navigates_forward": false,
+      "returns_result": true,
+      "only_navigates": true,
+      "forwards_callback": false,
+      "icon": null,
+      "label_hint": null
+    },
     {
       "id": "interaction:lib/screens/cart_screen.dart:28:15:onPressed",
       "owner_class": "CartScreen",
@@ -1458,13 +1568,8 @@
       "callback_kind": "reference",
       "callback_reference": "_openSortSheet",
       "callback_analyzed": true,
-      "contains_navigation": true,
-      "navigation_ids": [
-        "nav:lib/screens/home_screen.dart:62:28",
-        "nav:lib/screens/home_screen.dart:66:28",
-        "nav:lib/screens/home_screen.dart:70:28",
-        "nav:lib/screens/home_screen.dart:74:28"
-      ],
+      "contains_navigation": false,
+      "navigation_ids": [],
       "tracking_call_ids": [
         "tracking:lib/screens/home_screen.dart:81:7"
       ],
@@ -1482,7 +1587,7 @@
       },
       "confidence": "high",
       "navigates_forward": false,
-      "returns_result": true,
+      "returns_result": false,
       "only_navigates": false,
       "forwards_callback": false,
       "icon": "sort",
@@ -1741,15 +1846,9 @@
       "callback_kind": "reference",
       "callback_reference": "_openFilterSheet",
       "callback_analyzed": true,
-      "contains_navigation": true,
-      "navigation_ids": [
-        "nav:lib/screens/home_screen.dart:121:25",
-        "nav:lib/screens/home_screen.dart:126:40"
-      ],
-      "tracking_call_ids": [
-        "tracking:lib/screens/home_screen.dart:103:21",
-        "tracking:lib/screens/home_screen.dart:116:25"
-      ],
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [],
       "label": "Filter",
       "dynamic_component_id": null,
       "location": {
@@ -2062,13 +2161,9 @@
       "callback_kind": "reference",
       "callback_reference": "_pickSize",
       "callback_analyzed": true,
-      "contains_navigation": true,
-      "navigation_ids": [
-        "nav:lib/screens/product_detail_screen.dart:45:17"
-      ],
-      "tracking_call_ids": [
-        "tracking:lib/screens/product_detail_screen.dart:41:17"
-      ],
+      "contains_navigation": false,
+      "navigation_ids": [],
+      "tracking_call_ids": [],
       "label": null,
       "dynamic_component_id": null,
       "location": {
@@ -2083,7 +2178,7 @@
       },
       "confidence": "high",
       "navigates_forward": false,
-      "returns_result": true,
+      "returns_result": false,
       "only_navigates": false,
       "forwards_callback": false,
       "icon": "straighten",
@@ -2165,10 +2260,8 @@
       "callback_kind": "reference",
       "callback_reference": "_addToCart",
       "callback_analyzed": true,
-      "contains_navigation": true,
-      "navigation_ids": [
-        "nav:lib/screens/product_detail_screen.dart:79:30"
-      ],
+      "contains_navigation": false,
+      "navigation_ids": [],
       "tracking_call_ids": [
         "tracking:lib/screens/product_detail_screen.dart:61:5"
       ],
@@ -2185,7 +2278,7 @@
         "column": 19
       },
       "confidence": "high",
-      "navigates_forward": true,
+      "navigates_forward": false,
       "returns_result": false,
       "only_navigates": false,
       "forwards_callback": false,

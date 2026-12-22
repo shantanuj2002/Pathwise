@@ -1,23 +1,23 @@
 import 'package:flutter/foundation.dart';
 
 /// Called for errors inside the SDK. Errors are never thrown into app code.
-typedef JourneyErrorHandler = void Function(
+typedef PathwiseErrorHandler = void Function(
     Object error, StackTrace stackTrace);
 
 /// When events may be recorded and sent.
 enum ConsentMode {
   /// Nothing is recorded until the app user agrees
-  /// (`JourneySDK.setConsent(true)`). Expected in the EU (GDPR).
+  /// (`Pathwise.setConsent(true)`). Expected in the EU (GDPR).
   optIn,
 
-  /// Recorded until the app user declines (`JourneySDK.setConsent(false)`).
+  /// Recorded until the app user declines (`Pathwise.setConsent(false)`).
   optOut,
 }
 
 /// Tuning for the event pipeline and sessions. The defaults suit most apps.
 @immutable
-class JourneyConfig {
-  const JourneyConfig({
+class PathwiseConfig {
+  const PathwiseConfig({
     this.flushInterval = const Duration(seconds: 5),
     this.batchSize = 20,
     this.maxQueueSize = 1000,
@@ -56,5 +56,5 @@ class JourneyConfig {
   /// Whether the app user must agree before anything is recorded.
   final ConsentMode consent;
 
-  final JourneyErrorHandler? onError;
+  final PathwiseErrorHandler? onError;
 }

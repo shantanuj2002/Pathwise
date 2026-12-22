@@ -8,7 +8,7 @@ import '../events/event_workflow.dart';
 import '../events/unresolved_items.dart';
 import '../reporting/event_docs.dart';
 import '../util/json_files.dart';
-import '../project/journey_paths.dart';
+import '../project/pathwise_paths.dart';
 import '../reporting/events_report.dart';
 import 'events_subcommands.dart';
 import 'project_command.dart';
@@ -19,7 +19,7 @@ class EventsWorkspace {
   EventsWorkspace(this.paths, this.applicationId, this.analysis, this.catalog)
       : workflow = EventWorkflow(catalog);
 
-  final JourneyPaths paths;
+  final PathwisePaths paths;
   final String applicationId;
   final AnalysisResult analysis;
   final EventCatalog catalog;
@@ -32,7 +32,7 @@ class EventsWorkspace {
 
   /// Rewrites `EVENTS.md`, `UNRESOLVED.md`, `AGENT_GUIDE.md` and
   /// `TRACKING_PLAN.md` inside
-  /// `.journey/`. They are generated and never read back.
+  /// `.pathwise/`. They are generated and never read back.
   void writeDocs() {
     writeTextAtomic(
       paths.eventsDocFile,
@@ -58,7 +58,7 @@ class EventsWorkspace {
       out.writeln('');
       out.writeln(
           'Note: ${analysis.filesWithProblems} file(s) could not be fully analyzed, so some '
-          'suggestions may be missing. Run `journey analyze` for details.');
+          'suggestions may be missing. Run `pathwise analyze` for details.');
     }
   }
 }
@@ -77,7 +77,7 @@ EventsWorkspace openEventsWorkspace(InitializedProject initialized) {
       EventCatalog.merge(stored, analysis));
 }
 
-/// Shared setup for `journey events` and its subcommands.
+/// Shared setup for `pathwise events` and its subcommands.
 abstract class EventsCommandBase extends ProjectCommand {
   EventsCommandBase({required super.out, required this.clock});
 
@@ -95,12 +95,12 @@ abstract class EventsCommandBase extends ProjectCommand {
   }
 }
 
-/// `journey events`: lists suggestions and configured events; subcommands
-/// review, inspect and change them. With no subcommand, `journey events` runs
-/// `journey events list` (see `JourneyRunner`).
+/// `pathwise events`: lists suggestions and configured events; subcommands
+/// review, inspect and change them. With no subcommand, `pathwise events` runs
+/// `pathwise events list` (see `PathwiseRunner`).
 ///
 /// Listing is read-only. Only commands that record a decision or an edit
-/// write `.journey/event-config.json`.
+/// write `.pathwise/event-config.json`.
 class EventsCommand extends EventsCommandBase {
   EventsCommand({required super.out, required super.clock}) {
     addSubcommand(EventsListCommand(out: out, clock: clock));
@@ -122,11 +122,11 @@ class EventsCommand extends EventsCommandBase {
       'List suggested and configured events; review, edit and approve them with subcommands.';
 
   @override
-  String get invocation => 'journey events [subcommand] [arguments]';
+  String get invocation => 'pathwise events [subcommand] [arguments]';
 
   @override
   Future<int> run() async =>
-      throw StateError('journey events always runs a subcommand');
+      throw StateError('pathwise events always runs a subcommand');
 }
 
 class EventsListCommand extends EventsCommandBase {
@@ -149,7 +149,7 @@ class EventsListCommand extends EventsCommandBase {
 
   @override
   String get description =>
-      'List suggested and configured events (the default for `journey events`).';
+      'List suggested and configured events (the default for `pathwise events`).';
 
   @override
   Future<int> run() async {
@@ -170,7 +170,7 @@ class EventsListCommand extends EventsCommandBase {
     if (views.isNotEmpty) {
       out.writeln('');
       out.writeln(
-          'Next: journey events review   |   journey events show <name>');
+          'Next: pathwise events review   |   pathwise events show <name>');
     }
     ws.writeAnalysisCaveat(out);
     return 0;

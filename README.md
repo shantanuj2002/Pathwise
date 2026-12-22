@@ -1,4 +1,4 @@
-# Journey Intelligence
+# Pathwise
 
 Product analytics for Flutter apps, set up by the AI assistant you already use.
 
@@ -12,7 +12,7 @@ matches the plan.
 
 | Folder | What it is |
 | --- | --- |
-| `cli/` | The `journey` program: code analyzer, CLI commands and the MCP server (`journey mcp`) |
+| `cli/` | The `pathwise` program: code analyzer, CLI commands and the MCP server (`pathwise mcp`) |
 | `sdk/flutter/` | The Flutter SDK: screen views, actions, consent, identity, sending to PostHog |
 | `sdk/flutter/example/` | A small shop app that uses the SDK and has a tracking plan |
 | `shared/` | JSON schemas for events and manifests, shared by the CLI and the SDK |
@@ -25,16 +25,17 @@ Requirements: Flutter 3.24 or later (it includes Dart).
 ```
 cd cli
 dart pub get
-dart compile exe bin/journey.dart -o build/journey     # the MCP server
+mkdir -p build && dart compile exe bin/pathwise.dart -o build/pathwise   # the MCP server
 
 cd ../sdk/flutter/example
 cp analytics.env.example.json analytics.env.json        # then paste your PostHog key (phc_...)
 flutter run -d macos --dart-define-from-file=analytics.env.json
 ```
 
-Open `sdk/flutter/example` in Kiro: `.kiro/settings/mcp.json` connects the MCP
-server (edit its paths for your machine). In chat, choose the MCP prompt
-**Add analytics to my app**.
+To use it from Kiro, copy `sdk/flutter/example/.kiro/settings/mcp.example.json`
+to `mcp.json` in the same folder and replace `<path to Pathwise>` with the
+absolute path of this repository. Open `sdk/flutter/example` in Kiro, and in
+chat choose the MCP prompt **Add analytics to my app**.
 
 ## Documentation
 

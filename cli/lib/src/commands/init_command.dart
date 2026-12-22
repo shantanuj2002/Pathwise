@@ -6,7 +6,7 @@ class InitCommand extends ProjectCommand {
     argParser.addFlag(
       'force',
       negatable: false,
-      help: 'Overwrite an existing .journey/config.json.',
+      help: 'Overwrite an existing .pathwise/config.json.',
     );
   }
 
@@ -15,7 +15,7 @@ class InitCommand extends ProjectCommand {
 
   @override
   String get description =>
-      'Initialize Journey Intelligence in a Flutter project (creates .journey/).';
+      'Initialize Pathwise in a Flutter project (creates .pathwise/).';
 
   @override
   Future<int> run() async {
@@ -24,13 +24,13 @@ class InitCommand extends ProjectCommand {
         .initialize(project, force: argResults!['force'] as bool);
 
     if (result.alreadyInitialized) {
-      out.writeln('Already initialized: ${result.paths.journeyDir}');
+      out.writeln('Already initialized: ${result.paths.pathwiseDir}');
       out.writeln('Use --force to overwrite config.json.');
       return 0;
     }
 
     out.writeln(
-        'Initialized Journey Intelligence in ${result.paths.projectRoot}');
+        'Initialized Pathwise in ${result.paths.projectRoot}');
     for (final path in result.created) {
       out.writeln('  created $path');
     }
@@ -39,8 +39,8 @@ class InitCommand extends ProjectCommand {
     out.writeln('Source dir:  ${result.config.sourceDir}');
     out.writeln('');
     out.writeln(
-        'Next: journey analyze --project-path ${result.paths.projectRoot}');
-    out.writeln('No files outside .journey/ were modified.');
+        'Next: pathwise analyze --project-path ${result.paths.projectRoot}');
+    out.writeln('No files outside .pathwise/ were modified.');
     return 0;
   }
 }

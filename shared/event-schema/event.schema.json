@@ -1,5 +1,5 @@
 {
-  "title": "Journey Intelligence Runtime Event",
+  "title": "Pathwise Runtime Event",
   "description": "One runtime event as written by the SDK. One JSON object per line in JSONL files. Independent of where events are stored. JSON Schema draft 2020-12 (see docs/event-spec.md).",
   "type": "object",
   "required": [

@@ -1,13 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 import 'package:path/path.dart' as p;
 
-JourneyEvent event(int sequence, DateTime timestamp) => JourneyEvent(
+PathwiseEvent event(int sequence, DateTime timestamp) => PathwiseEvent(
       eventId:
           '00000000-0000-4000-8000-${sequence.toString().padLeft(12, '0')}',
-      type: JourneyEventType.action,
+      type: PathwiseEventType.action,
       name: 'tap_$sequence',
       sessionId: 'b1c7e0a2-9f3d-4a5b-8c6e-2d1f0a9b7c33',
       sequence: sequence,
@@ -21,7 +21,7 @@ void main() {
   late LocalJsonStorage storage;
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('journey_storage_');
+    dir = Directory.systemTemp.createTempSync('pathwise_storage_');
     storage =
         LocalJsonStorage(directory: Directory(p.join(dir.path, 'events')));
   });

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:journey_sdk/journey_sdk.dart';
+import 'package:pathwise/pathwise.dart';
 
 import '../data/catalog.dart';
 import '../models/product.dart';
@@ -78,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
     if (choice != null) {
-      JourneySDK.trackAction(
+      Pathwise.trackAction(
         'change_sort',
         properties: {'sort_option': choice.name},
       );
@@ -100,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   title: const Text('Only in stock'),
                   value: onlyInStock,
                   onChanged: (value) {
-                    JourneySDK.trackAction(
+                    Pathwise.trackAction(
                       'toggle_in_stock_filter',
                       properties: {'only_in_stock': value},
                     );
@@ -113,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     TextButton(
                       onPressed: () {
-                        JourneySDK.trackAction('reset_filters');
+                        Pathwise.trackAction('reset_filters');
                         setState(() {
                           onlyInStock = false;
                           selectedCategory = 'All';
@@ -162,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
             // long press shows a hint.
             GestureDetector(
               onTap: () {
-                JourneySDK.trackAction(
+                Pathwise.trackAction(
                   'select_featured_product',
                   properties: {
                     'product_id': featured.id,
@@ -175,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 final favoriteAction = cart.isFavorite(featured)
                     ? 'removed'
                     : 'added';
-                JourneySDK.trackAction(
+                Pathwise.trackAction(
                   'double_tap_favorite_featured',
                   properties: {
                     'product_id': featured.id,
@@ -220,7 +220,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       label: Text(category),
                       selected: category == selectedCategory,
                       onSelected: (_) {
-                        JourneySDK.trackAction(
+                        Pathwise.trackAction(
                           'select_category',
                           properties: {'category': category},
                         );
@@ -241,7 +241,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     product: product,
                     isFavorite: cart.isFavorite(product),
                     onTap: () {
-                      JourneySDK.trackAction(
+                      Pathwise.trackAction(
                         'select_product',
                         properties: {
                           'category': product.category,
@@ -254,7 +254,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       _openProduct(product);
                     },
                     onLongPress: () {
-                      JourneySDK.trackAction(
+                      Pathwise.trackAction(
                         'open_quick_actions',
                         properties: {
                           'category': product.category,

@@ -1,5 +1,5 @@
-name: journey_sdk
-description: Runtime tracking for Journey Intelligence. Records screen views, explicit actions and lifecycle events as local JSONL.
+name: pathwise
+description: Runtime tracking for Pathwise. Records screen views, explicit actions and lifecycle events as local JSONL.
 version: 0.1.0
 publish_to: none
 

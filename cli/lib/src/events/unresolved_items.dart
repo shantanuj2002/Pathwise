@@ -15,7 +15,7 @@ enum UnresolvedScope {
 }
 
 /// Something that could not be decided automatically, with the exact steps to
-/// settle it. Rendered into `.journey/UNRESOLVED.md`.
+/// settle it. Rendered into `.pathwise/UNRESOLVED.md`.
 class UnresolvedItem {
   const UnresolvedItem({
     required this.id,
@@ -78,7 +78,7 @@ List<UnresolvedItem> buildUnresolvedItems(EventCatalog catalog) {
         location: d.source,
         eventName: name,
         fixes: [
-          'Change the string passed to JourneySDK.trackAction in source to "$name".',
+          'Change the string passed to Pathwise.trackAction in source to "$name".',
         ],
       ));
     } else if (note != null && name == d.name) {
@@ -90,7 +90,7 @@ List<UnresolvedItem> buildUnresolvedItems(EventCatalog catalog) {
         why: note,
         location: d.source,
         eventName: name,
-        fixes: ['journey events rename $name <better_name>'],
+        fixes: ['pathwise events rename $name <better_name>'],
       ));
     }
 
@@ -127,8 +127,8 @@ List<UnresolvedItem> buildUnresolvedItems(EventCatalog catalog) {
         location: d.source,
         eventName: name,
         fixes: [
-          'journey events set-property $name <property> --type <string|number|integer|boolean> --binding $item.<field>',
-          'or approve the event as it is if it needs no parameters: journey events approve $name',
+          'pathwise events set-property $name <property> --type <string|number|integer|boolean> --binding $item.<field>',
+          'or approve the event as it is if it needs no parameters: pathwise events approve $name',
         ],
         options: [
           for (final c in only)
@@ -150,7 +150,7 @@ List<UnresolvedItem> buildUnresolvedItems(EventCatalog catalog) {
         final what =
             [if (lacksType) 'type', if (lacksBinding) 'binding'].join(' and ');
         missing.add('${entry.key}: no $what');
-        fixes.add('journey events set-property $name ${entry.key}'
+        fixes.add('pathwise events set-property $name ${entry.key}'
             '${lacksType ? ' --type <string|number|integer|boolean>' : ''}'
             '${lacksBinding ? ' --binding ${_offerable(candidate?.bindingHint) ?? '<variable.field>'}' : ''}');
       }
@@ -180,8 +180,8 @@ List<UnresolvedItem> buildUnresolvedItems(EventCatalog catalog) {
         location: d.source,
         eventName: name,
         fixes: [
-          'If the code was removed: journey events reject $name',
-          'If it moved or was renamed, run `journey setup` again and check the list.',
+          'If the code was removed: pathwise events reject $name',
+          'If it moved or was renamed, run `pathwise setup` again and check the list.',
         ],
       ));
     }
@@ -199,8 +199,8 @@ List<UnresolvedItem> buildUnresolvedItems(EventCatalog catalog) {
           why: u.reason,
           location: u.location,
           fixes: [
-            'Pass a string literal as the first argument of JourneySDK.trackAction, '
-                'for example JourneySDK.trackAction(\'select_option\').',
+            'Pass a string literal as the first argument of Pathwise.trackAction, '
+                'for example Pathwise.trackAction(\'select_option\').',
           ],
         ));
       case 'navigation_target' || 'route_target' || 'dynamic_route':

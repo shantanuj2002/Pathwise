@@ -2,8 +2,8 @@ import 'dart:io';
 
 import '../util/json_files.dart';
 import 'flutter_project.dart';
-import 'journey_config.dart';
-import 'journey_paths.dart';
+import 'pathwise_config.dart';
+import 'pathwise_paths.dart';
 
 class InitResult {
   InitResult({
@@ -13,8 +13,8 @@ class InitResult {
     required this.configWritten,
   });
 
-  final JourneyPaths paths;
-  final JourneyConfig config;
+  final PathwisePaths paths;
+  final PathwiseConfig config;
 
   /// Paths (relative to the project root) created by this run.
   final List<String> created;
@@ -33,8 +33,8 @@ reports/
 *.tmp
 ''';
 
-/// Creates the `.journey/` skeleton inside a Flutter project. Writes nothing
-/// outside `.journey/`. Safe to run repeatedly.
+/// Creates the `.pathwise/` skeleton inside a Flutter project. Writes nothing
+/// outside `.pathwise/`. Safe to run repeatedly.
 class ProjectInitializer {
   InitResult initialize(FlutterProject project, {bool force = false}) {
     final paths = project.paths;
@@ -56,12 +56,12 @@ class ProjectInitializer {
 
     final configFile = paths.configFile;
     var configWritten = false;
-    JourneyConfig config;
+    PathwiseConfig config;
     if (configFile.existsSync() && !force) {
-      config = JourneyConfig.fromJson(readJsonObject(configFile),
+      config = PathwiseConfig.fromJson(readJsonObject(configFile),
           origin: configFile.path);
     } else {
-      config = JourneyConfig(
+      config = PathwiseConfig(
         applicationId: project.name,
         applicationName: project.name,
       );
