@@ -21,7 +21,7 @@ journey-intelligence/
     manifest-schema/        JSON Schema + examples. Contract between CLI and SDK.
     event-schema/           JSON Schema + examples. Contract between SDK and CLI.
   ai-integrations/kiro/     Optional. Reads manifest/report files only.
-  examples/sample-flutter-app/
+  sdk/flutter/example/        Shop sample app; also the SDK example on pub.dev
   docs/
 ```
 

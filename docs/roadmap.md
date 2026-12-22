@@ -13,19 +13,19 @@ Each phase ends with tests and updated docs. Later phases are not started before
 | 7. SDK & navigation | Flutter package, observer, sessions, manifest loader | `sdk/flutter/` | Widget tests for push/pop/replace; sequence and session rules |
 | 8. Local storage | Queue, `LocalJsonStorage`, failure handling | `storage/`, `tracking/` | Failure injection tests; no UI-thread blocking in the emit path |
 | 9. Journeys | `EventReader`, reconstruction, derived files | `journeys/`, `journey journeys`, optional `journey import` | Same events give identical output; duplicates and gaps handled |
-| 10. Report & sample | `journey report`, example app, end-to-end test | `reporting/`, `examples/sample-flutter-app` | Full loop works: analyze → approve → run → journeys → report |
+| 10. Report & sample | `journey report`, example app, end-to-end test | `reporting/`, `sdk/flutter/example` | Full loop works: analyze → approve → run → journeys → report |
 
 ## Phase 1 and 2 status
 
 - Phase 1: architecture, manifest spec, event spec and storage design are written. The JSON Schema files are in `shared/*/` (without a `$schema` property) with example files, and are tested in `cli/test/schema_test.dart`.
 - Phase 2: `journey init` and a basic `journey status` in `cli/`.
-- Developer-controlled event configuration (between Phases 3 and 4): `journey setup`, `journey events` and subcommands, `.journey/event-config.json`, `EVENTS.md`, `UNRESOLVED.md`. Item fields of lists and grids are extracted by the analyzer. See [event-configuration.md](event-configuration.md) and [using-with-ai-assistants.md](using-with-ai-assistants.md).
-- AI assistance: handled through the developer's own IDE assistant using files and commands, not through an AI API. The provider-based design in [ai-understanding-design.md](ai-understanding-design.md) is not implemented and is superseded for now.
+- Developer-controlled event configuration (between Phases 3 and 4): `journey setup`, `journey events` and subcommands, `.journey/event-config.json`, `EVENTS.md`, `UNRESOLVED.md`. Item fields of lists and grids are extracted by the analyzer. See [event-configuration.md](event-configuration.md) and [mcp.md](mcp.md).
+- AI assistance: handled by the developer's own IDE assistant through the MCP server ([mcp.md](mcp.md)) or files and commands, not through an AI API.
 - Phase 3: `journey analyze`, the analyzer pipeline and `analysis-report.json`. See [analyzer.md](analyzer.md). Tests run against the sample project in `cli/test/fixtures/sample_flutter_app`.
 
 ## SDK status (Phases 7 and 8, first version)
 
-`sdk/flutter` (`journey_sdk`): `JourneySDK.initialize`, `trackAction`, `navigatorObserver`, `flush`, `endSession`; sessions with timeout; lifecycle events; bounded queue with serialized flushes, retry on failure and drop-oldest; `LocalJsonStorage`; asset and file manifest loaders; debug console output. Tests: `sdk/flutter/test` (contract tests against `shared/`, navigation widget tests, session and failure tests). The example app `examples/sample-flutter-app` uses it. Not done: validation of properties against the manifest, and manifest generation itself (Phases 4 to 6), so `manifest_version` is null for now.
+`sdk/flutter` (`journey_sdk`): `JourneySDK.initialize`, `trackAction`, `navigatorObserver`, `flush`, `endSession`; sessions with timeout; lifecycle events; bounded queue with serialized flushes, retry on failure and drop-oldest; `LocalJsonStorage`; asset and file manifest loaders; debug console output. Tests: `sdk/flutter/test` (contract tests against `shared/`, navigation widget tests, session and failure tests). The example app `sdk/flutter/example` uses it. Not done: validation of properties against the manifest, and manifest generation itself (Phases 4 to 6), so `manifest_version` is null for now.
 
 ## Milestone: AI-assistant product (step 1 of 4 done)
 

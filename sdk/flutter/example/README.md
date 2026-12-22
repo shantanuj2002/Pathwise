@@ -25,8 +25,8 @@ flutter test        # widget tests for the main flows
 From this folder:
 
 ```
-dart run ../../cli/bin/journey.dart setup
-dart run ../../cli/bin/journey.dart events
+dart run ../../../cli/bin/journey.dart setup
+dart run ../../../cli/bin/journey.dart events
 ```
 
 Then read `.journey/EVENTS.md` and `.journey/UNRESOLVED.md`, or ask your AI
@@ -34,7 +34,7 @@ assistant to follow `.journey/AGENT_GUIDE.md`. To start over, delete `.journey/`
 
 ## Runtime tracking
 
-The app already uses the SDK (`journey_sdk` from `../../sdk/flutter`):
+The app already uses the SDK (`journey_sdk` from the parent folder, `sdk/flutter`):
 `JourneySDK.initialize` and `navigatorObservers` in `lib/main.dart`. Screen views
 are tracked automatically. Taps are tracked once a `JourneySDK.trackAction(...)`
 call is in the callback:

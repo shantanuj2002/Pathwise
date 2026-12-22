@@ -47,11 +47,14 @@ journey setup                                analyze again and refresh the files
 - Then the steps that lead to each outcome, as a short funnel (for example: view product, add to cart, start checkout, place order).
 - A list of choices (sort options, plan tiers, filters) is one event with the choice as a parameter, not one event per option. If the choice comes back from a sheet or dialog, track it where the result arrives.
 - On/off actions (favorite, follow, subscribe, a switch) send the result: added or removed, on or off.
+- Record an action where it really happens. If the handler can stop early (no size chosen yet, a validation error, out of stock), the call goes after that check, so add_to_cart means something went into the cart.
+- When a value changes (quantity, step, rating), send the value after the change; if the call has to come before the change, name it quantity_before.
 - Leave out "opened a menu/sheet/panel" when the choice inside it is tracked, Cancel/Keep/Close buttons, and taps that only open another screen (screen views are recorded automatically).
-- Use the same parameter names everywhere: product_id, product_name, category, price, quantity, size, item_total, cart_total, item_count.
+- Use one parameter name per idea across all events, in the app's own words: <thing>_id, <thing>_name, price, quantity, <scope>_total, <scope>_count. A shop: product_id, product_name, cart_total, item_count. A booking app: booking_id, service_name, booking_total. A course app: course_id, lesson_id, lesson_count.
 - Never send personal data: names, emails, phone numbers, addresses, or text the user typed.
 - Give every approved event a one-line description that starts with "When someone ...".
 - Keep the first plan short: outcomes and funnel first, extras after, each extra with a one-line reason.
+- After the user approves the plan, dismiss the suggestions it leaves out (reject), so later analyses show only what is new.
 
 ## Naming events
 
@@ -79,7 +82,7 @@ Before the first call, check the SDK is set up. If any of these is missing, tell
 For each event:
 
 1. Open the file and line given under **Code** in `EVENTS.md` (or `journey events show <name>`).
-2. Insert the `JourneySDK.trackAction(...)` call shown as the **first statement** of the named callback, before any navigation, so the event is recorded on the screen where the tap happened.
+2. Insert the `JourneySDK.trackAction(...)` call shown as the **first statement** of the named callback, before any navigation, so the event is recorded on the screen where the tap happened. Exception: when the callback first checks whether it can go ahead and returns early (`if (size == null) { ...; return; }`), put the call right after that check.
 3. Keep the behavior identical:
    - Block body `() { ... }`: add the call as the first line.
    - Arrow body `() => doIt()`: change it to `() { JourneySDK.trackAction(...); doIt(); }`.

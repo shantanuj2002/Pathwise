@@ -117,7 +117,7 @@ Rules:
 
 ## One-step setup and the generated files
 
-`journey setup` initializes `.journey/`, analyzes, suggests events, merges them with your saved decisions and writes `EVENTS.md`, `UNRESOLVED.md`, `AGENT_GUIDE.md` and `TRACKING_PLAN.md` (approved events in plain language, grouped by screen, using each event's `definition.description`; changing a description does not affect approval). Nothing is approved. The three Markdown files are generated and never read back; every command that records a decision rewrites them, so they always match `event-config.json`. They contain no timestamps or absolute paths and are identical for identical input. `UNRESOLVED.md` separates items that need a decision from items that only concern the navigation graph. Item ids (`u_xxxxxxxx`) depend on what the item is about, not on line numbers. See [using-with-ai-assistants.md](using-with-ai-assistants.md).
+`journey setup` initializes `.journey/`, analyzes, suggests events, merges them with your saved decisions and writes `EVENTS.md`, `UNRESOLVED.md`, `AGENT_GUIDE.md` and `TRACKING_PLAN.md` (approved events in plain language, grouped by screen, using each event's `definition.description`; changing a description does not affect approval). Nothing is approved. The Markdown files are generated and never read back; every command that records a decision rewrites them, so they always match `event-config.json`. They contain no timestamps or absolute paths and are identical for identical input. `UNRESOLVED.md` separates items that need a decision from items that only concern the navigation graph. Item ids (`u_xxxxxxxx`) depend on what the item is about, not on line numbers. See [mcp.md](mcp.md).
 
 ## Commands
 

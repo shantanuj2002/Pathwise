@@ -101,3 +101,21 @@ Newline-delimited JSON-RPC 2.0 on stdio. Legacy revisions 2024-11-05 to
 no resources, sampling or HTTP transport. Diagnostics go to stderr.
 `cli/lib/src/mcp/` holds the server; tests are in `cli/test/mcp/`, including a
 subprocess test that checks stdout carries protocol messages only.
+
+## Without MCP
+
+Assistants that cannot use MCP servers can work through files and shell
+commands. `journey setup` writes `.journey/AGENT_GUIDE.md` (rules, allowed
+commands, how to add tracking code), `UNRESOLVED.md` (the work list),
+`EVENTS.md` and `TRACKING_PLAN.md`. Tell the assistant to follow
+`AGENT_GUIDE.md`; for example a line in `CLAUDE.md`, or a Kiro steering file
+with `#[[file:.journey/AGENT_GUIDE.md]]`. The commands validate every input,
+as the MCP tools do.
+
+## Limits
+
+- Approval is guarded by the client's permission prompt and by
+  `user_confirmed`, not by a technical lock. Keep the approve and reject tools
+  out of auto-approval, and review what the assistant did in `TRACKING_PLAN.md`.
+- The assistant sees whatever the IDE gives it, usually the whole project. The
+  server adds no other service; it reads and writes only the app folder.

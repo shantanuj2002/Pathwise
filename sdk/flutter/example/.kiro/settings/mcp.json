@@ -5,7 +5,7 @@
       "args": [
         "mcp",
         "--project-path",
-        "/Users/karansamant/Downloads/JourneyIntellegence/examples/sample-flutter-app"
+        "/Users/karansamant/Downloads/JourneyIntellegence/sdk/flutter/example"
       ],
       "disabled": false,
       "autoApprove": [

@@ -44,5 +44,5 @@ What this app records about how people use it. Every time a screen opens it is r
 
 ## Not tracked
 
-- 3 suggestions waiting for a decision.
+- 6 suggestions waiting for a decision.
 - 8 left out on purpose.
