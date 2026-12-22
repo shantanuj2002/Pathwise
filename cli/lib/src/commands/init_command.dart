@@ -29,8 +29,7 @@ class InitCommand extends ProjectCommand {
       return 0;
     }
 
-    out.writeln(
-        'Initialized Pathwise in ${result.paths.projectRoot}');
+    out.writeln('Initialized Pathwise in ${result.paths.projectRoot}');
     for (final path in result.created) {
       out.writeln('  created $path');
     }

@@ -49,9 +49,10 @@ claude mcp add pathwise -- <repo>/cli/build/pathwise mcp --project-path "$PWD"
 ```
 
 Options: `--project-path` is the default app when a call has no `project_path`
-(otherwise the server's working directory). `--sdk-path` is the `pathwise`
-folder used in setup instructions; it defaults to `$PATHWISE_SDK_PATH`, then to
-`sdk/flutter` found next to the binary.
+(otherwise the server's working directory). Apps get the SDK from pub.dev ([`pathwise`](https://pub.dev/packages/pathwise));
+`get_sdk_setup` suggests `pathwise: ^0.1.0`. `--sdk-path` (or
+`$PATHWISE_SDK_PATH`) suggests a local copy instead, for developing Pathwise
+itself.
 
 ## Tools
 

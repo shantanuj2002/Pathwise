@@ -19,8 +19,9 @@ class McpCommand extends Command<int> {
           valueHelp: 'path')
       ..addOption('sdk-path',
           help:
-              'Folder of the pathwise Flutter package, used in setup instructions. '
-              'Defaults to \$PATHWISE_SDK_PATH, then sdk/flutter next to this tool.',
+              'Suggest a local copy of the pathwise package instead of the published one '
+              '(for developing Pathwise). Defaults to \$PATHWISE_SDK_PATH; otherwise apps get '
+              'pathwise from pub.dev.',
           valueHelp: 'path');
   }
 
@@ -39,7 +40,7 @@ class McpCommand extends Command<int> {
     final args = argResults!;
     final server = PathwiseMcp(
       defaultProjectPath: args['project-path'] as String?,
-      sdkPath: (args['sdk-path'] as String?) ?? locateSdk(),
+      sdkPath: (args['sdk-path'] as String?) ?? localSdkFromEnvironment(),
       clock: clock,
       log: stderr,
     ).build();
@@ -49,34 +50,11 @@ class McpCommand extends Command<int> {
     return 0;
   }
 
-  /// `$PATHWISE_SDK_PATH`, else an `sdk/flutter` folder holding `pathwise`
-  /// found by walking up from this program (works for `dart run` and for a
-  /// binary compiled into `cli/build/`).
-  static String? locateSdk() {
+  /// `$PATHWISE_SDK_PATH`, when set. Apps otherwise use the published
+  /// package, even when this program runs from a checkout of the repository.
+  static String? localSdkFromEnvironment() {
     final fromEnv = Platform.environment['PATHWISE_SDK_PATH'];
-    if (fromEnv != null && fromEnv.isNotEmpty) {
-      return p.normalize(p.absolute(fromEnv));
-    }
-    final starts = <String>[
-      if (Platform.script.scheme == 'file')
-        p.dirname(Platform.script.toFilePath()),
-      p.dirname(Platform.resolvedExecutable),
-    ];
-    for (final start in starts) {
-      var dir = start;
-      for (var i = 0; i < 5; i++) {
-        final candidate = p.join(dir, 'sdk', 'flutter');
-        final pubspec = File(p.join(candidate, 'pubspec.yaml'));
-        if (pubspec.existsSync() &&
-            pubspec.readAsStringSync().contains(
-                RegExp(r'^name:\s*pathwise\s*$', multiLine: true))) {
-          return p.normalize(candidate);
-        }
-        final parent = p.dirname(dir);
-        if (parent == dir) break;
-        dir = parent;
-      }
-    }
-    return null;
+    if (fromEnv == null || fromEnv.trim().isEmpty) return null;
+    return p.normalize(p.absolute(fromEnv));
   }
 }

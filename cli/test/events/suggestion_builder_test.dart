@@ -20,7 +20,8 @@ void main() {
       work = copyDirectory(
           Directory(fixturePath),
           Directory(p.join(
-              Directory.systemTemp.createTempSync('pathwise_sg_').path, 'app')));
+              Directory.systemTemp.createTempSync('pathwise_sg_').path,
+              'app')));
       suggestions = EventSuggestionBuilder().build(analyzeProject(work));
     });
     tearDownAll(() => cleanup(work));

@@ -17,7 +17,8 @@ void main() {
   Directory copyOf(String fixture) => copyDirectory(
         Directory(fixture),
         Directory(p.join(
-            Directory.systemTemp.createTempSync('pathwise_setup_').path, 'app')),
+            Directory.systemTemp.createTempSync('pathwise_setup_').path,
+            'app')),
       );
 
   setUp(() {
@@ -343,11 +344,13 @@ Pathwise.trackAction(
   group('pathwise setup preconditions', () {
     test('works on a project that was never initialized', () async {
       project = copyOf(watchlistFixture);
-      expect(Directory(p.join(project.path, '.pathwise')).existsSync(), isFalse);
+      expect(
+          Directory(p.join(project.path, '.pathwise')).existsSync(), isFalse);
 
       expect(await run(['setup']), 0);
 
-      expect(File(p.join(project.path, '.pathwise', 'config.json')).existsSync(),
+      expect(
+          File(p.join(project.path, '.pathwise', 'config.json')).existsSync(),
           isTrue);
     });
 

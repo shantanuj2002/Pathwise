@@ -38,7 +38,8 @@ class EventsShowCommand extends EventsCommandBase {
     final view = ws.catalog.find(ref);
     if (view == null) {
       throw UsageException(
-          'No event named "$ref". Run `pathwise events` to list events.', usage);
+          'No event named "$ref". Run `pathwise events` to list events.',
+          usage);
     }
     final recommendation =
         view.isApproved ? TrackingCodeGenerator().generate(view) : null;
@@ -154,7 +155,8 @@ class EventsRejectCommand extends EventsCommandBase {
       'Reject an event so it is no longer proposed for tracking.';
 
   @override
-  String get invocation => 'pathwise events reject <event-name> [--reason text]';
+  String get invocation =>
+      'pathwise events reject <event-name> [--reason text]';
 
   @override
   Future<int> run() async {

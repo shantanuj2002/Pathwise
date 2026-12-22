@@ -37,7 +37,8 @@ void main() {
 
       expect(code, 1);
       expect(err.toString(), contains('pathwise init'));
-      expect(Directory(p.join(project.path, '.pathwise')).existsSync(), isFalse);
+      expect(
+          Directory(p.join(project.path, '.pathwise')).existsSync(), isFalse);
     });
 
     test('rejects a project that is not a Flutter project', () async {

@@ -229,7 +229,9 @@ class EventWorkflow {
     }
     if (edit.binding != null) {
       final problem = validateBinding(edit.binding!);
-      if (problem != null) throw PathwiseException('Invalid binding: $problem.');
+      if (problem != null) {
+        throw PathwiseException('Invalid binding: $problem.');
+      }
     }
 
     final schema = existing ?? PropertySchema();

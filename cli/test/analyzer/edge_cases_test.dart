@@ -541,9 +541,9 @@ ${_widgetImport}class GoodScreen extends StatelessWidget {
       addTearDown(() => cleanup(project));
 
       expect(
-        () =>
-            SourceDiscovery(paths: PathwisePaths(project.path), sourceDir: 'lib')
-                .discover(),
+        () => SourceDiscovery(
+                paths: PathwisePaths(project.path), sourceDir: 'lib')
+            .discover(),
         throwsA(isA<PathwiseException>()),
       );
     });

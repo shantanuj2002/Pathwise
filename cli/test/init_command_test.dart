@@ -174,7 +174,8 @@ void main() {
 
       expect(code, 1);
       expect(err.toString(), contains('Flutter'));
-      expect(Directory(p.join(project.path, '.pathwise')).existsSync(), isFalse);
+      expect(
+          Directory(p.join(project.path, '.pathwise')).existsSync(), isFalse);
     });
 
     test('rejects a missing project path', () async {

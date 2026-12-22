@@ -20,7 +20,6 @@ void main() {
           Directory.systemTemp.createTempSync('pathwise_mcp_').path, 'app')),
     );
     server = PathwiseMcp(
-      sdkPath: p.join(project.parent.path, 'sdk', 'flutter'),
       clock: () => DateTime.utc(2025, 1, 15, 10),
     ).build();
   });
@@ -156,7 +155,8 @@ void main() {
     expect(text, contains('never ask them to paste the key in chat'));
     expect(text, contains('Are many of your users in Europe?'));
     expect(text, contains("applicationId: 'sample_app',"));
-    expect(text, contains('path: ../sdk/flutter'));
+    expect(text, contains('pathwise: ^0.1.0'));
+    expect(text, isNot(contains('path:')));
 
     // What the assistant does: SDK setup and the tracking call.
     final pubspec = File(p.join(project.path, 'pubspec.yaml'));
@@ -409,5 +409,24 @@ void main() {
     expect(serverInstructions, contains('the call goes after that check'));
     expect(serverInstructions, contains('quantity_before'));
     expect(serverInstructions, contains('reject_events once'));
+  });
+
+  test('a local SDK copy is suggested only when asked for', () async {
+    final local = PathwiseMcp(
+      sdkPath: p.join(project.parent.path, 'sdk', 'flutter'),
+    ).build();
+    final response = (await local.handle({
+      'jsonrpc': '2.0',
+      'id': 1,
+      'method': 'tools/call',
+      'params': {
+        'name': 'get_sdk_setup',
+        'arguments': {'project_path': project.path},
+      },
+    }))!;
+    final text = (((response['result'] as Map)['content'] as List).single
+        as Map)['text'] as String;
+    expect(text, contains('path: ../sdk/flutter'));
+    expect(text, contains('local copy of the SDK'));
   });
 }

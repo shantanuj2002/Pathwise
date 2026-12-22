@@ -32,7 +32,8 @@ class PathwiseMcp {
   /// server's working directory.
   final String? defaultProjectPath;
 
-  /// Folder of the `pathwise` Flutter package, if known.
+  /// A local copy of the `pathwise` package to suggest instead of the
+  /// published one; for developing Pathwise itself. Null: pub.dev.
   final String? sdkPath;
   final DateTime Function() _clock;
   final StringSink? log;
@@ -593,7 +594,7 @@ class PathwiseMcp {
     }
     final sdk = sdkPath;
     final dependency = sdk == null
-        ? '  pathwise:\n    path: <path to pathwise>/sdk/flutter'
+        ? '  pathwise: ^$pathwiseSdkConstraint'
         : '  pathwise:\n    path: ${_relativeOrAbsolute(sdk, projectRoot)}';
     String box(bool? ok) => ok == true ? 'x' : ' ';
     final out = StringBuffer()
@@ -643,8 +644,8 @@ class PathwiseMcp {
     if (!checks.hasDependency) {
       step(
           'pubspec.yaml, under `dependencies:`',
-          '```yaml\n$dependency\n```\nThen run `flutter pub get`.'
-              '${sdk == null ? '\nThe SDK location is unknown to this server; ask the user where pathwise is, or start the server with --sdk-path.' : ''}');
+          '```yaml\n$dependency\n```\nThen run `flutter pub get`'
+              '${sdk == null ? ' (or `flutter pub add pathwise`).' : '. This is a local copy of the SDK, for developing Pathwise itself.'}');
     }
     if (!checks.hasInitialize || !checks.passesPostHog) {
       step(
@@ -911,6 +912,9 @@ class _SdkChecks {
     return checks;
   }
 }
+
+/// Version constraint of the published SDK suggested to apps.
+const pathwiseSdkConstraint = '0.1.0';
 
 /// File (in the app folder) that holds the PostHog key, read at build time
 /// with `--dart-define-from-file`. Never committed.

@@ -14,8 +14,7 @@ class StatusCommand extends ProjectCommand {
   String get name => 'status';
 
   @override
-  String get description =>
-      'Show Pathwise status for a Flutter project.';
+  String get description => 'Show Pathwise status for a Flutter project.';
 
   @override
   Future<int> run() async {

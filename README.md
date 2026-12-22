@@ -1,5 +1,7 @@
 # Pathwise
 
+[![pub package](https://img.shields.io/pub/v/pathwise.svg)](https://pub.dev/packages/pathwise)
+
 Product analytics for Flutter apps, set up by the AI assistant you already use.
 
 A founder says "add analytics to my app" in Kiro, Claude Code or Cursor. The
@@ -13,7 +15,7 @@ matches the plan.
 | Folder | What it is |
 | --- | --- |
 | `cli/` | The `pathwise` program: code analyzer, CLI commands and the MCP server (`pathwise mcp`) |
-| `sdk/flutter/` | The Flutter SDK: screen views, actions, consent, identity, sending to PostHog |
+| `sdk/flutter/` | The Flutter SDK, published as [`pathwise`](https://pub.dev/packages/pathwise): screen views, actions, consent, identity, sending to PostHog |
 | `sdk/flutter/example/` | A small shop app that uses the SDK and has a tracking plan |
 | `shared/` | JSON schemas for events and manifests, shared by the CLI and the SDK |
 | `docs/` | Design and reference documents |
