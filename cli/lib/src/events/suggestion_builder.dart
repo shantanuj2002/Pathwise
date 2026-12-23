@@ -193,7 +193,7 @@ class EventSuggestionBuilder {
       final String name;
       if (component != null) {
         final collection = _collectionName(component.collectionExpression);
-        name = _clip('${_itemVerb(i)}_${_itemNoun(component, collection)}');
+        name = _clip('${_itemAction(i)}_${_itemNoun(component, collection)}');
         discriminator =
             'dyn:${collection ?? _widgetName(component.widgetType, component.constructor)}';
       } else if (i.label != null && i.label!.trim().isNotEmpty) {
@@ -242,41 +242,107 @@ class EventSuggestionBuilder {
 
   /// Whether `screen_view` events already describe this interaction.
   bool _coveredByNavigation(InteractionFinding i) {
-    if (i.navigatesForward) return true;
+    // Opening a screen is a screen view, unless the handler does work first
+    // (web: Place order saves, then goes home).
+    if (i.navigatesForward && !i.performsWork) return true;
     return i.onlyNavigates && !i.returnsResult; // Cancel, Close, Back.
   }
 
   /// Last word of a generated name, from the callback.
   String _verb(InteractionFinding i) => switch (i.callback) {
+        'onClick' => 'click',
+        'onDoubleClick' => 'double_click',
+        'onSubmit' => 'submit',
+        'onValueChange' || 'onSelect' => 'select',
+        'onCheckedChange' || 'onPressedChange' => 'toggle',
         'onPressed' => 'press',
         'onLongPress' => 'long_press',
         'onDoubleTap' => 'double_tap',
         'onDismissed' => 'swipe',
         'onChanged' ||
+        'onChange' ||
         'onSelected' ||
         'onSelectionChanged' =>
           _isToggle(i.widgetType) ? 'toggle' : 'select',
         'onDestinationSelected' => 'select',
+        'onTap' => 'tap',
+        final custom when _isCustomHandler(custom) => _handlerWords(custom),
         _ => 'tap',
       };
+
+  static const _standardCallbacks = {
+    'onTap',
+    'onPressed',
+    'onLongPress',
+    'onDoubleTap',
+    'onSelected',
+    'onChanged',
+    'onDestinationSelected',
+    'onDismissed',
+    'onSelectionChanged',
+    'onClick',
+    'onDoubleClick',
+    'onSubmit',
+    'onChange',
+    'onSelect',
+    'onValueChange',
+    'onCheckedChange',
+    'onPressedChange',
+  };
+
+  static const _webCallbacks = {'onClick', 'onDoubleClick', 'onSubmit'};
+
+  /// A component's own handler prop (`onFavorite`, `onQuickAdd`).
+  bool _isCustomHandler(String callback) =>
+      !_standardCallbacks.contains(callback) &&
+      RegExp(r'^on[A-Z]').hasMatch(callback);
+
+  /// `onQuickAdd` gives `quick_add`.
+  String _handlerWords(String callback) => toSnakeCase(callback.substring(2));
+
+  /// First words of a name for an item of a list: the component's handler
+  /// (`favorite_product`), else the control's label (`remove_cart_item`,
+  /// `increase_quantity_cart_item`), else a verb from the callback.
+  String _itemAction(InteractionFinding i) {
+    if (_isCustomHandler(i.callback)) return _handlerWords(i.callback);
+    // Web lists put several labelled buttons on one row (−, +, Remove);
+    // Flutter item labels are usually the item's own text, not an action.
+    final words =
+        _webCallbacks.contains(i.callback) ? (i.label ?? i.labelHint) : null;
+    if (words != null &&
+        RegExp(r'[A-Za-z]{3}').hasMatch(words) &&
+        words.length <= 30) {
+      return toSnakeCase(words);
+    }
+    return _itemVerb(i);
+  }
 
   /// First word of a generated name for an item of a list or grid.
   String _itemVerb(InteractionFinding i) => switch (i.callback) {
         'onLongPress' => 'long_press',
         'onDoubleTap' => 'double_tap',
         'onDismissed' => 'remove',
-        'onChanged' => _isToggle(i.widgetType) ? 'toggle' : 'select',
+        'onChanged' ||
+        'onChange' =>
+          _isToggle(i.widgetType) ? 'toggle' : 'select',
+        'onDoubleClick' => 'double_click',
+        'onCheckedChange' || 'onPressedChange' => 'toggle',
         _ => 'select',
       };
 
-  bool _isToggle(String widget) => const {
+  bool _isToggle(String widget) =>
+      const {
         'Switch',
         'SwitchListTile',
         'CupertinoSwitch',
         'Checkbox',
         'CheckboxListTile',
         'FilterChip',
-      }.contains(widget);
+        'checkbox',
+        'radio',
+        'Toggle',
+      }.contains(widget) ||
+      RegExp(r'(Switch|Checkbox|Toggle)$').hasMatch(widget);
 
   /// Makes generated names unique. When names clash, each one gets its screen
   /// as a prefix (`select_option` becomes `option_chain_select_option`); a
@@ -337,6 +403,9 @@ class EventSuggestionBuilder {
   String _itemNoun(DynamicComponentFinding component, String? collection) {
     final type = component.itemType;
     const generic = {
+      'string',
+      'number',
+      'boolean',
       'String',
       'int',
       'double',
@@ -387,10 +456,10 @@ class EventSuggestionBuilder {
   String? _propertyType(String? declared) {
     final type = declared?.replaceAll(RegExp(r'[?!\s]'), '');
     return switch (type) {
-      'String' => 'string',
+      'String' || 'string' => 'string',
       'int' => 'integer',
-      'double' || 'num' => 'number',
-      'bool' => 'boolean',
+      'double' || 'num' || 'number' => 'number',
+      'bool' || 'boolean' => 'boolean',
       _ => null,
     };
   }

@@ -19,9 +19,22 @@ dart compile exe bin/pathwise.dart -o build/pathwise
 Use the compiled binary in MCP configs. `dart run` and `dart pub global run`
 can print build messages to stdout, which breaks the protocol.
 
+React and Next.js apps are analyzed by the TypeScript analyzer in
+`cli/analyzers/web`, which needs Node.js 20 or later. Build it once:
+
+```
+cd cli/analyzers/web
+npm install && npm run build
+```
+
+The server finds `analyzers/web/dist/cli.js` next to the binary, and `node` on
+the `PATH` (or in Homebrew and nvm folders). `$PATHWISE_WEB_ANALYZER` and
+`$PATHWISE_NODE` point to other locations.
+
 ## Connect
 
-Kiro, workspace `.kiro/settings/mcp.json` in the Flutter app:
+Kiro, workspace `.kiro/settings/mcp.json` in the app folder (Flutter, React or
+Next.js):
 
 ```json
 {
@@ -49,10 +62,17 @@ claude mcp add pathwise -- <repo>/cli/build/pathwise mcp --project-path "$PWD"
 ```
 
 Options: `--project-path` is the default app when a call has no `project_path`
-(otherwise the server's working directory). Apps get the SDK from pub.dev ([`pathwise`](https://pub.dev/packages/pathwise));
-`get_sdk_setup` suggests `pathwise: ^0.1.0`. `--sdk-path` (or
-`$PATHWISE_SDK_PATH`) suggests a local copy instead, for developing Pathwise
-itself.
+(otherwise the server's working directory). Flutter apps get the SDK from
+pub.dev ([`pathwise`](https://pub.dev/packages/pathwise)); `get_sdk_setup`
+suggests `pathwise: ^0.1.0`. React and Next.js apps get `pathwise-web` from npm
+(`npm install pathwise-web@^0.1.0`, not published yet).
+
+For developing Pathwise itself: `--sdk-path` (or `$PATHWISE_SDK_PATH`)
+suggests a local copy of the Flutter SDK, and `--web-sdk-path` (or
+`$PATHWISE_WEB_SDK_PATH`) a local `pathwise-web`: either the `sdk/web` folder,
+which `get_sdk_setup` then tells the assistant to build and `npm pack`, or a
+packed `.tgz`. A folder is never installed directly, because a linked folder
+loads a second copy of React.
 
 ## Tools
 
@@ -70,14 +90,17 @@ itself.
 | `approve_events` | `event-config.json` | Approve the whole agreed list in one call; all or nothing; already approved ones are skipped |
 | `reject_event` | `event-config.json` | Record the user's rejection; requires `user_confirmed: true` |
 | `reject_events` | `event-config.json` | Leave out the suggestions the agreed plan does not use, in one call; unknown names change nothing |
-| `get_sdk_setup` | no | Check `pathwise` dependency, `initialize`, observer; give exact edits |
+| `get_sdk_setup` | no | Flutter: `pathwise` dependency, `initialize`, observer, key file, consent. React and Next.js: `pathwise-web` dependency, `pathwise.init`, `.env.local` key, `.gitignore`, consent banner. Gives exact edits; never asks for the key in chat |
 | `check_integration` | `.pathwise/*.md` | Per approved event: is the call in the code and does it match. Refreshes the generated files |
 | `get_tracking_plan` | `.pathwise/*.md` | Plain-language plan by screen; refreshes `.pathwise/TRACKING_PLAN.md` |
 
 The server instructions include the rules for a good tracking plan (outcomes
 first, one event per choice list, on/off results, consistent parameter names,
-no personal data). The same rules are in `AGENT_GUIDE.md`, so assistants that
-use the CLI get them too.
+no personal data, nothing typed into forms, record an action where it
+succeeds). The same rules are in `AGENT_GUIDE.md`, so assistants that use the
+CLI get them too. `AGENT_GUIDE.md` explains how to insert the calls for the
+app's framework: `Pathwise.trackAction` in Flutter callbacks, or
+`pathwise.track` in React handlers (`onClick={() => { pathwise.track(...); doIt(); }}`).
 
 Prompt: `add_analytics` runs the whole workflow for a non-technical user: plain
 language, a short plan to confirm, then approval, SDK setup, code and a check.

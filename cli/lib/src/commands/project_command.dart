@@ -1,6 +1,10 @@
 import 'package:args/command_runner.dart';
 
-import '../project/flutter_project.dart';
+import '../analyzer/analysis_engine.dart';
+import '../analyzer/model/analysis_result.dart';
+import '../analyzer/web_analyzer_runner.dart';
+
+import '../project/app_project.dart';
 import '../project/pathwise_config.dart';
 import '../util/json_files.dart';
 
@@ -8,7 +12,7 @@ import '../util/json_files.dart';
 class InitializedProject {
   const InitializedProject(this.project, this.config);
 
-  final FlutterProject project;
+  final AppProject project;
   final PathwiseConfig config;
 }
 
@@ -42,16 +46,30 @@ abstract class ProjectCommand extends Command<int> {
   }
 
   /// Loads and validates the target project. Throws `PathwiseException`.
-  FlutterProject loadProject() => FlutterProject.load(projectPath);
+  AppProject loadProject() => AppProject.load(projectPath);
 
   /// Like [loadProject], and also requires `.pathwise/config.json`.
   InitializedProject loadInitialized() => loadInitializedProject(projectPath);
 }
 
-/// Loads the Flutter project at [projectPath] and its `.pathwise/config.json`.
+/// Analyzes [project]: Flutter apps with the Dart analyzer, React apps with
+/// the web analyzer (`cli/analyzers/web`).
+AnalysisResult analyzeApp(InitializedProject project) {
+  final config = project.config;
+  if (config.framework.isWeb) {
+    return WebAnalyzerRunner().analyze(project.project.paths.projectRoot);
+  }
+  return AnalysisEngine(
+    paths: project.project.paths,
+    sourceDir: config.sourceDir,
+    exclude: config.exclude,
+  ).analyze();
+}
+
+/// Loads the app at [projectPath] and its `.pathwise/config.json`.
 /// Throws `PathwiseException` when either is missing or invalid.
 InitializedProject loadInitializedProject(String projectPath) {
-  final project = FlutterProject.load(projectPath);
+  final project = AppProject.load(projectPath);
   final paths = project.paths;
   if (!paths.configFile.existsSync()) {
     throw PathwiseException(

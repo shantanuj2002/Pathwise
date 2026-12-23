@@ -15,7 +15,13 @@ class AnalysisResult {
     required this.trackingCalls,
     required this.unresolved,
     required this.warnings,
+    this.framework = 'flutter',
   });
+
+  /// `flutter`, `nextjs`, `react-router` or `react`.
+  final String framework;
+
+  bool get isWeb => framework != 'flutter';
 
   final List<AnalyzedFile> files;
   final int excludedFileCount;
@@ -48,6 +54,7 @@ class AnalysisResult {
       };
 
   Map<String, dynamic> toJson() => {
+        'framework': framework,
         'summary': summaryJson(),
         'files': [for (final f in files) f.toJson()],
         'screens': [for (final s in screens) s.toJson()],

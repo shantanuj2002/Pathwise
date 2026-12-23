@@ -297,6 +297,10 @@ class AnalysisEngine {
         RouteKind.namedRoutesMap =>
           'route ${r.path ?? '(unreadable path)'} in a routes map',
         RouteKind.pageRoute => 'a page route',
+        RouteKind.nextAppPage ||
+        RouteKind.nextPagesPage ||
+        RouteKind.reactRouterRoute =>
+          'route ${r.path ?? '(unreadable path)'}',
       };
 
   /// The item's own field reads plus those of child widgets that receive the

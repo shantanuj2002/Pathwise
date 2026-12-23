@@ -49,7 +49,10 @@ enum RouteKind {
   namedRoutesMap('named_routes_map'),
   home('home'),
   goRoute('go_route'),
-  pageRoute('page_route');
+  pageRoute('page_route'),
+  nextAppPage('next_app_page'),
+  nextPagesPage('next_pages_page'),
+  reactRouterRoute('react_router_route');
 
   const RouteKind(this.json);
   final String json;
@@ -218,6 +221,7 @@ class InteractionFinding {
     this.forwardsCallback = false,
     this.icon,
     this.labelHint,
+    this.performsWork = false,
   });
 
   final String id;
@@ -268,6 +272,11 @@ class InteractionFinding {
   /// Static words of a non-literal label, for naming only.
   final String? labelHint;
 
+  /// The handler does more than navigate (web analyzer): it calls something
+  /// other than a router, a state setter or event plumbing. "Place order"
+  /// that saves and then navigates is work; a plain link is not.
+  final bool performsWork;
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'owner_class': ownerClass,
@@ -292,6 +301,7 @@ class InteractionFinding {
         'forwards_callback': forwardsCallback,
         'icon': icon,
         'label_hint': labelHint,
+        'performs_work': performsWork,
       };
 }
 

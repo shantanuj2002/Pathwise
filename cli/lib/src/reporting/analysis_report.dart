@@ -16,8 +16,11 @@ Map<String, dynamic> buildAnalysisReport(
       'report_version': '1.0',
       'generated_at': generatedAt.toUtc().toIso8601String(),
       'generator': {'name': 'pathwise_cli', 'version': pathwiseCliVersion},
-      'application': {'id': applicationId, 'framework': 'flutter'},
-      'project': {'source_dir': sourceDir, 'analysis_mode': 'syntactic'},
+      'application': {'id': applicationId, 'framework': result.framework},
+      'project': {
+        'source_dir': sourceDir,
+        'analysis_mode': result.isWeb ? 'typed' : 'syntactic',
+      },
       ...result.toJson(),
     };
 
@@ -29,7 +32,9 @@ void writeAnalysisSummary(
   int maxListed = 8,
 }) {
   final s = result.summaryJson();
-  out.writeln('Analysis complete (syntactic, no type resolution)');
+  out.writeln(result.isWeb
+      ? 'Analysis complete (${result.framework}, with TypeScript types)'
+      : 'Analysis complete (syntactic, no type resolution)');
   out.writeln('');
   out.writeln('Files analyzed:       ${s['files_discovered']} '
       '(${s['files_excluded']} excluded, ${s['files_with_problems']} with problems)');

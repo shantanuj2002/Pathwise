@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import '../util/json_files.dart';
-import 'flutter_project.dart';
+import 'app_project.dart';
 import 'pathwise_config.dart';
 import 'pathwise_paths.dart';
 
@@ -33,10 +33,10 @@ reports/
 *.tmp
 ''';
 
-/// Creates the `.pathwise/` skeleton inside a Flutter project. Writes nothing
+/// Creates the `.pathwise/` skeleton inside an app. Writes nothing
 /// outside `.pathwise/`. Safe to run repeatedly.
 class ProjectInitializer {
-  InitResult initialize(FlutterProject project, {bool force = false}) {
+  InitResult initialize(AppProject project, {bool force = false}) {
     final paths = project.paths;
     final created = <String>[];
 
@@ -61,10 +61,7 @@ class ProjectInitializer {
       config = PathwiseConfig.fromJson(readJsonObject(configFile),
           origin: configFile.path);
     } else {
-      config = PathwiseConfig(
-        applicationId: project.name,
-        applicationName: project.name,
-      );
+      config = PathwiseConfig.forProject(project);
       writeJsonAtomic(configFile, config.toJson());
       configWritten = true;
       created.add(paths.relative(configFile.path));

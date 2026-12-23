@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "pathwise": {
+      "command": "<path to Pathwise>/cli/build/pathwise",
+      "args": [
+        "mcp",
+        "--project-path",
+        "<path to Pathwise>/sdk/web/examples/vite-shop"
+      ],
+      "env": {
+        "PATHWISE_WEB_SDK_PATH": "<path to Pathwise>/sdk/web"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "setup_project",
+        "list_events",
+        "list_open_items",
+        "get_event",
+        "rename_event",
+        "set_event_property",
+        "remove_event_property",
+        "get_sdk_setup",
+        "check_integration",
+        "describe_event",
+        "get_tracking_plan"
+      ]
+    }
+  }
+}

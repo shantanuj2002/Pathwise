@@ -1,5 +1,5 @@
 export 'src/commands/pathwise_runner.dart' show PathwiseRunner;
-export 'src/project/flutter_project.dart';
+export 'src/project/app_project.dart';
 export 'src/project/pathwise_config.dart';
 export 'src/project/pathwise_paths.dart';
 export 'src/project/project_initializer.dart';

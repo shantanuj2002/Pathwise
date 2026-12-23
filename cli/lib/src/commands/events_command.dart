@@ -1,6 +1,5 @@
 import 'package:args/command_runner.dart';
 
-import '../analyzer/analysis_engine.dart';
 import '../analyzer/model/analysis_result.dart';
 import '../events/event_catalog.dart';
 import '../events/event_config_store.dart';
@@ -45,7 +44,7 @@ class EventsWorkspace {
     );
     writeTextAtomic(
         paths.unresolvedDocFile, buildUnresolvedMarkdown(unresolved));
-    writeTextAtomic(paths.agentGuideFile, buildAgentGuide());
+    writeTextAtomic(paths.agentGuideFile, buildAgentGuide(web: analysis.isWeb));
     writeTextAtomic(
       paths.trackingPlanFile,
       buildTrackingPlanMarkdown(applicationId: applicationId, catalog: catalog),
@@ -67,11 +66,7 @@ class EventsWorkspace {
 /// Nothing is written to disk.
 EventsWorkspace openEventsWorkspace(InitializedProject initialized) {
   final paths = initialized.project.paths;
-  final analysis = AnalysisEngine(
-    paths: paths,
-    sourceDir: initialized.config.sourceDir,
-    exclude: initialized.config.exclude,
-  ).analyze();
+  final analysis = analyzeApp(initialized);
   final stored = EventConfigStore(paths).load();
   return EventsWorkspace(paths, initialized.config.applicationId, analysis,
       EventCatalog.merge(stored, analysis));

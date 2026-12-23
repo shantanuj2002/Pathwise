@@ -4,3 +4,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
+
+# Local MCP config (absolute paths); mcp.example.json is the template
+.kiro/settings/mcp.json

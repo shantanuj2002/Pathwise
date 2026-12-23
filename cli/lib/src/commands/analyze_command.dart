@@ -1,4 +1,3 @@
-import '../analyzer/analysis_engine.dart';
 import '../reporting/analysis_report.dart';
 import '../util/json_files.dart';
 import 'project_command.dart';
@@ -16,7 +15,7 @@ class AnalyzeCommand extends ProjectCommand {
 
   @override
   String get description =>
-      'Analyze the Flutter source and write .pathwise/analysis-report.json.';
+      'Analyze the app source (Flutter, React or Next.js) and write .pathwise/analysis-report.json.';
 
   @override
   Future<int> run() async {
@@ -24,11 +23,7 @@ class AnalyzeCommand extends ProjectCommand {
     final paths = initialized.project.paths;
     final config = initialized.config;
 
-    final result = AnalysisEngine(
-      paths: paths,
-      sourceDir: config.sourceDir,
-      exclude: config.exclude,
-    ).analyze();
+    final result = analyzeApp(initialized);
 
     writeJsonAtomic(
       paths.analysisReportFile,

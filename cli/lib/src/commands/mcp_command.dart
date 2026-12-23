@@ -14,7 +14,7 @@ class McpCommand extends Command<int> {
       ..addOption('project-path',
           abbr: 'p',
           help:
-              'Default Flutter app folder when a tool call does not pass project_path. '
+              'Default app folder when a tool call does not pass project_path. '
               'Defaults to the current directory.',
           valueHelp: 'path')
       ..addOption('sdk-path',
@@ -22,6 +22,12 @@ class McpCommand extends Command<int> {
               'Suggest a local copy of the pathwise package instead of the published one '
               '(for developing Pathwise). Defaults to \$PATHWISE_SDK_PATH; otherwise apps get '
               'pathwise from pub.dev.',
+          valueHelp: 'path')
+      ..addOption('web-sdk-path',
+          help:
+              'Suggest a local pathwise-web (a folder, or a .tgz made with npm pack) to React and '
+              'Next.js apps instead of the npm package (for developing Pathwise). Defaults to '
+              '\$PATHWISE_WEB_SDK_PATH.',
           valueHelp: 'path');
   }
 
@@ -41,6 +47,8 @@ class McpCommand extends Command<int> {
     final server = PathwiseMcp(
       defaultProjectPath: args['project-path'] as String?,
       sdkPath: (args['sdk-path'] as String?) ?? localSdkFromEnvironment(),
+      webSdkPath: _absolute(args['web-sdk-path'] as String?) ??
+          localSdkFromEnvironment('PATHWISE_WEB_SDK_PATH'),
       clock: clock,
       log: stderr,
     ).build();
@@ -52,9 +60,12 @@ class McpCommand extends Command<int> {
 
   /// `$PATHWISE_SDK_PATH`, when set. Apps otherwise use the published
   /// package, even when this program runs from a checkout of the repository.
-  static String? localSdkFromEnvironment() {
-    final fromEnv = Platform.environment['PATHWISE_SDK_PATH'];
-    if (fromEnv == null || fromEnv.trim().isEmpty) return null;
-    return p.normalize(p.absolute(fromEnv));
+  static String? localSdkFromEnvironment(
+          [String variable = 'PATHWISE_SDK_PATH']) =>
+      _absolute(Platform.environment[variable]);
+
+  static String? _absolute(String? path) {
+    if (path == null || path.trim().isEmpty) return null;
+    return p.normalize(p.absolute(path));
   }
 }

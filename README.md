@@ -42,6 +42,21 @@ to `mcp.json` in the same folder and replace `<path to Pathwise>` with the
 absolute path of this repository. Open `sdk/flutter/example` in Kiro, and in
 chat choose the MCP prompt **Add analytics to my app**.
 
+## Try it on a React or Next.js app
+
+Requirements: also Node.js 20 or later.
+
+```
+cd cli/analyzers/web && npm install && npm run build   # the web analyzer
+cd ../../../sdk/web && npm install && npm run build    # the web SDK (until it is on npm)
+cd examples/next-shop && npm install
+```
+
+Copy `sdk/web/examples/next-shop/.kiro/settings/mcp.example.json` to
+`mcp.json`, replace `<path to Pathwise>`, open `sdk/web/examples/next-shop` in
+Kiro, and choose **Add analytics to my app**. The Vite shop in
+`sdk/web/examples/vite-shop` works the same way.
+
 ## Documentation
 
 - [docs/mcp.md](docs/mcp.md): MCP server, tools, setup for Kiro and Claude Code

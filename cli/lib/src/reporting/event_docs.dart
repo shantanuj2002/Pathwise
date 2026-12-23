@@ -21,11 +21,11 @@ const trackingPlanRules = '''
 - Then the steps that lead to each outcome, as a short funnel (for example: view product, add to cart, start checkout, place order).
 - A list of choices (sort options, plan tiers, filters) is one event with the choice as a parameter, not one event per option. If the choice comes back from a sheet or dialog, track it where the result arrives.
 - On/off actions (favorite, follow, subscribe, a switch) send the result: added or removed, on or off.
-- Record an action where it really happens. If the handler can stop early (no size chosen yet, a validation error, out of stock), the call goes after that check, so add_to_cart means something went into the cart.
+- Record an action where it really happens. If the handler can stop early (no size chosen yet, a validation error, out of stock), the call goes after that check, so add_to_cart means something went into the cart. If it waits for the server (`await placeOrder()`), the call goes after the await, so place_order means the order went through.
 - When a value changes (quantity, step, rating), send the value after the change; if the call has to come before the change, name it quantity_before.
-- Leave out "opened a menu/sheet/panel" when the choice inside it is tracked, Cancel/Keep/Close buttons, and taps that only open another screen (screen views are recorded automatically).
+- Leave out "opened a menu/sheet/panel/dialog" when the choice inside it is tracked, Cancel/Keep/Close buttons (also when they only close a dialog by changing state), and taps or links that only open another screen or page (screen and page views are recorded automatically).
 - Use one parameter name per idea across all events, in the app's own words: <thing>_id, <thing>_name, price, quantity, <scope>_total, <scope>_count. A shop: product_id, product_name, cart_total, item_count. A booking app: booking_id, service_name, booking_total. A course app: course_id, lesson_id, lesson_count.
-- Never send personal data: names, emails, phone numbers, addresses, or text the user typed.
+- Never send personal data: names, emails, phone numbers, addresses, or text the user typed (form fields, search boxes, input values).
 - Give every approved event a one-line description that starts with "When someone ...".
 - Keep the first plan short: outcomes and funnel first, extras after, each extra with a one-line reason.
 - After the user approves the plan, dismiss the suggestions it leaves out (reject), so later analyses show only what is new.''';
@@ -130,6 +130,7 @@ String buildEventsMarkdown({
     ..writeln(_generatedNotice)
     ..writeln();
 
+  final generator = TrackingCodeGenerator.forCatalog(catalog);
   final views = catalog.views;
   final active = views.where((v) => v.status != EventStatus.rejected).toList();
   final rejected =
@@ -142,7 +143,7 @@ String buildEventsMarkdown({
       ..writeln('No events were found.')
       ..writeln()
       ..writeln(
-          'Events are suggested for taps inside lists and grids, for taps that do not navigate, and for existing `Pathwise.trackAction` calls.');
+          'Events are suggested for taps and clicks inside lists and grids, for ones that do not only navigate, and for existing tracking calls.');
     return out.toString();
   }
 
@@ -170,7 +171,7 @@ String buildEventsMarkdown({
   for (final v in active) {
     out
       ..writeln()
-      ..write(_eventSection(v, workflow));
+      ..write(_eventSection(v, workflow, generator));
   }
 
   if (rejected.isNotEmpty) {
@@ -186,7 +187,8 @@ String buildEventsMarkdown({
   return out.toString();
 }
 
-String _eventSection(EventView view, EventWorkflow workflow) {
+String _eventSection(
+    EventView view, EventWorkflow workflow, TrackingCodeGenerator generator) {
   final e = view.event;
   final d = e.detected;
   final out = StringBuffer()
@@ -258,12 +260,12 @@ String _eventSection(EventView view, EventWorkflow workflow) {
   final problems = workflow.approvalProblems(e);
   if (e.decision == EventDecision.rejected) return out.toString();
   if (problems.isEmpty) {
-    final r = TrackingCodeGenerator().generate(view);
+    final r = generator.generate(view);
     final proposal = view.isApproved ? '' : ' (proposal: not approved yet)';
     out
       ..writeln('**Code$proposal**')
       ..writeln()
-      ..writeln('```dart')
+      ..writeln('```${r.language}')
       ..writeln(r.code)
       ..writeln('```')
       ..writeln()
@@ -354,13 +356,13 @@ String _item(UnresolvedItem item) {
 
 /// Instructions for any AI assistant working in the project. Tool-neutral:
 /// it relies only on reading files and running shell commands.
-String buildAgentGuide() => '''
+String buildAgentGuide({bool web = false}) => '''
 # Guide for AI assistants
 
 $_generatedNotice
 
 This project uses Pathwise to decide which analytics events to track.
-The `pathwise` command analyzes the Flutter source and writes the files below.
+The `pathwise` command analyzes the ${web ? 'React / Next.js' : 'Flutter'} source and writes the files below.
 You are helping the developer review and finish the events. The developer decides.
 
 ## Files
@@ -407,7 +409,7 @@ $trackingPlanRules
 - `verb_noun`, lowercase snake_case: `select_option`, `submit_order`, `toggle_watchlist`.
 - Never put a runtime value in a name (`select_NIFTY_22500` is wrong; `select_option_strike` with a `strike_price` parameter is right).
 - Names must be unique.
-- Name the user's intent, taken from the code at the location: the button label, the icon (`Icons.add` next to a quantity means `increase_quantity`), and what the callback does (`cart.add(...)` means `add_to_cart`). A generated name such as `product_detail_icon_button_press_2` always needs a better one.
+- Name the user's intent, taken from the code at the location: the button label, the icon or `aria-label` (an add icon next to a quantity means `increase_quantity`), and what the handler does (`cart.add(...)` means `add_to_cart`). A generated name such as `product_detail_icon_button_press_2` always needs a better one.
 
 ## Parameters and bindings
 
@@ -415,6 +417,10 @@ $trackingPlanRules
 - No calls, operators, indexes or literals. If a value needs computing, ask the developer to add a variable or getter first.
 - Prefer parameters the user can see in the item (marked "shown in the item" in `EVENTS.md`).
 
+${web ? _webCodeSection : _flutterCodeSection}
+''';
+
+const _flutterCodeSection = '''
 ## Adding tracking code
 
 Only for events whose status is `integration_required` (approved, call not in the code yet).
@@ -445,4 +451,38 @@ Never add calls for events that are not approved.
 In a debug build the SDK prints every event to the run console, for example
 `[pathwise] #4 action add_to_cart {product_id: p2, size: M} on product_detail`.
 Ask the developer to run the app and tap through the changed screens.
+''';
+
+const _webCodeSection = '''
+## Adding tracking code
+
+Only for events whose status is `integration_required` (approved, call not in the code yet).
+
+Before the first call, check the SDK is set up. If any of these is missing, tell the developer and stop:
+
+- `package.json` depends on `pathwise-web`.
+- `pathwise.init({...})` runs once in the browser: `instrumentation-client.ts` (Next.js) or `src/main.tsx` (Vite), before rendering.
+- The app asks for consent: `<ConsentBanner />` from `pathwise-web/react`, or its own prompt calling `pathwise.setConsent(...)`.
+
+For each event:
+
+1. Open the file and line given under **Code** in `EVENTS.md` (or `pathwise events show <name>`).
+2. Insert the `pathwise.track(...)` call shown as the **first statement** of the named handler, before any navigation (`router.push`, `navigate`), so the event belongs to the page where the click happened. Exceptions: when the handler first checks whether it can go ahead and returns early (`if (!size) { setError(...); return; }`), put the call right after that check; when it waits for the server (`await placeOrder()`), put it after the await.
+3. Keep the behavior identical:
+   - Block body `() => { ... }`: add the call as the first line.
+   - Expression body `onClick={() => doIt()}`: change it to `onClick={() => { pathwise.track(...); doIt(); }}`.
+   - Function reference `onClick={save}`: change it to `onClick={(e) => { pathwise.track(...); save(e); }}`. Keep conditions around it and keep handler parameters. If `save` is a function in the same file that awaits the server or can stop early (`async function confirmOrder() { ...; await placeOrder(lines); ... }`), put the call inside it instead, right after the await or the check, and leave the JSX unchanged.
+   - A prop of your own component, such as `onQuickAdd={...}` on `<ProductCard>`: add the call where the prop is passed (the location given), not inside the component.
+4. Add `import pathwise from 'pathwise-web';` to the file if it is not there. The handler already runs in the browser (a client component in Next.js), so no other change is needed.
+5. Make no other change. Keep the edit small so the developer can review the diff.
+6. If a binding variable is not in scope there, stop and ask. Do not invent variables. Never pass a form field or anything the user typed.
+7. Afterwards run `pathwise events show <name>`: the status should become `integrated` with no differences listed.
+
+Never add calls for events that are not approved.
+
+## Checking it at runtime
+
+With `debug` on (development builds), the SDK prints every event to the browser console, for example
+`[pathwise] action add_to_cart {"product_id":"p2","size":"M"}`.
+Ask the developer to run the app (`npm run dev`), accept the consent banner, and click through the changed pages.
 ''';

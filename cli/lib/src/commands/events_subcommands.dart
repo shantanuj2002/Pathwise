@@ -41,8 +41,9 @@ class EventsShowCommand extends EventsCommandBase {
           'No event named "$ref". Run `pathwise events` to list events.',
           usage);
     }
-    final recommendation =
-        view.isApproved ? TrackingCodeGenerator().generate(view) : null;
+    final recommendation = view.isApproved
+        ? TrackingCodeGenerator.forCatalog(ws.catalog).generate(view)
+        : null;
     writeEventDetails(view, ws.workflow, recommendation, out);
     ws.writeAnalysisCaveat(out);
     return 0;

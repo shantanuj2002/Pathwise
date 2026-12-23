@@ -15,7 +15,7 @@ class InitCommand extends ProjectCommand {
 
   @override
   String get description =>
-      'Initialize Pathwise in a Flutter project (creates .pathwise/).';
+      'Initialize Pathwise in a Flutter, React or Next.js app (creates .pathwise/).';
 
   @override
   Future<int> run() async {
@@ -35,6 +35,7 @@ class InitCommand extends ProjectCommand {
     }
     out.writeln('');
     out.writeln('Application: ${result.config.applicationId}');
+    out.writeln('Framework:   ${result.config.framework.json}');
     out.writeln('Source dir:  ${result.config.sourceDir}');
     out.writeln('');
     out.writeln(

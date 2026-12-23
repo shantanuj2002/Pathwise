@@ -147,7 +147,7 @@ To keep it safe and unambiguous, a binding must be a plain reference path: ident
 
 ## Generated tracking code
 
-For approved events, `show` prints:
+For approved events in a Flutter app, `show` prints:
 
 ```dart
 Pathwise.trackAction(
@@ -161,6 +161,24 @@ Pathwise.trackAction(
 ```
 
 with the target file and line (the callback that should contain the call, or the existing call), the trigger, notes about binding scope, and why explicit tracking is needed: `NavigatorObserver` only sees route changes, not which widget was tapped or what values it shows. The CLI never inserts the code.
+
+For React and Next.js apps it prints the `pathwise-web` call:
+
+```ts
+pathwise.track('quick_add_product', {
+  name: product.name,
+  price: product.price,
+  in_stock: product.inStock,
+});
+```
+
+with `import pathwise from 'pathwise-web';`, the handler (`onClick`, or a prop
+of the app's own component such as `onQuickAdd`, where the call goes at the
+place the prop is passed), and how to keep behavior identical: an expression
+body becomes a block, and a function reference becomes an arrow that calls it.
+When the handler waits for the server (`await placeOrder()`), the call goes
+after the await. Page views are recorded by the SDK on every route change, so
+links and clicks that only navigate are not suggested.
 
 ## Manifest integration (Phase 5)
 

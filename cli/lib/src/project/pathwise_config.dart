@@ -1,4 +1,5 @@
 import '../util/json_files.dart';
+import 'app_project.dart';
 
 /// Contents of `.pathwise/config.json`.
 class PathwiseConfig {
@@ -8,7 +9,21 @@ class PathwiseConfig {
     this.sourceDir = 'lib',
     this.exclude = defaultExclude,
     this.schemaVersion = currentSchemaVersion,
+    this.framework = AppFramework.flutter,
   });
+
+  /// Settings for a new project of [framework].
+  factory PathwiseConfig.forProject(AppProject project) =>
+      project.framework.isWeb
+          ? PathwiseConfig(
+              applicationId: project.name,
+              applicationName: project.name,
+              sourceDir: '.',
+              exclude: const [],
+              framework: project.framework,
+            )
+          : PathwiseConfig(
+              applicationId: project.name, applicationName: project.name);
 
   static const currentSchemaVersion = '1.0';
   static const defaultExclude = ['**/*.g.dart', '**/*.freezed.dart'];
@@ -23,12 +38,15 @@ class PathwiseConfig {
   /// Glob patterns, relative to the project root, skipped by the analyzer.
   final List<String> exclude;
 
+  /// `flutter`, or a web framework analyzed by `cli/analyzers/web`.
+  final AppFramework framework;
+
   Map<String, dynamic> toJson() => {
         'schema_version': schemaVersion,
         'application': {
           'id': applicationId,
           'name': applicationName,
-          'framework': 'flutter',
+          'framework': framework.json,
         },
         'project': {
           'source_dir': sourceDir,
@@ -58,8 +76,10 @@ class PathwiseConfig {
     if (name is! String || name.isEmpty) {
       fail('"application.name" must be a non-empty string');
     }
-    if (app['framework'] != 'flutter') {
-      fail('"application.framework" must be "flutter"');
+    final framework = AppFramework.tryParse(app['framework']);
+    if (framework == null) {
+      fail('"application.framework" must be one of '
+          '${AppFramework.values.map((f) => f.json).join(', ')}');
     }
 
     final project = json['project'];
@@ -79,6 +99,7 @@ class PathwiseConfig {
       applicationName: name,
       sourceDir: sourceDir,
       exclude: List<String>.from(exclude),
+      framework: framework,
     );
   }
 }

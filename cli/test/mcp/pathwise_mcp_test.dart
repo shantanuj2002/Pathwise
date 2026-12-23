@@ -86,7 +86,7 @@ void main() {
         isTrue);
   });
 
-  test('a folder that is not a Flutter app gets an actionable error', () async {
+  test('a folder that is not an app gets an actionable error', () async {
     final empty = Directory.systemTemp.createTempSync('pathwise_mcp_empty_');
     addTearDown(() => empty.deleteSync(recursive: true));
     final response = (await server.handle({
@@ -101,7 +101,7 @@ void main() {
     final result = response['result'] as Map;
     expect(result['isError'], isTrue);
     expect(((result['content'] as List).single as Map)['text'],
-        contains('Pass the absolute path of the Flutter app'));
+        contains('Pass the absolute path of the app folder'));
     expect(Directory(p.join(empty.path, '.pathwise')).existsSync(), isFalse);
   });
 

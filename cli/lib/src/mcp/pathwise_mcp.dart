@@ -14,6 +14,7 @@ import '../reporting/event_docs.dart';
 import '../util/json_files.dart';
 import '../version.dart';
 import 'mcp_server.dart';
+import 'web_sdk_setup.dart';
 
 /// The Pathwise tools, exposed to AI assistants over MCP.
 ///
@@ -24,6 +25,7 @@ class PathwiseMcp {
   PathwiseMcp({
     this.defaultProjectPath,
     this.sdkPath,
+    this.webSdkPath,
     DateTime Function()? clock,
     this.log,
   }) : _clock = clock ?? DateTime.now;
@@ -35,6 +37,10 @@ class PathwiseMcp {
   /// A local copy of the `pathwise` package to suggest instead of the
   /// published one; for developing Pathwise itself. Null: pub.dev.
   final String? sdkPath;
+
+  /// The same for React and Next.js apps: a local `pathwise-web` folder or
+  /// packed `.tgz`. Null: npm.
+  final String? webSdkPath;
   final DateTime Function() _clock;
   final StringSink? log;
 
@@ -53,8 +59,8 @@ class PathwiseMcp {
   static const _projectPath = {
     'type': 'string',
     'description':
-        'Absolute path of the Flutter app folder (the one containing pubspec.yaml). '
-            'Always pass it: the server may run in a different directory.',
+        'Absolute path of the app folder: the one with pubspec.yaml (Flutter) or package.json '
+            '(React, Next.js). Always pass it: the server may run in a different directory.',
   };
 
   static const _eventName = {
@@ -79,7 +85,8 @@ class PathwiseMcp {
           name: 'setup_project',
           title: 'Analyze the app',
           description:
-              'Start here. Analyzes the Flutter app, finds screens, taps and lists, and suggests '
+              'Start here. Analyzes the app (Flutter, React or Next.js), finds screens or pages, '
+              'taps, clicks and lists, and suggests '
               'analytics events. Safe to run again at any time: saved decisions are kept. '
               'Writes only inside .pathwise/ in the app folder. Returns the events found.',
           inputSchema: _schema({}),
@@ -189,7 +196,7 @@ class PathwiseMcp {
           title: 'Set an event parameter',
           description:
               'Adds or changes a parameter (a value sent with the event, such as product_id or price). '
-              'binding is the Dart expression that holds the value where the tracking call goes: a '
+              'binding is the expression (Dart or TypeScript) that holds the value where the tracking call goes: a '
               'plain reference such as product.id or quantity, no calls, operators or literals. '
               'Prefer values shown to the user. Never send personal data (names, emails, phone numbers, '
               'addresses, free text the user typed).',
@@ -456,9 +463,10 @@ class PathwiseMcp {
           name: 'get_sdk_setup',
           title: 'SDK setup',
           description:
-              'Checks whether the app is set up to send events (pathwise dependency, '
-              'Pathwise.initialize in main(), the navigator observer) and returns the exact '
-              'changes to make for anything missing. Call before adding tracking code.',
+              'Checks whether the app is set up to send events (Flutter: the pathwise package, '
+              'Pathwise.initialize, the navigator observer; React and Next.js: the pathwise-web '
+              'package, pathwise.init, the consent banner) and the PostHog key, and returns the '
+              'exact changes to make for anything missing. Call before adding tracking code.',
           inputSchema: _schema({}),
           readOnly: true,
           idempotent: true,
@@ -523,9 +531,10 @@ class PathwiseMcp {
 
   String _withHint(String text, String projectPath) {
     if (text.contains('pubspec.yaml') ||
+        text.contains('package.json') ||
         text.contains('not a Flutter project')) {
-      return '$text\n\nproject_path was "$projectPath". Pass the absolute path of the Flutter app '
-          'folder (the one with pubspec.yaml).';
+      return '$text\n\nproject_path was "$projectPath". Pass the absolute path of the app '
+          'folder: the one with pubspec.yaml (Flutter) or package.json (React, Next.js).';
     }
     if (text.contains('not initialized')) {
       return '$text\n\nCall setup_project first.';
@@ -546,8 +555,9 @@ class PathwiseMcp {
     final lines = File(file).readAsLinesSync();
     final from = (location.line - 8).clamp(1, lines.length);
     final to = (location.line + 8).clamp(1, lines.length);
-    final buffer =
-        StringBuffer('Source (${location.file}, lines $from-$to):\n```dart\n');
+    final fence = location.file.endsWith('.dart') ? 'dart' : 'tsx';
+    final buffer = StringBuffer(
+        'Source (${location.file}, lines $from-$to):\n```$fence\n');
     for (var i = from; i <= to; i++) {
       buffer.writeln(
           '${i == location.line ? '>' : ' '}${i.toString().padLeft(5)}  ${lines[i - 1]}');
@@ -587,10 +597,30 @@ class PathwiseMcp {
     }
   }
 
+  /// Flutter checks when the app has a pubspec, else web checks.
+  _SetupStatus? _setupStatus(String projectRoot) {
+    final flutter = _SdkChecks.of(projectRoot);
+    if (flutter != null) {
+      return _SetupStatus(flutter.complete, flutter.sending);
+    }
+    final web = WebSdkChecks.of(projectRoot);
+    if (web != null) return _SetupStatus(web.complete, web.sending);
+    return null;
+  }
+
   ToolResult _sdkSetup(String projectRoot) {
     final checks = _SdkChecks.of(projectRoot);
     if (checks == null) {
-      return ToolResult.error(_withHint('No pubspec.yaml found.', projectRoot));
+      final web = WebSdkChecks.of(projectRoot);
+      if (web != null) {
+        final local = webSdkPath;
+        return ToolResult(webSdkSetupText(web,
+            localSdk: local == null
+                ? null
+                : _relativeOrAbsolute(local, projectRoot)));
+      }
+      return ToolResult.error(
+          _withHint('No pubspec.yaml or package.json found.', projectRoot));
     }
     final sdk = sdkPath;
     final dependency = sdk == null
@@ -744,7 +774,8 @@ class PathwiseMcp {
         if (v.calls.isNotEmpty) {
           where = '${v.calls.first.location}';
         } else {
-          final target = TrackingCodeGenerator().generate(v);
+          final target =
+              TrackingCodeGenerator.forCatalog(ws.catalog).generate(v);
           where = '${target.targetFile}:${target.targetLine}';
         }
         out.writeln(
@@ -754,14 +785,15 @@ class PathwiseMcp {
         }
       }
     }
-    final sdk = _SdkChecks.of(projectRoot);
+    final sdk = _setupStatus(projectRoot);
+    final web = ws.analysis.isWeb;
     out.writeln();
     if (sdk == null || !sdk.complete) {
       out.writeln('SDK setup is incomplete: call get_sdk_setup.');
     } else if (!sdk.sending) {
       out.writeln(
-          'SDK setup: events are recorded on the device, but not sent to PostHog yet: '
-          'call get_sdk_setup.');
+          'SDK setup: events are recorded ${web ? 'in the browser' : 'on the device'}, but not '
+          'sent to PostHog yet: call get_sdk_setup.');
     } else {
       out.writeln('SDK setup: complete; events go to PostHog.');
     }
@@ -774,9 +806,12 @@ class PathwiseMcp {
           '\nTo do: add or fix the tracking call for ${missing.join(', ')} '
           '(get_event shows the code and where it goes).');
     } else if (approved.isNotEmpty && (sdk?.complete ?? false)) {
-      out.writeln(
-          '\nEverything approved is in the code. Run the app in debug mode: every event '
-          'is printed to the console as "[pathwise] #n action <name> {...}".');
+      out.writeln(web
+          ? '\nEverything approved is in the code. Run the app with `npm run dev` and accept the '
+              'consent banner: every event is printed to the browser console as '
+              '"[pathwise] action <name> {...}".'
+          : '\nEverything approved is in the code. Run the app in debug mode: every event '
+              'is printed to the console as "[pathwise] #n action <name> {...}".');
     }
     ws.writeAnalysisCaveat(out);
     return ToolResult(out.toString(), structured: {
@@ -799,6 +834,13 @@ class PathwiseMcp {
         ? relative
         : target;
   }
+}
+
+/// Whether events are recorded, and whether they reach PostHog.
+class _SetupStatus {
+  const _SetupStatus(this.complete, this.sending);
+  final bool complete;
+  final bool sending;
 }
 
 class _SdkChecks {
@@ -922,8 +964,8 @@ const analyticsEnvFile = 'analytics.env.json';
 
 /// Sent to the assistant when it connects.
 final serverInstructions = '''
-Pathwise adds product analytics (event tracking) to a Flutter app.
-Always pass project_path: the absolute path of the app folder that contains pubspec.yaml.
+Pathwise adds product analytics (event tracking) to Flutter, React and Next.js apps.
+Always pass project_path: the absolute path of the app folder that contains pubspec.yaml (Flutter) or package.json (React, Next.js).
 
 Workflow:
 1. setup_project, then list_open_items.
@@ -931,7 +973,7 @@ Workflow:
 3. Build the plan with the rules below and explain it to the user in plain, non-technical language: outcomes and funnel first, then extras, each with when it is recorded and which details are sent. Ask for confirmation.
 4. After the user says yes, call approve_events once with every event they agreed to (user_confirmed: true), then reject_events once with the suggestions the plan leaves out. Use approve_event and reject_event only for single later changes.
 5. get_sdk_setup and make the listed changes if anything is missing.
-6. For each approved event, insert the code shown by get_event as the first statement of the named callback, before any navigation; if the callback returns early when it cannot go ahead, put the call after that check. Arrow bodies become block bodies; method references become closures that call the method. Keep behavior identical and add the pathwise import. If an agreed event needs a call where the tool did not suggest one (a choice returned from a sheet), add it with the agreed name, run setup_project, set its parameter types, and approve it.
+6. For each approved event, insert the code shown by get_event as the first statement of the named callback or handler, before any navigation; if it returns early when it cannot go ahead, put the call after that check; if it waits for the server (await placeOrder()), put it after the await. Arrow and expression bodies become block bodies; method and function references become closures that call them. Keep behavior identical and add the import shown (package:pathwise for Flutter, pathwise-web for React and Next.js). For a prop of the app's own component (onQuickAdd on ProductCard), add the call where the prop is passed. If an agreed event needs a call where the tool did not suggest one (a choice returned from a sheet or dialog), add it with the agreed name, run setup_project, set its parameter types, and approve it.
 7. check_integration, then tell the user what is tracked; get_tracking_plan gives the plain-language summary, also saved in .pathwise/TRACKING_PLAN.md.
 
 Rules for a good plan:
@@ -948,8 +990,8 @@ McpPrompt _addAnalyticsPrompt(String? defaultProjectPath) => McpPrompt(
           'Finds what users do in the app, proposes events in plain language, and adds tracking after you confirm.',
       build: (_) {
         final where = defaultProjectPath == null
-            ? 'the Flutter app in this workspace (pass its absolute path as project_path)'
-            : 'the Flutter app at ${p.normalize(p.absolute(defaultProjectPath))}';
+            ? 'the app in this workspace (pass the absolute path of the folder with pubspec.yaml or package.json as project_path)'
+            : 'the app at ${p.normalize(p.absolute(defaultProjectPath))}';
         return '''
 Add analytics to $where using the Pathwise tools.
 
