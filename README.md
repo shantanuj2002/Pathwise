@@ -2,7 +2,7 @@
 
 [![pub package](https://img.shields.io/pub/v/pathwise.svg)](https://pub.dev/packages/pathwise)
 
-Product analytics for Flutter apps, set up by the AI assistant you already use.
+Product analytics for Flutter, React and Next.js apps, set up by the AI assistant you already use.
 
 A founder says "add analytics to my app" in Kiro, Claude Code or Cursor. The
 assistant analyzes the app, proposes a short tracking plan in plain language,
@@ -17,6 +17,9 @@ matches the plan.
 | `cli/` | The `pathwise` program: code analyzer, CLI commands and the MCP server (`pathwise mcp`) |
 | `sdk/flutter/` | The Flutter SDK, published as [`pathwise`](https://pub.dev/packages/pathwise): screen views, actions, consent, identity, sending to PostHog |
 | `sdk/flutter/example/` | A small shop app that uses the SDK and has a tracking plan |
+| `sdk/web/` | The web SDK, `pathwise-web` (npm, not published yet): consent, tracked actions and page views for React and Next.js |
+| `sdk/web/examples/next-shop/` | A Next.js (App Router) shop, without Pathwise, for testing the setup |
+| `sdk/web/examples/vite-shop/` | The same shop with Vite and React Router |
 | `shared/` | JSON schemas for events and manifests, shared by the CLI and the SDK |
 | `docs/` | Design and reference documents |
 
@@ -54,4 +57,5 @@ chat choose the MCP prompt **Add analytics to my app**.
 cd cli && dart test
 cd sdk/flutter && flutter test
 cd sdk/flutter/example && flutter test
+cd sdk/web && npm install && npm test
 ```

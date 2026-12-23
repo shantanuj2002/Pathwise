@@ -1,0 +1,70 @@
+{
+  "name": "pathwise-web",
+  "version": "0.1.0",
+  "description": "Product analytics for React and Next.js apps: consent, tracked actions and page views, sent to PostHog.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "analytics",
+    "posthog",
+    "react",
+    "nextjs",
+    "tracking",
+    "consent",
+    "mcp"
+  ],
+  "homepage": "https://github.com/shantanuj2002/Pathwise",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shantanuj2002/Pathwise.git",
+    "directory": "sdk/web"
+  },
+  "bugs": {
+    "url": "https://github.com/shantanuj2002/Pathwise/issues"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "posthog-js": "^1.467.8"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
