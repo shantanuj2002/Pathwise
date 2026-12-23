@@ -106,3 +106,28 @@ Route kinds in the report (`home`, `named_routes_map`, `go_route`, `page_route`)
 - Property types in `trackAction` are `unknown` unless the value is a literal; event suggestions fill them from the item class when the call passes a plain field read.
 - Item fields: the item class is found only from a field declared as `List<X>` / `Iterable<X>` / `Set<X>` on the widget or its `State`; local variables, providers and `dynamic` lists have no item class. Child widgets are followed one level, and only when declared in the project.
 - The analyzer API (`package:analyzer` 14.x) changes between major versions; the dependency is pinned to `^14.5.0`.
+
+## Web apps (React and Next.js)
+
+`cli/analyzers/web` reads React apps with TypeScript 6.0's parser and type
+checker and writes the same report as the Dart analyzer (plus `framework`, and
+`performs_work` on interactions). Run it with
+`node cli/analyzers/web/dist/cli.js <app folder>`; it prints JSON.
+
+| Finding | Detected from |
+| --- | --- |
+| Framework | `package.json`: `next` gives `nextjs`; `react-router-dom`, `react-router` or `@tanstack/react-router` give `react-router`; else `react` |
+| Screens and routes | Next.js `app/**/page.*` (route groups and `@slots` dropped) and `pages/**` (not `_app`, `_document`, `_error`, `api/`); React Router `<Route path element>` (nested paths joined) and route objects (`{ path, element }`, `{ path, Component }`). Page components named `Page` or used twice get a name from their route: `/products/[id]` gives `ProductsDetailPage` |
+| Navigation | `<Link href>`, `<Link to>`, `<NavLink>`, `<Navigate>`; `router.push/replace/back` on a `useRouter()` result; `navigate(...)` on a `useNavigate()` result (`navigate(-1)` is a pop); `redirect()` from `next/navigation`. Literal and template paths are matched against the route table (`[id]`, `:id`, catch-alls) |
+| Interactions | `onClick`, `onDoubleClick` on any element; `onSubmit` on `<form>`; `onChange` on `<select>` and checkbox or radio inputs; on components also `onSubmit`, `onSelect`, `onValueChange`, `onCheckedChange`, `onPressedChange`, `onChange` on toggle-like names, and any other `on…` handler prop except event plumbing (`onOpenChange`, `onMouse…`, `onKey…`, `onFocus`, …). Text inputs are not interactions. Handlers that only call `e.stopPropagation()` are skipped. A `<Link>` inside a list is an item selection |
+| Labels | Static text children; the first branch of a conditional or the text before an interpolation as a hint; `aria-label` or `title`; the text of an enclosing `<label>`; icons from lucide, heroicons, react-icons and similar |
+| Lists | `.map(item => <JSX/>)`: the collection, the item type from the type checker (`Product`), and the item's fields with their types, including fields read by a child component it is passed to (one level) |
+| Tracking calls | `pathwise.track('name', {...})` and `track(...)` imported from `pathwise-web`. Property types come from the type checker |
+| Screens of components | A component rendered by exactly one screen (directly or through other components) belongs to it |
+
+`forwards_callback` is set when a handler is a prop passed on unchanged
+(`onClick={onOpen}`) or calls a handler prop (`() => { onQuickAdd(); close(); }`);
+the action is reported where the component is used. `performs_work` is set when
+the handler calls something other than navigation, a state setter (`setX`) or
+event plumbing; it separates "Place order" (saves, then navigates) from a plain
+link.

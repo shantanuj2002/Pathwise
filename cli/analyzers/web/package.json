@@ -1,0 +1,23 @@
+{
+  "name": "pathwise-web-analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reads React and Next.js source and writes the Pathwise analysis report.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pathwise-web-analyzer": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "vitest": "^5.1.2"
+  }
+}
