@@ -18,7 +18,7 @@ class PathwiseRunner extends CommandRunner<int> {
   PathwiseRunner({StringSink? out, StringSink? err, DateTime Function()? clock})
       : _err = err ?? stderr,
         super('pathwise',
-            'Product analytics for Flutter apps, set up by your AI assistant.') {
+            'Product analytics for Flutter, React and Next.js apps, set up by your AI assistant.') {
     final sink = out ?? stdout;
     addCommand(InitCommand(out: sink));
     addCommand(AnalyzeCommand(out: sink, clock: clock));
